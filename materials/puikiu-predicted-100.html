@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>培僑中學 中四级 M2 上学期考试 · 100 分全真押题预测卷（全中文版）</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --paper: #ffffff;
+    --ink: #1e293b;
+    --muted: #526074;
+    --line: #dbe3ee;
+    --navy: #0f294a;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --emerald: #047857;
+    --emerald-soft: #ecfdf5;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --rose: #be123c;
+    --rose-soft: #fff1f2;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    --shadow: 0 6px 24px rgba(15, 41, 74, 0.07);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    line-height: 1.72;
+    font-size: 15.5px;
+    padding-top: 64px;
+  }
+
+  /* Sticky Single-Row Topbar */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+    background: rgba(15, 41, 74, 0.96); color: #fff;
+    backdrop-filter: blur(8px); box-shadow: 0 2px 12px rgba(0,0,0,0.16);
+  }
+  .topbar-inner {
+    max-width: 1240px; margin: 0 auto; height: 58px; padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap;
+  }
+  .brand { font-weight: 800; font-size: 14.5px; white-space: nowrap; display: flex; align-items: center; gap: 7px; }
+  .brand-pill { background: #f59e0b; color: #111827; font-size: 11px; padding: 2px 7px; border-radius: 999px; font-weight: 800; }
+  .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  .mode-switch { display: inline-flex; background: rgba(255,255,255,0.12); border-radius: 8px; padding: 3px; gap: 3px; }
+  .mode-btn { border: none; background: transparent; color: #dbeafe; padding: 5px 10px; border-radius: 6px; font-size: 12.8px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .mode-btn.active { background: #fff; color: var(--navy); box-shadow: 0 1px 4px rgba(0,0,0,0.15); }
+  .timer-box { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 8px; font-size: 13px; white-space: nowrap; }
+  .timer-disp { font-family: Consolas, "Courier New", monospace; font-weight: 700; font-size: 14.5px; min-width: 66px; text-align: center; color: #fde68a; }
+  .timer-box.warn { background: rgba(217, 119, 6, 0.35); border-color: #fbbf24; }
+  .timer-box.danger { background: rgba(225, 29, 72, 0.45); border-color: #fda4af; }
+  .t-btn { border: none; background: rgba(255,255,255,0.18); color: #fff; padding: 3px 8px; border-radius: 5px; font-size: 12px; cursor: pointer; font-weight: 600; }
+  .t-btn:hover { background: rgba(255,255,255,0.3); }
+  .top-act { border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.1); color: #fff; padding: 6px 10px; border-radius: 7px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; text-decoration: none; }
+  .top-act:hover { background: rgba(255,255,255,0.22); }
+  .top-act-score { background: #10b981; border-color: #10b981; }
+  .top-act-score:hover { background: #059669; }
+
+  /* Paper Sheet */
+  .paper-wrap { max-width: 980px; margin: 18px auto 60px; padding: 0 16px; }
+  .paper-sheet { background: var(--paper); border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--line); padding: 34px 42px 42px; }
+
+  /* Pui Kiu Official Exam Header */
+  .exam-header { border: 2px solid var(--navy); border-radius: 10px; padding: 20px 24px 18px; margin-bottom: 20px; background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%); }
+  .exam-org { text-align: center; font-size: 14px; letter-spacing: 3px; color: var(--muted); font-weight: 700; }
+  .exam-title { text-align: center; font-size: 24px; font-weight: 800; color: var(--navy); margin: 4px 0; letter-spacing: 1px; }
+  .exam-sub { text-align: center; font-size: 14.5px; color: var(--blue); font-weight: 700; margin-bottom: 14px; }
+  .candidate-bar { display: grid; grid-template-columns: 1.3fr 1fr 1.1fr 1fr; gap: 10px; border-top: 1px dashed #cbd5e1; border-bottom: 1px dashed #cbd5e1; padding: 10px 0; font-size: 13.5px; margin-bottom: 12px; }
+  .cand-field { display: flex; align-items: center; gap: 6px; }
+  .cand-line { flex: 1; border-bottom: 1px solid #94a3b8; height: 18px; display: inline-block; }
+  .cand-score-live { font-weight: 800; color: var(--rose); font-size: 15px; }
+  .instructions { background: #f8fafc; border-left: 4px solid var(--navy); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 13.5px; color: #334155; }
+  .instructions ol { margin: 4px 0 0; padding-left: 20px; }
+  .instructions li { margin: 2px 0; }
+  .benchmark-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .bm-item { padding: 8px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; text-align: center; border: 1px solid transparent; }
+  .bm-pass { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+  .bm-safe { background: var(--blue-soft); color: var(--blue); border-color: #bfdbfe; }
+  .bm-dist { background: var(--emerald-soft); color: var(--emerald); border-color: #a7f3d0; }
+
+  /* Pui Kiu Page 2 Formula Box (EXACT 11 Formulas at Top of Paper!) */
+  .pk-formula-box {
+    border: 1.5px solid #1e293b;
+    border-radius: 9px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    background: #fcfdff;
+  }
+  .pk-formula-title {
+    text-align: center;
+    font-weight: 800;
+    font-size: 14.5px;
+    color: var(--navy);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+  }
+  .pk-f-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+    font-size: 14px;
+  }
+  .pk-f-col {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .pk-f-col:first-child {
+    border-right: 1px solid #cbd5e1;
+    padding-right: 16px;
+  }
+
+  /* Question Card */
+  .q-card { border: 1px solid var(--line); border-radius: 11px; padding: 18px 22px 20px; margin-bottom: 18px; background: #fff; }
+  .q-card:hover { border-color: #93c5fd; }
+  .q-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #edf2f7; }
+  .q-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .q-num { background: var(--navy); color: #fff; font-weight: 800; font-size: 14px; padding: 3px 10px; border-radius: 6px; }
+  .q-total-badge { background: #f1f5f9; color: #334155; font-weight: 700; font-size: 12.5px; padding: 2px 9px; border-radius: 999px; border: 1px solid #cbd5e1; }
+  .q-ch-tag { background: var(--purple-soft); color: var(--purple); font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; border: 1px solid #ddd6fe; }
+  body.mode-exam .ms-only-inline { display: none; }
+  .q-actions { display: flex; align-items: center; gap: 8px; }
+  .score-pill { display: inline-flex; align-items: center; gap: 4px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 3px 9px; border-radius: 7px; font-size: 12.5px; font-weight: 600; color: #334155; }
+  .q-score-input { width: 48px; border: 1px solid #94a3b8; border-radius: 5px; padding: 2px 4px; font-size: 13px; font-weight: 700; text-align: center; color: var(--blue); }
+  .btn-mini { border: 1px solid #bfdbfe; background: var(--blue-soft); color: var(--blue); padding: 4px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .btn-mini:hover { background: #dbeafe; }
+
+  .q-prompt p { margin: 6px 0; }
+  .sub-q { padding-left: 6px; }
+  .sub-qq { padding-left: 28px; }
+  .eq-center { text-align: center; margin: 12px 0; font-size: 16.5px; }
+  .q-mark { float: right; font-weight: 700; color: #475569; font-size: 13.5px; }
+
+  /* Print-only answer lines */
+  .print-workspace { display: none; }
+  .ws-label { font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+  .ans-line { height: 26px; border-bottom: 1px dotted #cbd5e1; }
+
+  /* Marking Scheme */
+  .ms-box { display: none; margin-top: 16px; border: 1.5px solid #93c5fd; border-radius: 10px; background: #f8fbff; overflow: hidden; }
+  body.mode-marking .ms-box, .ms-box.open { display: block; }
+  .ms-header { background: #e0ecff; padding: 9px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #bfdbfe; }
+  .ms-title { font-weight: 800; font-size: 14px; color: var(--navy); }
+  .ms-legend { font-size: 12px; color: #334155; font-weight: 600; }
+  .ms-table { display: flex; flex-direction: column; }
+  .ms-row { display: grid; grid-template-columns: 1.55fr 66px 1.05fr; border-bottom: 1px solid #e2e8f0; align-items: center; }
+  .ms-row:last-child { border-bottom: none; }
+  .ms-thead { background: #f1f5f9; font-size: 12.5px; font-weight: 700; color: #475569; }
+  .ms-step { padding: 9px 12px; font-size: 14.2px; border-right: 1px solid #e2e8f0; }
+  .ms-mark { padding: 8px 4px; text-align: center; border-right: 1px solid #e2e8f0; }
+  .ms-note { padding: 9px 12px; font-size: 12.8px; color: #475569; }
+  .mk-badge { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 2px 7px; border-radius: 5px; white-space: nowrap; }
+  .mk-m { background: #dbeafe; color: #1d4ed8; }
+  .mk-a { background: #d1fae5; color: #047857; }
+  .mk-c { background: #fef3c7; color: #b45309; }
+  .mk-dot { color: #cbd5e1; font-weight: 800; }
+  .ms-footer { background: #fff; padding: 10px 14px; border-top: 1px solid #dbeafe; display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
+  .ms-pitfall { color: var(--rose); }
+  .ms-ref { color: var(--blue); }
+
+  /* Diagnostic Dashboard */
+  .diag-panel { margin-top: 30px; border: 2px solid var(--navy); border-radius: 12px; padding: 22px 24px; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); }
+  .diag-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .diag-top h2 { margin: 0; font-size: 18.5px; color: var(--navy); }
+  .diag-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .kpi-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; text-align: center; }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 24px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+  .ch-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .ch-bar-card { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 11px 13px; }
+  .ch-bar-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .bar-track { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 0%; background: var(--blue); transition: width .25s ease; }
+  .verdict-box { padding: 14px 16px; border-radius: 9px; border: 1px solid #cbd5e1; background: #fff; font-size: 14px; }
+  .verdict-box.v-dist { background: var(--emerald-soft); border-color: #6ee7b7; color: #065f46; }
+  .verdict-box.v-safe { background: var(--blue-soft); border-color: #93c5fd; color: #1e40af; }
+  .verdict-box.v-pass { background: var(--amber-soft); border-color: #fcd34d; color: #92400e; }
+  .verdict-box.v-risk { background: var(--rose-soft); border-color: #fda4af; color: #9f1239; }
+  .weak-list { margin: 8px 0 0; padding-left: 20px; font-size: 13.5px; }
+  .btn-reset-scores { border: 1px solid #fecdd3; background: #fff1f2; color: var(--rose); padding: 5px 11px; border-radius: 7px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .btn-reset-scores:hover { background: #ffe4e6; }
+  .paper-end { text-align: center; font-weight: 800; color: var(--muted); letter-spacing: 6px; margin: 26px 0 6px; font-size: 14px; }
+
+  /* Math Typography */
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; line-height: 1.15; font-size: 0.92em; }
+  .frac .num { border-bottom: 1.2px solid currentColor; padding: 0 4px 1px; }
+  .frac .den { padding: 1px 4px 0; }
+  .sig-wrap { display: inline-flex; align-items: center; vertical-align: middle; margin-right: 3px; }
+  .sig-sym { font-size: 1.38em; line-height: 1; font-family: "Cambria Math", "Times New Roman", serif; }
+  .sig-lim { display: inline-flex; flex-direction: column; font-size: 0.68em; line-height: 1.05; margin-left: 1px; }
+  .rad { display: inline-flex; align-items: baseline; }
+  .rad-sym { font-family: "Cambria Math", "Times New Roman", serif; font-size: 1.08em; margin-right: 1px; }
+  .rad-body { border-top: 1.2px solid currentColor; padding: 0 2px; line-height: 1.15; }
+  i { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-style: italic; }
+
+  @media (max-width: 860px) {
+    .paper-sheet { padding: 20px 18px; }
+    .candidate-bar, .diag-kpis { grid-template-columns: repeat(2, 1fr); }
+    .ch-bars, .pk-f-grid, .benchmark-strip { grid-template-columns: 1fr; }
+    .pk-f-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid #cbd5e1; padding-bottom: 8px; }
+    .ms-row { grid-template-columns: 1fr 58px; }
+    .ms-note { grid-column: 1 / -1; border-top: 1px dashed #e2e8f0; background: #fafcff; }
+    .topbar-inner { overflow-x: auto; }
+  }
+  @media print {
+    body { background: #fff; padding-top: 0; font-size: 13.5px; }
+    .topbar, .no-print, .diag-panel { display: none !important; }
+    .paper-wrap { max-width: 100%; margin: 0; padding: 0; }
+    .paper-sheet { box-shadow: none; border: none; padding: 0; }
+    .q-card { break-inside: avoid; page-break-inside: avoid; border-color: #cbd5e1; padding: 12px 14px; margin-bottom: 12px; }
+    body.mode-exam .print-workspace { display: block; margin-top: 10px; }
+    body.mode-exam .ms-box { display: none !important; }
+    body.mode-marking .ms-box { display: block !important; break-inside: auto; }
+    body.mode-marking .print-workspace { display: none !important; }
+    .mk-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  .hub-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f59e0b;
+    color: #111827 !important;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-right: 4px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  .hub-back-btn:hover { background: #fbbf24; }
+  .cross-lnk {
+    color: #1d4ed8;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .cross-lnk:hover { color: #1e3a8a; }
+
+</style>
+</head>
+<body class="mode-exam">
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <a href="../index.html" class="hub-back-btn no-print" title="返回留科通关总控台">🏠 总控台</a>
+    <div class="brand">
+      🎯 培僑中學 S4 M2 100分全真押题预测卷
+      <span class="brand-pill">1:1 复刻校内真题</span>
+    </div>
+    <div class="toolbar">
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" id="btnModeExam" onclick="setMode('exam')">📝 纯试题卷</button>
+        <button type="button" class="mode-btn" id="btnModeMark" onclick="setMode('marking')">✅ 批改与给分标准</button>
+      </div>
+      <div class="timer-box" id="timerBox">
+        <span>⏱️</span>
+        <span class="timer-disp" id="timerDisp">02:30:00</span>
+        <button type="button" class="t-btn" id="btnTimerToggle" onclick="toggleTimer()">开始</button>
+        <button type="button" class="t-btn" onclick="resetTimer()">重置</button>
+      </div>
+      <button type="button" class="top-act" onclick="window.print()">🖨️ 打印</button>
+      <a href="#diag-panel" class="top-act top-act-score" id="topScorePill">📊 实得 —/100</a>
+    </div>
+  </div>
+</header>
+
+<main class="paper-wrap">
+  <div class="paper-sheet">
+
+    <!-- 1:1 复刻培僑中學真实试卷卷头 -->
+    <section class="exam-header">
+      <div class="exam-org">培僑中學 · 上学期考试 · 中四级 数学科 延伸部分 单元二（代数与微积分）</div>
+      <h1 class="exam-title">100 分全真高仿真押题预测卷（全中文版）</h1>
+      <div class="exam-sub">100% 复刻 2024–25 & 2025–26 培僑校内命题结构 · 共 14 题 · 两小时三十分钟完卷</div>
+
+      <div class="candidate-bar">
+        <div class="cand-field"><strong>姓名：</strong><span class="cand-line"></span></div>
+        <div class="cand-field"><strong>班别：</strong><span class="cand-line"></span></div>
+        <div class="cand-field"><strong>限时：</strong>2 小时 30 分钟</div>
+        <div class="cand-field"><strong>总分：</strong><span class="cand-score-live" id="headerScoreDisp">____ / 100</span></div>
+      </div>
+
+      <div class="instructions">
+        <strong>考生须知（比照培僑真实考卷）：</strong>
+        <ol>
+          <li>本试卷必须用中文作答，全卷共 <strong>14 题</strong>，全部题目均须作答，总分 <strong>100 分</strong>。</li>
+          <li>除特别指明外，<strong>须详细列出所有算式</strong>；只写最终答案者将不会获给满分。</li>
+          <li>除特别指明外，<strong>数值答案须用真确值表示</strong>（保留最简分数、根式或 π）。</li>
+          <li>下方直接附有与培僑真实试卷第 2 页<strong>完全一致的 10 条参考公式</strong>；同角、二倍角、诱导公式与二项式通项考场不提供。</li>
+        </ol>
+      </div>
+
+      <div class="benchmark-strip">
+        <div class="bm-item bm-pass">🟡 留科安全线：60 / 100（稳拿前 10 题主干）</div>
+        <div class="bm-item bm-safe">🔵 稳妥达标线：72 / 100（稳过留科评估）</div>
+        <div class="bm-item bm-dist">🟢 优秀高分线：85 / 100（压轴全通关）</div>
+      </div>
+    </section>
+
+    <!-- 1:1 复刻培僑真实试卷第 2 页参考公式 -->
+    <section class="pk-formula-box">
+      <div class="pk-formula-title">参 考 公 式（与培僑中學真实试卷第 2 页完全一致）</div>
+      <div class="pk-f-grid">
+        <div class="pk-f-col">
+          <div>sin(<i>A</i> ± <i>B</i>) = sin <i>A</i> cos <i>B</i> ± cos <i>A</i> sin <i>B</i></div>
+          <div>cos(<i>A</i> ± <i>B</i>) = cos <i>A</i> cos <i>B</i> ∓ sin <i>A</i> sin <i>B</i></div>
+          <div>tan(<i>A</i> ± <i>B</i>) = <span class="frac"><span class="num">tan <i>A</i> ± tan <i>B</i></span><span class="den">1 ∓ tan <i>A</i> tan <i>B</i></span></span></div>
+          <div>2 sin <i>A</i> cos <i>B</i> = sin(<i>A</i> + <i>B</i>) + sin(<i>A</i> − <i>B</i>)</div>
+          <div>2 cos <i>A</i> cos <i>B</i> = cos(<i>A</i> + <i>B</i>) + cos(<i>A</i> − <i>B</i>)</div>
+          <div>2 sin <i>A</i> sin <i>B</i> = cos(<i>A</i> − <i>B</i>) − cos(<i>A</i> + <i>B</i>)</div>
+        </div>
+        <div class="pk-f-col">
+          <div>sin <i>A</i> + sin <i>B</i> = 2 sin <span class="frac"><span class="num"><i>A</i> + <i>B</i></span><span class="den">2</span></span> cos <span class="frac"><span class="num"><i>A</i> − <i>B</i></span><span class="den">2</span></span></div>
+          <div>sin <i>A</i> − sin <i>B</i> = 2 cos <span class="frac"><span class="num"><i>A</i> + <i>B</i></span><span class="den">2</span></span> sin <span class="frac"><span class="num"><i>A</i> − <i>B</i></span><span class="den">2</span></span></div>
+          <div>cos <i>A</i> + cos <i>B</i> = 2 cos <span class="frac"><span class="num"><i>A</i> + <i>B</i></span><span class="den">2</span></span> cos <span class="frac"><span class="num"><i>A</i> − <i>B</i></span><span class="den">2</span></span></div>
+          <div>cos <i>A</i> − cos <i>B</i> = −2 sin <span class="frac"><span class="num"><i>A</i> + <i>B</i></span><span class="den">2</span></span> sin <span class="frac"><span class="num"><i>A</i> − <i>B</i></span><span class="den">2</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 全部 14 题 -->
+    
+    <article class="q-card" id="q-1" data-q="1" data-tier="t1" data-max="7">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 1 题</span>
+          <span class="q-total-badge">共 7 分</span>
+          <span class="q-ch-tag ms-only-inline">模块 1 · 二项式降幂序与双括号配对（对标 25–26 Q1）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入本题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="1" min="0" max="7" step="0.5" placeholder="—" aria-label="第1题得分"> / 7
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="1" onclick="toggleSingleMS(1)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+          <p class="sub-q"><strong>(a)</strong> 按 <i>x</i> 的降幂序，展开 (2 + <span class="frac"><span class="num">1</span><span class="den"><i>x</i></span></span>)<sup>6</sup> 至 <span class="frac"><span class="num">1</span><span class="den"><i>x</i><sup>3</sup></span></span> 项。 <span class="q-mark">（2 分）</span></p>
+          <p class="sub-q"><strong>(b)</strong> 在 (2 − 3<i>x</i>)<sup>3</sup>(2 + <span class="frac"><span class="num">1</span><span class="den"><i>x</i></span></span>)<sup>6</sup> 的展开式中，求：</p>
+          <p class="sub-qq"><strong>(i)</strong> 常数项；</p>
+          <p class="sub-qq"><strong>(ii)</strong> <i>x</i> 的系数。 <span class="q-mark">（5 分）</span></p>
+        </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 1 题 · 不可在边界以外书写）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-1">
+        <div class="ms-header">
+          <div class="ms-title">📋 培僑中文卷分步评分标准（满分 7 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（培僑中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> (2 + <span class="frac"><span class="num">1</span><span class="den"><i>x</i></span></span>)<sup>6</sup> = 2<sup>6</sup> + <i>C</i><sup>6</sup><sub>1</sub>(2<sup>5</sup>)(<span class="frac"><span class="num">1</span><span class="den"><i>x</i></span></span>) + <i>C</i><sup>6</sup><sub>2</sub>(2<sup>4</sup>)(<span class="frac"><span class="num">1</span><span class="den"><i>x</i></span></span>)<sup>2</sup> + <i>C</i><sup>6</sup><sub>3</sub>(2<sup>3</sup>)(<span class="frac"><span class="num">1</span><span class="den"><i>x</i></span></span>)<sup>3</sup> + …</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">降幂序从 <i>x</i><sup>0</sup> 到 <i>x</i><sup>−3</sup>，逐项列出二项展开</div></div><div class="ms-row"><div class="ms-step">= <strong>64 + <span class="frac"><span class="num">192</span><span class="den"><i>x</i></span></span> + <span class="frac"><span class="num">240</span><span class="den"><i>x</i><sup>2</sup></span></span> + <span class="frac"><span class="num">160</span><span class="den"><i>x</i><sup>3</sup></span></span> + …</strong></div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">四项全对得 1A</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> (2 − 3<i>x</i>)<sup>3</sup> = 2<sup>3</sup> + <i>C</i><sup>3</sup><sub>1</sub>(2<sup>2</sup>)(−3<i>x</i>) + <i>C</i><sup>3</sup><sub>2</sub>(2)(−3<i>x</i>)<sup>2</sup> + (−3<i>x</i>)<sup>3</sup> = <strong>8 − 36<i>x</i> + 54<i>x</i><sup>2</sup> − 27<i>x</i><sup>3</sup></strong></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">全展开小括号，注意 (−3<i>x</i>)<sup>2</sup> = +9<i>x</i><sup>2</sup>，(−3<i>x</i>)<sup>3</sup> = −27<i>x</i><sup>3</sup></div></div><div class="ms-row"><div class="ms-step"><strong>(i)</strong> 常数项 = 8 × 64 + (−36) × 192 + 54 × 240 + (−27) × 160</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">四对全配齐：<i>x</i><sup>0</sup>·<i>x</i><sup>0</sup>、<i>x</i><sup>1</sup>·<i>x</i><sup>−1</sup>、<i>x</i><sup>2</sup>·<i>x</i><sup>−2</sup>、<i>x</i><sup>3</sup>·<i>x</i><sup>−3</sup></div></div><div class="ms-row"><div class="ms-step">= 512 − 6 912 + 12 960 − 4 320 = <strong>2 240</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">计算准确</div></div><div class="ms-row"><div class="ms-step"><strong>(ii)</strong> <i>x</i> 的系数 = (−36) × 64 + 54 × 192 + (−27) × 240</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">三对配齐：<i>x</i><sup>1</sup>·<i>x</i><sup>0</sup>、<i>x</i><sup>2</sup>·<i>x</i><sup>−1</sup>、<i>x</i><sup>3</sup>·<i>x</i><sup>−2</sup></div></div><div class="ms-row"><div class="ms-step">= −2 304 + 10 368 − 6 480 = <strong>1 584</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">答系数切勿多写 <i>x</i></div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>① 展开 (2 − 3<i>x</i>)<sup>3</sup> 时弄错正负号交替（+, −, +, −）；② 常数项漏配第 4 对 (−27<i>x</i><sup>3</sup>)(160/<i>x</i><sup>3</sup>)。</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="puikiu-past-papers.html#p25_q1">培僑拆解秘籍 2025–26 Q1 → 直达精讲</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-2" data-q="2" data-tier="t1" data-max="5">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 2 题</span>
+          <span class="q-total-badge">共 5 分</span>
+          <span class="q-ch-tag ms-only-inline">模块 1 · 二项式前两项系数联立求 k, n（对标 25–26 Q2）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入本题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="2" min="0" max="5" step="0.5" placeholder="—" aria-label="第2题得分"> / 5
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="2" onclick="toggleSingleMS(2)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+          <p>已知 (1 + 2<i>kx</i>)<sup><i>n</i></sup> = 1 − 4<i>x</i> + 7<i>x</i><sup>2</sup> + 包含 <i>x</i> 较高幂的项，其中 <i>n</i> 是正整数，且 <i>k</i> 是常数。求 <i>k</i> 和 <i>n</i> 的值。 <span class="q-mark">（5 分）</span></p>
+        </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 2 题 · 不可在边界以外书写）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-2">
+        <div class="ms-header">
+          <div class="ms-title">📋 培僑中文卷分步评分标准（满分 5 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（培僑中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step">(1 + 2<i>kx</i>)<sup><i>n</i></sup> = 1 + <i>C</i><sup><i>n</i></sup><sub>1</sub>(2<i>kx</i>) + <i>C</i><sup><i>n</i></sup><sub>2</sub>(2<i>kx</i>)<sup>2</sup> + … = 1 + 2<i>nkx</i> + 2<i>n</i>(<i>n</i> − 1)<i>k</i><sup>2</sup><i>x</i><sup>2</sup> + …</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">注意 (2<i>kx</i>)<sup>2</sup> = 4<i>k</i><sup>2</sup><i>x</i><sup>2</sup></div></div><div class="ms-row"><div class="ms-step">比较 <i>x</i> 和 <i>x</i><sup>2</sup> 系数：(1) 2<i>nk</i> = −4 ⇒ <i>k</i> = −<span class="frac"><span class="num">2</span><span class="den"><i>n</i></span></span>；&nbsp;&nbsp;(2) 2<i>n</i>(<i>n</i> − 1)<i>k</i><sup>2</sup> = 7 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">两方程列对得 1M</div></div><div class="ms-row"><div class="ms-step">把 (1) 代入 (2)：2<i>n</i>(<i>n</i> − 1)(−<span class="frac"><span class="num">2</span><span class="den"><i>n</i></span></span>)<sup>2</sup> = 7 ⇒ <span class="frac"><span class="num">8(<i>n</i> − 1)</span><span class="den"><i>n</i></span></span> = 7</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">代换消去 <i>k</i></div></div><div class="ms-row"><div class="ms-step">8<i>n</i> − 8 = 7<i>n</i> ⇒ <i>n</i> = <strong>8</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">解出 <i>n</i> = 8</div></div><div class="ms-row"><div class="ms-step">代回得 <i>k</i> = −<span class="frac"><span class="num">2</span><span class="den">8</span></span> = <strong>−<span class="frac"><span class="num">1</span><span class="den">4</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">以最简分数表示</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>把 (2<i>kx</i>)<sup>2</sup> 漏给 2 平方，或忘记化简 −2/8 为 −1/4。</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="puikiu-past-papers.html#p25_q2">培僑拆解秘籍 2025–26 Q2 & 2024–25 Q1 → 直达精讲</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-3" data-q="3" data-tier="t1" data-max="7">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 3 题</span>
+          <span class="q-total-badge">共 7 分</span>
+          <span class="q-ch-tag ms-only-inline">模块 2 · 第 3 题雷打不动：分式裂项 MI + 截断求和（对标 25–26 Q3）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入本题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="3" min="0" max="7" step="0.5" placeholder="—" aria-label="第3题得分"> / 7
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="3" onclick="toggleSingleMS(3)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+          <p class="sub-q"><strong>(a)</strong> 利用数学归纳法，证明对于所有正整数 <i>n</i>，</p>
+          <div class="eq-center"><span class="frac"><span class="num">1</span><span class="den">2·5</span></span> + <span class="frac"><span class="num">1</span><span class="den">5·8</span></span> + <span class="frac"><span class="num">1</span><span class="den">8·11</span></span> + … + <span class="frac"><span class="num">1</span><span class="den">(3<i>n</i> − 1)(3<i>n</i> + 2)</span></span> = <span class="frac"><span class="num"><i>n</i></span><span class="den">2(3<i>n</i> + 2)</span></span> 。 <span class="q-mark">（5 分）</span></div>
+          <p class="sub-q"><strong>(b)</strong> 利用 (a) 部，计算 <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">17</span><span class="lo"><i>k</i> = 6</span></span></span>(<span class="frac"><span class="num">17</span><span class="den">3<i>k</i> − 1</span></span> · <span class="frac"><span class="num">53</span><span class="den">3<i>k</i> + 2</span></span>) 。 <span class="q-mark">（2 分）</span></p>
+        </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 3 题 · 不可在边界以外书写）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-3">
+        <div class="ms-header">
+          <div class="ms-title">📋 培僑中文卷分步评分标准（满分 7 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（培僑中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> 设 <i>P</i>(<i>n</i>) 为命题。<br>当 <i>n</i> = 1 时，左方 = <span class="frac"><span class="num">1</span><span class="den">2·5</span></span> = <span class="frac"><span class="num">1</span><span class="den">10</span></span>；右方 = <span class="frac"><span class="num">1</span><span class="den">2[3(1)+2]</span></span> = <span class="frac"><span class="num">1</span><span class="den">10</span></span> = 左方。∴ <i>P</i>(1) 成立。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">分别计算左、右方验证 <i>n</i> = 1</div></div><div class="ms-row"><div class="ms-step">假设对某正整数 <i>k</i>，<i>P</i>(<i>k</i>) 成立，即 <span class="frac"><span class="num">1</span><span class="den">2·5</span></span> + … + <span class="frac"><span class="num">1</span><span class="den">(3<i>k</i>−1)(3<i>k</i>+2)</span></span> = <span class="frac"><span class="num"><i>k</i></span><span class="den">2(3<i>k</i>+2)</span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">写明「某正整数 <i>k</i>」</div></div><div class="ms-row"><div class="ms-step">当 <i>n</i> = <i>k</i> + 1 时，左方 = <span class="frac"><span class="num"><i>k</i></span><span class="den">2(3<i>k</i> + 2)</span></span> + <span class="frac"><span class="num">1</span><span class="den">(3<i>k</i> + 2)(3<i>k</i> + 5)</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">代入归纳假设并化简第 (<i>k</i>+1) 项分母</div></div><div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num"><i>k</i>(3<i>k</i> + 5) + 2</span><span class="den">2(3<i>k</i> + 2)(3<i>k</i> + 5)</span></span> = <span class="frac"><span class="num">(3<i>k</i> + 2)(<i>k</i> + 1)</span><span class="den">2(3<i>k</i> + 2)(3<i>k</i> + 5)</span></span> = <span class="frac"><span class="num"><i>k</i> + 1</span><span class="den">2[3(<i>k</i> + 1) + 2]</span></span> = 右方。∴ <i>P</i>(<i>k</i> + 1) 成立。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">通分后分子 3<i>k</i><sup>2</sup>+5<i>k</i>+2 十字相乘约去 (3<i>k</i>+2)</div></div><div class="ms-row"><div class="ms-step">根据数学归纳法原理，对于所有正整数 <i>n</i>，<i>P</i>(<i>n</i>) 皆成立。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">完整归纳结论分</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> 原式 = (17 × 53) [ <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">17</span><span class="lo"><i>k</i>=1</span></span></span><span class="frac"><span class="num">1</span><span class="den">(3<i>k</i>−1)(3<i>k</i>+2)</span></span> − <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi"><b>5</b></span><span class="lo"><i>k</i>=1</span></span></span><span class="frac"><span class="num">1</span><span class="den">(3<i>k</i>−1)(3<i>k</i>+2)</span></span> ] = (17 × 53) [ <span class="frac"><span class="num">17</span><span class="den">2 × 53</span></span> − <span class="frac"><span class="num">5</span><span class="den">2 × 17</span></span> ]</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">抽出 17×53 且截断减至 6 − 1 = <strong>5</strong>！</div></div><div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">17<sup>2</sup> − 5 × 53</span><span class="den">2</span></span> = <span class="frac"><span class="num">289 − 265</span><span class="den">2</span></span> = <strong>12</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">17 和 53 刚好与分母完全约光，秒出整数 12！</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>① (a) 部通分漏乘分母的系数 2（应加 2 而不是加 1）；② (b) 部错减到 <i>k</i> = 6。</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="puikiu-past-papers.html#p25_q3">培僑拆解秘籍 2025–26 Q3 & 2024–25 Q3 → 直达精讲</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-4" data-q="4" data-tier="t1" data-max="6">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 4 题</span>
+          <span class="q-total-badge">共 6 分</span>
+          <span class="q-ch-tag ms-only-inline">模块 3 · 第四象限已知 cot θ 求 cosec θ 与 sec θ（对标 25–26 Q4）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入本题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="4" min="0" max="6" step="0.5" placeholder="—" aria-label="第4题得分"> / 6
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="4" onclick="toggleSingleMS(4)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+          <p>若 cot <i>θ</i> = −<span class="frac"><span class="num">8</span><span class="den">15</span></span>，其中 <span class="frac"><span class="num">3π</span><span class="den">2</span></span> &lt; <i>θ</i> &lt; 2π，求下列三角比的真确值：</p>
+          <p class="sub-q"><strong>(a)</strong> cosec <i>θ</i> <span class="q-mark">（3 分）</span></p>
+          <p class="sub-q"><strong>(b)</strong> sec <i>θ</i> <span class="q-mark">（3 分）</span></p>
+        </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 4 题 · 不可在边界以外书写）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-4">
+        <div class="ms-header">
+          <div class="ms-title">📋 培僑中文卷分步评分标准（满分 6 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（培僑中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> cosec<sup>2</sup><i>θ</i> = 1 + cot<sup>2</sup><i>θ</i> = 1 + (−<span class="frac"><span class="num">8</span><span class="den">15</span></span>)<sup>2</sup></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">套用 1 + cot<sup>2</sup><i>θ</i> = cosec<sup>2</sup><i>θ</i></div></div><div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">289</span><span class="den">225</span></span></div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">8-15-17 勾股数：225 + 64 = 289 = 17<sup>2</sup></div></div><div class="ms-row"><div class="ms-step">∵ <span class="frac"><span class="num">3π</span><span class="den">2</span></span> &lt; <i>θ</i> &lt; 2π，<i>θ</i> 属于象限 IV，故 cosec <i>θ</i> &lt; 0 ⇒ cosec <i>θ</i> = <strong>−<span class="frac"><span class="num">17</span><span class="den">15</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">第四象限仅 cos/sec 为正，cosec 为负！</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> sec <i>θ</i> = <span class="frac"><span class="num">1</span><span class="den">cos <i>θ</i></span></span> = <span class="frac"><span class="num">cosec <i>θ</i></span><span class="den">cot <i>θ</i></span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">巧用关系式 cosec <i>θ</i> / cot <i>θ</i> = (1/sin) ÷ (cos/sin) = 1/cos = sec <i>θ</i></div></div><div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">−17/15</span><span class="den">−8/15</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">代入两负值，负负得正</div></div><div class="ms-row"><div class="ms-step">= <strong><span class="frac"><span class="num">17</span><span class="den">8</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">第四象限 sec <i>θ</i> 必为正值</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>第四象限把 cosec 与 sec 的正负号写反！</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="puikiu-past-papers.html#p25_q4">培僑拆解秘籍 2025–26 Q4 → 直达精讲</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-5" data-q="5" data-tier="t1" data-max="5">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 5 题</span>
+          <span class="q-total-badge">共 5 分</span>
+          <span class="q-ch-tag ms-only-inline">模块 1 · ∑λₖxᵏ 系数比值求 s（对标 25–26 Q5）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入本题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="5" min="0" max="5" step="0.5" placeholder="—" aria-label="第5题得分"> / 5
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="5" onclick="toggleSingleMS(5)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+          <p>设 (3 + <span class="frac"><span class="num"><i>x</i></span><span class="den">3</span></span>)<sup>11</sup> = <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">11</span><span class="lo"><i>k</i> = 0</span></span></span><i>λ</i><sub><i>k</i></sub><i>x</i><sup><i>k</i></sup> 。若 <span class="frac"><span class="num"><i>λ</i><sub><i>s</i></sub></span><span class="den"><i>λ</i><sub><i>s</i>+1</sub></span></span> = 18，求 <i>s</i> 的值。 <span class="q-mark">（5 分）</span></p>
+        </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 5 题 · 不可在边界以外书写）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-5">
+        <div class="ms-header">
+          <div class="ms-title">📋 培僑中文卷分步评分标准（满分 5 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（培僑中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step">(3 + <span class="frac"><span class="num"><i>x</i></span><span class="den">3</span></span>)<sup>11</sup> = <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">11</span><span class="lo"><i>r</i>=0</span></span></span><i>C</i><sup>11</sup><sub><i>r</i></sub> · 3<sup>11−<i>r</i></sup>(<span class="frac"><span class="num"><i>x</i></span><span class="den">3</span></span>)<sup><i>r</i></sup> = <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">11</span><span class="lo"><i>r</i>=0</span></span></span><i>C</i><sup>11</sup><sub><i>r</i></sub> · 3<sup>11−2<i>r</i></sup><i>x</i><sup><i>r</i></sup></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">合并底数 3 的指数为 11 − 2<i>r</i></div></div><div class="ms-row"><div class="ms-step">∴ <i>λ</i><sub><i>s</i></sub> = <i>C</i><sup>11</sup><sub><i>s</i></sub> · 3<sup>11−2<i>s</i></sup>，<i>λ</i><sub><i>s</i>+1</sub> = <i>C</i><sup>11</sup><sub><i>s</i>+1</sub> · 3<sup>9−2<i>s</i></sup> 。<br>由 <span class="frac"><span class="num"><i>λ</i><sub><i>s</i></sub></span><span class="den"><i>λ</i><sub><i>s</i>+1</sub></span></span> = 18 得 <span class="frac"><span class="num"><i>C</i><sup>11</sup><sub><i>s</i></sub> · 3<sup>2</sup></span><span class="den"><i>C</i><sup>11</sup><sub><i>s</i>+1</sub></span></span> = 18 ⇒ <span class="frac"><span class="num"><i>C</i><sup>11</sup><sub><i>s</i></sub></span><span class="den"><i>C</i><sup>11</sup><sub><i>s</i>+1</sub></span></span> = 2</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">3<sup>(11−2<i>s</i>)−(9−2<i>s</i>)</sup> = 3<sup>2</sup> = 9，两边除以 9 得 2</div></div><div class="ms-row"><div class="ms-step"><span class="frac"><span class="num">11! / [<i>s</i>!(11−<i>s</i>)!]</span><span class="den">11! / [(<i>s</i>+1)!(10−<i>s</i>)!]</span></span> = 2 ⇒ <span class="frac"><span class="num">(<i>s</i>+1)!(10−<i>s</i>)!</span><span class="den"><i>s</i>!(11−<i>s</i>)!</span></span> = 2</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">展开组合数并化繁分数</div></div><div class="ms-row"><div class="ms-step"><span class="frac"><span class="num"><i>s</i> + 1</span><span class="den">11 − <i>s</i></span></span> = 2 ⇒ <i>s</i> + 1 = 22 − 2<i>s</i> ⇒ 3<i>s</i> = 21</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">约去 <i>s</i>! 与 (10−<i>s</i>)!</div></div><div class="ms-row"><div class="ms-step">∴ <i>s</i> = <strong>7</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">验算：<i>C</i><sup>11</sup><sub>7</sub>/<i>C</i><sup>11</sup><sub>8</sub> = 330/165 = 2，2 × 9 = 18！</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>把 3<sup>11−2<i>s</i></sup> ÷ 3<sup>9−2<i>s</i></sup> 错算成 3<sup>1</sup> = 3（应是 3<sup>2</sup> = 9）。</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="puikiu-past-papers.html#p25_q5">培僑拆解秘籍 2025–26 Q5 & 2024–25 Q9 → 直达精讲</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-6" data-q="6" data-tier="t1" data-max="9">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 6 题</span>
+          <span class="q-total-badge">共 9 分</span>
+          <span class="q-ch-tag ms-only-inline">模块 3 · 每年必考 9 分同角与诱导化简 3 连发（对标 25–26 Q6 & 24–25 Q4）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入本题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="6" min="0" max="9" step="0.5" placeholder="—" aria-label="第6题得分"> / 9
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="6" onclick="toggleSingleMS(6)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+          <p>化简下列各式：</p>
+          <p class="sub-q"><strong>(a)</strong> <span class="frac"><span class="num">cos<sup>2</sup><i>x</i></span><span class="den">1 + cosec <i>x</i></span></span> + <span class="frac"><span class="num">cos<sup>2</sup><i>x</i></span><span class="den">1 − cosec <i>x</i></span></span> <span class="q-mark">（3 分）</span></p>
+          <p class="sub-q"><strong>(b)</strong> <span class="frac"><span class="num">sec <i>x</i></span><span class="den">sec <i>x</i> − 1</span></span> + <span class="frac"><span class="num">sec <i>x</i></span><span class="den">sec <i>x</i> + 1</span></span> <span class="q-mark">（3 分）</span></p>
+          <p class="sub-q"><strong>(c)</strong> cot(π − <i>x</i>) + cos(<span class="frac"><span class="num">3π</span><span class="den">2</span></span> − <i>x</i>) sec(2π − <i>x</i>) <span class="q-mark">（3 分）</span></p>
+        </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 6 题 · 不可在边界以外书写）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-6">
+        <div class="ms-header">
+          <div class="ms-title">📋 培僑中文卷分步评分标准（满分 9 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（培僑中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> 原式 = <span class="frac"><span class="num">cos<sup>2</sup><i>x</i>(1 − cosec <i>x</i>) + cos<sup>2</sup><i>x</i>(1 + cosec <i>x</i>)</span><span class="den">1 − cosec<sup>2</sup><i>x</i></span></span> = <span class="frac"><span class="num">2 cos<sup>2</sup><i>x</i></span><span class="den">−cot<sup>2</sup><i>x</i></span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M+1M</span></div><div class="ms-note">通分消去交叉项 (1M)，用 1 − cosec<sup>2</sup><i>x</i> = −cot<sup>2</sup><i>x</i> (1M)</div></div><div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">2 cos<sup>2</sup><i>x</i></span><span class="den">−cos<sup>2</sup><i>x</i> / sin<sup>2</sup><i>x</i></span></span> = <strong>−2 sin<sup>2</sup><i>x</i></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">勿漏负号</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> 原式 = <span class="frac"><span class="num">sec <i>x</i>(sec <i>x</i> + 1) + sec <i>x</i>(sec <i>x</i> − 1)</span><span class="den">sec<sup>2</sup><i>x</i> − 1</span></span> = <span class="frac"><span class="num">2 sec<sup>2</sup><i>x</i></span><span class="den">tan<sup>2</sup><i>x</i></span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M+1M</span></div><div class="ms-note">通分得 2 sec<sup>2</sup><i>x</i> (1M)，分母 sec<sup>2</sup><i>x</i> − 1 = tan<sup>2</sup><i>x</i> (1M)</div></div><div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">2 / cos<sup>2</sup><i>x</i></span><span class="den">sin<sup>2</sup><i>x</i> / cos<sup>2</sup><i>x</i></span></span> = <strong>2 cosec<sup>2</sup><i>x</i></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">约去 cos<sup>2</sup><i>x</i> 得最简形式</div></div><div class="ms-row"><div class="ms-step"><strong>(c)</strong> 原式 = (−cot <i>x</i>) + (−sin <i>x</i>)(sec <i>x</i>) = −<span class="frac"><span class="num">cos <i>x</i></span><span class="den">sin <i>x</i></span></span> − <span class="frac"><span class="num">sin <i>x</i></span><span class="den">cos <i>x</i></span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">三象限诱导角全翻对：Q2 cot 为负；Q3 cos(3π/2−<i>x</i>)=−sin <i>x</i>；Q4 sec 为正！</div></div><div class="ms-row"><div class="ms-step">= −<span class="frac"><span class="num">cos<sup>2</sup><i>x</i> + sin<sup>2</sup><i>x</i></span><span class="den">sin <i>x</i> cos <i>x</i></span></span> = −<span class="frac"><span class="num">1</span><span class="den">sin <i>x</i> cos <i>x</i></span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">通分分子归 1</div></div><div class="ms-row"><div class="ms-step">= <strong>−sec <i>x</i> cosec <i>x</i></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">简洁完美</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>① (a) 部漏掉 1 − cosec<sup>2</sup><i>x</i> = −cot<sup>2</sup><i>x</i> 的负号；② (c) 部把 cos(3π/2 − <i>x</i>) 错翻成 +sin <i>x</i>（第三象限 cos 必为负！）。</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="puikiu-past-papers.html#p25_q6">培僑拆解秘籍 2025–26 Q6 & 2024–25 Q4 → 直达精讲</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-7" data-q="7" data-tier="t2" data-max="8">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 7 题</span>
+          <span class="q-total-badge">共 8 分</span>
+          <span class="q-ch-tag ms-only-inline">模块 4 · 双方程：增根舍去 + 移项和差化积（对标 25–26 Q7）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入本题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="7" min="0" max="8" step="0.5" placeholder="—" aria-label="第7题得分"> / 8
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="7" onclick="toggleSingleMS(7)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+          <p>解下列各方程：</p>
+          <p class="sub-q"><strong>(a)</strong> tan <i>x</i> = cos <i>x</i> − sec <i>x</i>，其中 0 ≤ <i>x</i> ≤ 2π； <span class="q-mark">（4 分）</span></p>
+          <p class="sub-q"><strong>(b)</strong> cos 4<i>x</i> + sin 3<i>x</i> = sin 5<i>x</i>，其中 0 &lt; <i>x</i> &lt; π。 <span class="q-mark">（4 分）</span></p>
+        </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 7 题 · 不可在边界以外书写）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-7">
+        <div class="ms-header">
+          <div class="ms-title">📋 培僑中文卷分步评分标准（满分 8 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（培僑中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> <span class="frac"><span class="num">sin <i>x</i></span><span class="den">cos <i>x</i></span></span> = cos <i>x</i> − <span class="frac"><span class="num">1</span><span class="den">cos <i>x</i></span></span> ⇒ sin <i>x</i> = cos<sup>2</sup><i>x</i> − 1 = −sin<sup>2</sup><i>x</i></div><div class="ms-mark"><span class="mk-badge mk-m">1M+1M</span></div><div class="ms-note">两边同乘 cos <i>x</i> (1M)，用 cos<sup>2</sup><i>x</i> − 1 = −sin<sup>2</sup><i>x</i> (1M)</div></div><div class="ms-row"><div class="ms-step">sin<sup>2</sup><i>x</i> + sin <i>x</i> = 0 ⇒ sin <i>x</i> (sin <i>x</i> + 1) = 0 ⇒ sin <i>x</i> = 0 或 sin <i>x</i> = −1</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">提公因式保根</div></div><div class="ms-row"><div class="ms-step">在 0 ≤ <i>x</i> ≤ 2π 内，<i>x</i> = <strong>0，π 或 2π</strong>；而 <i>x</i> = <span class="frac"><span class="num">3π</span><span class="den">2</span></span> 须<strong>舍去</strong>（因 cos(<span class="frac"><span class="num">3π</span><span class="den">2</span></span>) = 0 使 tan <i>x</i> 与 sec <i>x</i> 无定义！）。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note"><strong>必考增根陷阱：</strong>不舍去 3π/2 直接扣 1A！</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> 移项：cos 4<i>x</i> = sin 5<i>x</i> − sin 3<i>x</i> = 2 cos(<span class="frac"><span class="num">5<i>x</i>+3<i>x</i></span><span class="den">2</span></span>) sin(<span class="frac"><span class="num">5<i>x</i>−3<i>x</i></span><span class="den">2</span></span>) = 2 cos 4<i>x</i> sin <i>x</i></div><div class="ms-mark"><span class="mk-badge mk-m">1M+1M</span></div><div class="ms-note">同函数 sin 移到一边和差化积 (1M+1M)</div></div><div class="ms-row"><div class="ms-step">cos 4<i>x</i> (2 sin <i>x</i> − 1) = 0 ⇒ cos 4<i>x</i> = 0 或 sin <i>x</i> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">严禁约去 cos 4<i>x</i>！</div></div><div class="ms-row"><div class="ms-step">① 0 &lt; 4<i>x</i> &lt; 4π ⇒ 4<i>x</i> = <span class="frac"><span class="num">π</span><span class="den">2</span></span>, <span class="frac"><span class="num">3π</span><span class="den">2</span></span>, <span class="frac"><span class="num">5π</span><span class="den">2</span></span>, <span class="frac"><span class="num">7π</span><span class="den">2</span></span> ⇒ <i>x</i> = <span class="frac"><span class="num">π</span><span class="den">8</span></span>, <span class="frac"><span class="num">3π</span><span class="den">8</span></span>, <span class="frac"><span class="num">5π</span><span class="den">8</span></span>, <span class="frac"><span class="num">7π</span><span class="den">8</span></span>；<br>② 0 &lt; <i>x</i> &lt; π ⇒ <i>x</i> = <span class="frac"><span class="num">π</span><span class="den">6</span></span>, <span class="frac"><span class="num">5π</span><span class="den">6</span></span>。<br>∴ <i>x</i> = <strong><span class="frac"><span class="num">π</span><span class="den">8</span></span>，<span class="frac"><span class="num">π</span><span class="den">6</span></span>，<span class="frac"><span class="num">3π</span><span class="den">8</span></span>，<span class="frac"><span class="num">5π</span><span class="den">8</span></span>，<span class="frac"><span class="num">5π</span><span class="den">6</span></span> 或 <span class="frac"><span class="num">7π</span><span class="den">8</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">全部 6 个弧度根无遗漏</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>① (a) 部忘记检查原式分母 cos <i>x</i> ≠ 0 留着 3π/2；② (b) 部没把范围扩成 0 &lt; 4<i>x</i> &lt; 4π 漏掉 5π/8、7π/8。</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="puikiu-past-papers.html#p25_q7">培僑拆解秘籍 2025–26 Q7 → 直达精讲</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-8" data-q="8" data-tier="t2" data-max="6">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 8 题</span>
+          <span class="q-total-badge">共 6 分</span>
+          <span class="q-ch-tag ms-only-inline">模块 4 · 和差化积分母裂项 + 由此解方程（对标 25–26 Q8）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入本题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="8" min="0" max="6" step="0.5" placeholder="—" aria-label="第8题得分"> / 6
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="8" onclick="toggleSingleMS(8)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+          <p class="sub-q"><strong>(a)</strong> 证明 <span class="frac"><span class="num">cos 3<i>x</i> + cos 2<i>x</i></span><span class="den">cos 5<i>x</i> + cos <i>x</i></span></span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span>(sec 2<i>x</i> + sec 3<i>x</i>)（其中分母不为零）。 <span class="q-mark">（2 分）</span></p>
+          <p class="sub-q"><strong>(b)</strong> 由此，解方程 <span class="frac"><span class="num">cos 3<i>x</i> + cos 2<i>x</i></span><span class="den">cos 5<i>x</i> + cos <i>x</i></span></span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> sec 2<i>x</i> + 1，其中 0 ≤ <i>x</i> ≤ π。 <span class="q-mark">（4 分）</span></p>
+        </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 8 题 · 不可在边界以外书写）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-8">
+        <div class="ms-header">
+          <div class="ms-title">📋 培僑中文卷分步评分标准（满分 6 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（培僑中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> 左方 = <span class="frac"><span class="num">cos 3<i>x</i> + cos 2<i>x</i></span><span class="den">2 cos 3<i>x</i> cos 2<i>x</i></span></span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span>(<span class="frac"><span class="num">cos 3<i>x</i></span><span class="den">cos 3<i>x</i> cos 2<i>x</i></span></span> + <span class="frac"><span class="num">cos 2<i>x</i></span><span class="den">cos 3<i>x</i> cos 2<i>x</i></span></span>)</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">分母和差化积得 2 cos 3<i>x</i> cos 2<i>x</i>，分子拆成两项约分</div></div><div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">1</span><span class="den">2</span></span>(sec 2<i>x</i> + sec 3<i>x</i>) = 右方。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">两行证毕</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> 由 (a)，<span class="frac"><span class="num">1</span><span class="den">2</span></span>(sec 2<i>x</i> + sec 3<i>x</i>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span> sec 2<i>x</i> + 1 ⇒ <span class="frac"><span class="num">1</span><span class="den">2</span></span> sec 3<i>x</i> = 1</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">两边消去 1/2 sec 2<i>x</i></div></div><div class="ms-row"><div class="ms-step">sec 3<i>x</i> = 2 ⇒ cos 3<i>x</i> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">转回余弦方程</div></div><div class="ms-row"><div class="ms-step">由 0 ≤ <i>x</i> ≤ π 得 <strong>0 ≤ 3<i>x</i> ≤ 3π</strong>，故 3<i>x</i> = <span class="frac"><span class="num">π</span><span class="den">3</span></span>，<span class="frac"><span class="num">5π</span><span class="den">3</span></span> 或 <span class="frac"><span class="num">7π</span><span class="den">3</span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">扩范围至 [0, 3π] 找全 3 个解（注意第 3 轮 2π + π/3 = 7π/3 在范围内！）</div></div><div class="ms-row"><div class="ms-step">∴ <i>x</i> = <strong><span class="frac"><span class="num">π</span><span class="den">9</span></span>，<span class="frac"><span class="num">5π</span><span class="den">9</span></span> 或 <span class="frac"><span class="num">7π</span><span class="den">9</span></span></strong> 。（检验分母 cos 3<i>x</i> cos 2<i>x</i> 均不为 0）</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">3 个根全对且无增根</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>解 cos 3<i>x</i> = 1/2 时只找了第一圈 [0, 2π] 的 π/3 和 5π/3，忘记 0 ≤ 3<i>x</i> ≤ 3π 还包括 2π + π/3 = 7π/3！</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="puikiu-past-papers.html#p25_q8">培僑拆解秘籍 2025–26 Q8 → 直达精讲</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-9" data-q="9" data-tier="t2" data-max="6">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 9 题</span>
+          <span class="q-total-badge">共 6 分</span>
+          <span class="q-ch-tag ms-only-inline">模块 4 · 复角与积化和差双恒等式证明（对标 25–26 Q9）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入本题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="9" min="0" max="6" step="0.5" placeholder="—" aria-label="第9题得分"> / 6
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="9" onclick="toggleSingleMS(9)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+          <p>证明下列各恒等式：</p>
+          <p class="sub-q"><strong>(a)</strong> cos<sup>2</sup>(<i>x</i> + <i>y</i>) + 2 sin <i>x</i> sin <i>y</i> cos(<i>x</i> + <i>y</i>) = cos<sup>2</sup><i>x</i> − sin<sup>2</sup><i>y</i> <span class="q-mark">（3 分）</span></p>
+          <p class="sub-q"><strong>(b)</strong> sin(2<i>x</i> + <i>y</i>) cos <i>y</i> = sin(<i>x</i> + <i>y</i>) cos(<i>x</i> + <i>y</i>) + sin <i>x</i> cos <i>x</i> <span class="q-mark">（3 分）</span></p>
+        </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 9 题 · 不可在边界以外书写）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-9">
+        <div class="ms-header">
+          <div class="ms-title">📋 培僑中文卷分步评分标准（满分 6 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（培僑中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> 左方 = cos(<i>x</i> + <i>y</i>) [ cos(<i>x</i> + <i>y</i>) + 2 sin <i>x</i> sin <i>y</i> ]<br>= (cos <i>x</i> cos <i>y</i> − sin <i>x</i> sin <i>y</i>)(cos <i>x</i> cos <i>y</i> + sin <i>x</i> sin <i>y</i>)</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">先提公因式 cos(<i>x</i>+<i>y</i>)，立刻凑出平方差！</div></div><div class="ms-row"><div class="ms-step">= cos<sup>2</sup><i>x</i> cos<sup>2</sup><i>y</i> − sin<sup>2</sup><i>x</i> sin<sup>2</sup><i>y</i> = cos<sup>2</sup><i>x</i>(1 − sin<sup>2</sup><i>y</i>) − (1 − cos<sup>2</sup><i>x</i>) sin<sup>2</sup><i>y</i></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">右方是 cos<sup>2</sup><i>x</i> − sin<sup>2</sup><i>y</i>，故把 cos<sup>2</sup><i>y</i> 与 sin<sup>2</sup><i>x</i> 换掉</div></div><div class="ms-row"><div class="ms-step">= cos<sup>2</sup><i>x</i> − sin<sup>2</sup><i>y</i> = 右方。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">交叉项 ±cos<sup>2</sup><i>x</i> sin<sup>2</sup><i>y</i> 抵消</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> 左方 = <span class="frac"><span class="num">1</span><span class="den">2</span></span> [ sin(2<i>x</i> + 2<i>y</i>) + sin 2<i>x</i> ]</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">卷头积化和差：2 sin <i>A</i> cos <i>B</i> = sin(<i>A</i>+<i>B</i>) + sin(<i>A</i>−<i>B</i>)</div></div><div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">1</span><span class="den">2</span></span> [ 2 sin(<i>x</i> + <i>y</i>) cos(<i>x</i> + <i>y</i>) + 2 sin <i>x</i> cos <i>x</i> ]</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">两项同时套用二倍角公式</div></div><div class="ms-row"><div class="ms-step">= sin(<i>x</i> + <i>y</i>) cos(<i>x</i> + <i>y</i>) + sin <i>x</i> cos <i>x</i> = 右方。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">优雅证毕</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>(b) 部把 sin(2<i>x</i> + <i>y</i>) 强行复角展开，忘记积化和差三行就能证完。</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="puikiu-past-papers.html#p25_q9">培僑拆解秘籍 2025–26 Q9 → 直达精讲</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-10" data-q="10" data-tier="t2" data-max="6">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 10 题</span>
+          <span class="q-total-badge">共 6 分</span>
+          <span class="q-ch-tag ms-only-inline">模块 5 · 证明 cot(A + B) + 韦达定理不解方程求值（对标 24–25 Q11）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入本题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="10" min="0" max="6" step="0.5" placeholder="—" aria-label="第10题得分"> / 6
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="10" onclick="toggleSingleMS(10)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+          <p class="sub-q"><strong>(a)</strong> 证明 cot(<i>A</i> + <i>B</i>) = <span class="frac"><span class="num">cot <i>A</i> cot <i>B</i> − 1</span><span class="den">cot <i>A</i> + cot <i>B</i></span></span> 。 <span class="q-mark">（3 分）</span></p>
+          <p class="sub-q"><strong>(b)</strong> 已知 cot <i>A</i> 及 cot <i>B</i> 是方程 3<i>x</i><sup>2</sup> − 4<i>x</i> − 2 = 0 的两根。试不解该方程，求 cot(<i>A</i> + <i>B</i>) 及 sin<sup>2</sup>(<i>A</i> + <i>B</i>) 的真确值。 <span class="q-mark">（3 分）</span></p>
+        </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 10 题 · 不可在边界以外书写）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-10">
+        <div class="ms-header">
+          <div class="ms-title">📋 培僑中文卷分步评分标准（满分 6 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（培僑中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> 左方 = <span class="frac"><span class="num">1</span><span class="den">tan(<i>A</i> + <i>B</i>)</span></span> = <span class="frac"><span class="num">1 − tan <i>A</i> tan <i>B</i></span><span class="den">tan <i>A</i> + tan <i>B</i></span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">用倒数关系及卷头 tan(<i>A</i>+<i>B</i>) 公式</div></div><div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">(1 − tan <i>A</i> tan <i>B</i>) / (tan <i>A</i> tan <i>B</i>)</span><span class="den">(tan <i>A</i> + tan <i>B</i>) / (tan <i>A</i> tan <i>B</i>)</span></span> = <span class="frac"><span class="num">cot <i>A</i> cot <i>B</i> − 1</span><span class="den">cot <i>B</i> + cot <i>A</i></span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">分子分母同除以 tan <i>A</i> tan <i>B</i></div></div><div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">cot <i>A</i> cot <i>B</i> − 1</span><span class="den">cot <i>A</i> + cot <i>B</i></span></span> = 右方。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">证毕</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> 由根与系数关系：cot <i>A</i> + cot <i>B</i> = <span class="frac"><span class="num">4</span><span class="den">3</span></span>，&nbsp; cot <i>A</i> cot <i>B</i> = −<span class="frac"><span class="num">2</span><span class="den">3</span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">注意两根之和 = −(−4)/3 = +4/3！</div></div><div class="ms-row"><div class="ms-step">∴ cot(<i>A</i> + <i>B</i>) = <span class="frac"><span class="num">−2/3 − 1</span><span class="den">4/3</span></span> = <span class="frac"><span class="num">−5/3</span><span class="den">4/3</span></span> = <strong>−<span class="frac"><span class="num">5</span><span class="den">4</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">得出 cot(<i>A</i>+<i>B</i>)</div></div><div class="ms-row"><div class="ms-step">又 cosec<sup>2</sup>(<i>A</i> + <i>B</i>) = 1 + cot<sup>2</sup>(<i>A</i> + <i>B</i>) = 1 + <span class="frac"><span class="num">25</span><span class="den">16</span></span> = <span class="frac"><span class="num">41</span><span class="den">16</span></span> ⇒ sin<sup>2</sup>(<i>A</i> + <i>B</i>) = <strong><span class="frac"><span class="num">16</span><span class="den">41</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">由 1 + cot<sup>2</sup> = cosec<sup>2</sup> = 1/sin<sup>2</sup> 一步得出！</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>把韦达定理两根之和的符号弄错，或忘记 sin<sup>2</sup> = 1/(1 + cot<sup>2</sup>)。</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="puikiu-past-papers.html#p24_q11">培僑拆解秘籍 2024–25 Q11 → 直达精讲</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-11" data-q="11" data-tier="t3" data-max="7">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 11 题</span>
+          <span class="q-total-badge">共 7 分</span>
+          <span class="q-ch-tag ms-only-inline">模块 6 · 压轴① 变式：cos 3θ = cos 2θ 证明 cos(2π/5)（对标 25–26 Q11 & 24–25 Q13）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入本题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="11" min="0" max="7" step="0.5" placeholder="—" aria-label="第11题得分"> / 7
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="11" onclick="toggleSingleMS(11)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+          <p class="sub-q"><strong>(a)</strong> 证明 <span class="frac"><span class="num">2π</span><span class="den">5</span></span> 为方程 cos 3<i>θ</i> = cos 2<i>θ</i> 的根。 <span class="q-mark">（1 分）</span></p>
+          <p class="sub-q"><strong>(b)</strong> 以 cos <i>θ</i> 表示 cos 3<i>θ</i> 。 <span class="q-mark">（3 分）</span></p>
+          <p class="sub-q"><strong>(c)</strong> 利用 (a) 部及 (b) 部的结果，证明 cos <span class="frac"><span class="num">2π</span><span class="den">5</span></span> = <span class="frac"><span class="num"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">5</span></span> − 1</span><span class="den">4</span></span> 。 <span class="q-mark">（3 分）</span></p>
+        </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 11 题 · 不可在边界以外书写）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-11">
+        <div class="ms-header">
+          <div class="ms-title">📋 培僑中文卷分步评分标准（满分 7 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（培僑中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> 把 <i>θ</i> = <span class="frac"><span class="num">2π</span><span class="den">5</span></span> 代入：左方 = cos <span class="frac"><span class="num">6π</span><span class="den">5</span></span> = cos(2π − <span class="frac"><span class="num">4π</span><span class="den">5</span></span>) = cos <span class="frac"><span class="num">4π</span><span class="den">5</span></span> = cos 2(<span class="frac"><span class="num">2π</span><span class="den">5</span></span>) = 右方。∴ <span class="frac"><span class="num">2π</span><span class="den">5</span></span> 为方程的根。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">利用 6π/5 + 4π/5 = 2π 及 cos(2π − <i>α</i>) = cos <i>α</i></div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> cos 3<i>θ</i> = cos(2<i>θ</i> + <i>θ</i>) = cos 2<i>θ</i> cos <i>θ</i> − sin 2<i>θ</i> sin <i>θ</i></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">拆成 2<i>θ</i> + <i>θ</i></div></div><div class="ms-row"><div class="ms-step">= (2 cos<sup>2</sup><i>θ</i> − 1) cos <i>θ</i> − (2 sin <i>θ</i> cos <i>θ</i>) sin <i>θ</i> = 2 cos<sup>3</sup><i>θ</i> − cos <i>θ</i> − 2(1 − cos<sup>2</sup><i>θ</i>) cos <i>θ</i></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">将 sin<sup>2</sup><i>θ</i> 换成 1 − cos<sup>2</sup><i>θ</i></div></div><div class="ms-row"><div class="ms-step">= <strong>4 cos<sup>3</sup><i>θ</i> − 3 cos <i>θ</i></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">必背三倍角余弦公式</div></div><div class="ms-row"><div class="ms-step"><strong>(c)</strong> 由 (a)(b)，4 cos<sup>3</sup><span class="frac"><span class="num">2π</span><span class="den">5</span></span> − 3 cos <span class="frac"><span class="num">2π</span><span class="den">5</span></span> = 2 cos<sup>2</sup><span class="frac"><span class="num">2π</span><span class="den">5</span></span> − 1 ⇒ 4 cos<sup>3</sup><span class="frac"><span class="num">2π</span><span class="den">5</span></span> − 2 cos<sup>2</sup><span class="frac"><span class="num">2π</span><span class="den">5</span></span> − 3 cos <span class="frac"><span class="num">2π</span><span class="den">5</span></span> + 1 = 0</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">化为三次方程</div></div><div class="ms-row"><div class="ms-step">(cos <span class="frac"><span class="num">2π</span><span class="den">5</span></span> − 1)(4 cos<sup>2</sup><span class="frac"><span class="num">2π</span><span class="den">5</span></span> + 2 cos <span class="frac"><span class="num">2π</span><span class="den">5</span></span> − 1) = 0。<br>因 cos <span class="frac"><span class="num">2π</span><span class="den">5</span></span> ≠ 1，故 4 cos<sup>2</sup><span class="frac"><span class="num">2π</span><span class="den">5</span></span> + 2 cos <span class="frac"><span class="num">2π</span><span class="den">5</span></span> − 1 = 0 ⇒ cos <span class="frac"><span class="num">2π</span><span class="den">5</span></span> = <span class="frac"><span class="num">−2 ± <span class="rad"><span class="rad-sym">√</span><span class="rad-body">20</span></span></span><span class="den">8</span></span> = <span class="frac"><span class="num">−1 ± <span class="rad"><span class="rad-sym">√</span><span class="rad-body">5</span></span></span><span class="den">4</span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">分解因式 (<i>x</i>−1) 并套求根公式</div></div><div class="ms-row"><div class="ms-step">∵ 0 &lt; <span class="frac"><span class="num">2π</span><span class="den">5</span></span> &lt; <span class="frac"><span class="num">π</span><span class="den">2</span></span>（第一象限），cos <span class="frac"><span class="num">2π</span><span class="den">5</span></span> &gt; 0，故舍去 <span class="frac"><span class="num">−1 − <span class="rad"><span class="rad-sym">√</span><span class="rad-body">5</span></span></span><span class="den">4</span></span>，得 cos <span class="frac"><span class="num">2π</span><span class="den">5</span></span> = <strong><span class="frac"><span class="num"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">5</span></span> − 1</span><span class="den">4</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">第一象限定正号，完美证毕</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>因式分解 4<i>x</i><sup>3</sup> − 2<i>x</i><sup>2</sup> − 3<i>x</i> + 1 时忘记试根 <i>x</i> = 1（记住 <i>θ</i> = 0 永远是 cos 3<i>θ</i> = cos 2<i>θ</i> 的平凡根，故 <i>x</i> − 1 必为因式！）。</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="puikiu-past-papers.html#p25_q11">培僑拆解秘籍 2025–26 Q11 & 2024–25 Q13 → 直达精讲</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-12" data-q="12" data-tier="t3" data-max="8">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 12 题</span>
+          <span class="q-total-badge">共 8 分</span>
+          <span class="q-ch-tag ms-only-inline">模块 6 · 压轴① 变式：四次方程 16x⁴ − 16x² + 1 = 0 求 cos(π/12)（对标 25–26 Q12）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入本题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="12" min="0" max="8" step="0.5" placeholder="—" aria-label="第12题得分"> / 8
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="12" onclick="toggleSingleMS(12)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+          <p class="sub-q"><strong>(a)</strong> 证明 cos 4<i>θ</i> = 8 cos<sup>4</sup><i>θ</i> − 8 cos<sup>2</sup><i>θ</i> + 1 。 <span class="q-mark">（2 分）</span></p>
+          <p class="sub-q"><strong>(b)</strong> 由 (a)，证明 cos <span class="frac"><span class="num">π</span><span class="den">12</span></span> 为 16<i>x</i><sup>4</sup> − 16<i>x</i><sup>2</sup> + 1 = 0 的根。 <span class="q-mark">（3 分）</span></p>
+          <p class="sub-q"><strong>(c)</strong> 由此，以根式表示 cos <span class="frac"><span class="num">π</span><span class="den">12</span></span> 。 <span class="q-mark">（3 分）</span></p>
+        </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 12 题 · 不可在边界以外书写）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-12">
+        <div class="ms-header">
+          <div class="ms-title">📋 培僑中文卷分步评分标准（满分 8 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（培僑中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> 左方 = 2 cos<sup>2</sup> 2<i>θ</i> − 1 = 2(2 cos<sup>2</sup><i>θ</i> − 1)<sup>2</sup> − 1</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">连续两次套用 cos 2<i>α</i> = 2 cos<sup>2</sup><i>α</i> − 1</div></div><div class="ms-row"><div class="ms-step">= 2(4 cos<sup>4</sup><i>θ</i> − 4 cos<sup>2</sup><i>θ</i> + 1) − 1 = 8 cos<sup>4</sup><i>θ</i> − 8 cos<sup>2</sup><i>θ</i> + 1 = 右方。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">两步证毕</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> 把 <i>θ</i> = <span class="frac"><span class="num">π</span><span class="den">12</span></span> 代入 (a)：cos <span class="frac"><span class="num">π</span><span class="den">3</span></span> = 8 cos<sup>4</sup><span class="frac"><span class="num">π</span><span class="den">12</span></span> − 8 cos<sup>2</sup><span class="frac"><span class="num">π</span><span class="den">12</span></span> + 1</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">注意 4 × (π/12) = π/3！</div></div><div class="ms-row"><div class="ms-step"><span class="frac"><span class="num">1</span><span class="den">2</span></span> = 8 cos<sup>4</sup><span class="frac"><span class="num">π</span><span class="den">12</span></span> − 8 cos<sup>2</sup><span class="frac"><span class="num">π</span><span class="den">12</span></span> + 1 ⇒ 16 cos<sup>4</sup><span class="frac"><span class="num">π</span><span class="den">12</span></span> − 16 cos<sup>2</sup><span class="frac"><span class="num">π</span><span class="den">12</span></span> + 2 = 1</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">代入 cos(π/3) = 1/2 并两边乘 2</div></div><div class="ms-row"><div class="ms-step">16 cos<sup>4</sup><span class="frac"><span class="num">π</span><span class="den">12</span></span> − 16 cos<sup>2</sup><span class="frac"><span class="num">π</span><span class="den">12</span></span> + 1 = 0。∴ cos <span class="frac"><span class="num">π</span><span class="den">12</span></span> 为 16<i>x</i><sup>4</sup> − 16<i>x</i><sup>2</sup> + 1 = 0 的根。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">证毕</div></div><div class="ms-row"><div class="ms-step"><strong>(c)</strong> <i>x</i><sup>2</sup> = <span class="frac"><span class="num">16 ± <span class="rad"><span class="rad-sym">√</span><span class="rad-body">256 − 64</span></span></span><span class="den">32</span></span> = <span class="frac"><span class="num">16 ± 8<span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span></span><span class="den">32</span></span> = <span class="frac"><span class="num">2 ± <span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span></span><span class="den">4</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">√192 = 8√3，上下除以 8</div></div><div class="ms-row"><div class="ms-step"><i>x</i> = ± <span class="frac"><span class="num"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">2 ± <span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span></span></span></span><span class="den">2</span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">列出全部 4 个实根</div></div><div class="ms-row"><div class="ms-step">∵ 0 &lt; <span class="frac"><span class="num">π</span><span class="den">12</span></span> &lt; <span class="frac"><span class="num">π</span><span class="den">4</span></span> ⇒ <span class="frac"><span class="num"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">2</span></span></span><span class="den">2</span></span> &lt; cos <span class="frac"><span class="num">π</span><span class="den">12</span></span> &lt; 1，而 <span class="frac"><span class="num"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">2 − <span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span></span></span></span><span class="den">2</span></span> &lt; <span class="frac"><span class="num"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">2</span></span></span><span class="den">2</span></span>（舍去），<br>∴ cos <span class="frac"><span class="num">π</span><span class="den">12</span></span> = <strong><span class="frac"><span class="num"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">2 + <span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span></span></span></span><span class="den">2</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note"><strong>必背定号法：</strong>cos 在 (0, π/2) 递减，故小角 π/12 的余弦大于 √2/2，必须取加号！</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>混淆 sin 与 cos 的单调性——0 &lt; π/12 &lt; π/4 时，<strong>cos(π/12) &gt; cos(π/4) = √2/2</strong>，所以取「+」号而不是「−」号！</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="puikiu-past-papers.html#p25_q12">培僑拆解秘籍 2025–26 Q12 & 2025–26 Q14 → 直达精讲</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-13" data-q="13" data-tier="t3" data-max="9">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 13 题</span>
+          <span class="q-total-badge">共 9 分</span>
+          <span class="q-ch-tag ms-only-inline">模块 7 · 压轴② 变式：三角数学归纳法 + 由此解多倍角方程（对标 25–26 Q13）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入本题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="13" min="0" max="9" step="0.5" placeholder="—" aria-label="第13题得分"> / 9
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="13" onclick="toggleSingleMS(13)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+          <p class="sub-q"><strong>(a)</strong> 利用数学归纳法，证明对于所有正整数 <i>n</i>（其中 sin <i>θ</i> ≠ 0），</p>
+          <div class="eq-center">sin <i>θ</i> + sin 3<i>θ</i> + sin 5<i>θ</i> + … + sin(2<i>n</i> − 1)<i>θ</i> = <span class="frac"><span class="num">sin<sup>2</sup> <i>nθ</i></span><span class="den">sin <i>θ</i></span></span> 。 <span class="q-mark">（5 分）</span></div>
+          <p class="sub-q"><strong>(b)</strong> 由此，解方程 sin <i>x</i> + sin 3<i>x</i> + sin 5<i>x</i> = <span class="frac"><span class="num">1</span><span class="den">2 sin <i>x</i></span></span>，其中 0 &lt; <i>x</i> &lt; <span class="frac"><span class="num">π</span><span class="den">2</span></span> 。 <span class="q-mark">（4 分）</span></p>
+        </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 13 题 · 不可在边界以外书写）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-13">
+        <div class="ms-header">
+          <div class="ms-title">📋 培僑中文卷分步评分标准（满分 9 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（培僑中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> 设 <i>P</i>(<i>n</i>) 为命题。当 <i>n</i> = 1 时，左方 = sin <i>θ</i>；右方 = <span class="frac"><span class="num">sin<sup>2</sup><i>θ</i></span><span class="den">sin <i>θ</i></span></span> = sin <i>θ</i> = 左方。∴ <i>P</i>(1) 成立。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">验证 <i>n</i> = 1</div></div><div class="ms-row"><div class="ms-step">假设对某正整数 <i>k</i>，<i>P</i>(<i>k</i>) 成立，即 sin <i>θ</i> + … + sin(2<i>k</i> − 1)<i>θ</i> = <span class="frac"><span class="num">sin<sup>2</sup> <i>kθ</i></span><span class="den">sin <i>θ</i></span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">归纳假设</div></div><div class="ms-row"><div class="ms-step">当 <i>n</i> = <i>k</i> + 1 时，左方 = <span class="frac"><span class="num">sin<sup>2</sup> <i>kθ</i></span><span class="den">sin <i>θ</i></span></span> + sin(2<i>k</i> + 1)<i>θ</i> = <span class="frac"><span class="num">2 sin<sup>2</sup> <i>kθ</i> + 2 sin(2<i>k</i> + 1)<i>θ</i> sin <i>θ</i></span><span class="den">2 sin <i>θ</i></span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">代入假设，上下同乘 2 为积化和差铺路！</div></div><div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">(1 − cos 2<i>kθ</i>) + [cos 2<i>kθ</i> − cos(2<i>k</i> + 2)<i>θ</i>]</span><span class="den">2 sin <i>θ</i></span></span> = <span class="frac"><span class="num">1 − cos 2(<i>k</i> + 1)<i>θ</i></span><span class="den">2 sin <i>θ</i></span></span> = <span class="frac"><span class="num">2 sin<sup>2</sup>(<i>k</i> + 1)<i>θ</i></span><span class="den">2 sin <i>θ</i></span></span> = <span class="frac"><span class="num">sin<sup>2</sup>(<i>k</i> + 1)<i>θ</i></span><span class="den">sin <i>θ</i></span></span> = 右方。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note"><strong>超爽两步消元：</strong>2 sin<sup>2</sup><i>kθ</i> = 1−cos 2<i>kθ</i>，恰好与积化和差出的 +cos 2<i>kθ</i> 完美抵消！</div></div><div class="ms-row"><div class="ms-step">∴ <i>P</i>(<i>k</i> + 1) 成立。根据数学归纳法原理，对所有正整数 <i>n</i>，<i>P</i>(<i>n</i>) 皆成立。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">完整结语分</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> 因 0 &lt; <i>x</i> &lt; <span class="frac"><span class="num">π</span><span class="den">2</span></span> ⇒ sin <i>x</i> ≠ 0，由 (a) 取 <i>n</i> = 3 得 <span class="frac"><span class="num">sin<sup>2</sup> 3<i>x</i></span><span class="den">sin <i>x</i></span></span> = <span class="frac"><span class="num">1</span><span class="den">2 sin <i>x</i></span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">识别共 3 项，直接代入 <i>n</i> = 3！</div></div><div class="ms-row"><div class="ms-step">sin<sup>2</sup> 3<i>x</i> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> ⇒ sin 3<i>x</i> = <span class="frac"><span class="num"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">2</span></span></span><span class="den">2</span></span> 或 sin 3<i>x</i> = −<span class="frac"><span class="num"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">2</span></span></span><span class="den">2</span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note"><strong>防漏根：</strong>开平方必须带 <strong>±</strong> 号！</div></div><div class="ms-row"><div class="ms-step">由 0 &lt; <i>x</i> &lt; <span class="frac"><span class="num">π</span><span class="den">2</span></span> 得 <strong>0 &lt; 3<i>x</i> &lt; <span class="frac"><span class="num">3π</span><span class="den">2</span></span></strong>（第一、二、三象限）：<br>3<i>x</i> = <span class="frac"><span class="num">π</span><span class="den">4</span></span>，<span class="frac"><span class="num">3π</span><span class="den">4</span></span> 或 <span class="frac"><span class="num">5π</span><span class="den">4</span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">第三象限有 sin 3<i>x</i> = −√2/2 的解 5π/4！</div></div><div class="ms-row"><div class="ms-step">∴ <i>x</i> = <strong><span class="frac"><span class="num">π</span><span class="den">12</span></span>，<span class="frac"><span class="num">π</span><span class="den">4</span></span> 或 <span class="frac"><span class="num">5π</span><span class="den">12</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">3 个弧度根全对</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>(b) 部开平方忘记写负号 sin 3<i>x</i> = −√2/2，丢掉 <i>x</i> = 5π/12！</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="puikiu-past-papers.html#p25_q13">培僑拆解秘籍 2025–26 Q13 → 直达精讲</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-14" data-q="14" data-tier="t3" data-max="11">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 14 题</span>
+          <span class="q-total-badge">共 11 分</span>
+          <span class="q-ch-tag ms-only-inline">模块 7 · 全卷压轴：乘 2sinθ 裂项 + 降幂公式证 ∑cos²(kθ) 与求真确值（对标 24–25 Q15）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入本题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="14" min="0" max="11" step="0.5" placeholder="—" aria-label="第14题得分"> / 11
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="14" onclick="toggleSingleMS(14)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+          <p class="sub-q"><strong>(a)</strong> 证明对所有使 sin <i>θ</i> ≠ 0 的 <i>θ</i>，</p>
+          <div class="eq-center">cos 2<i>θ</i> + cos 4<i>θ</i> + cos 6<i>θ</i> + cos 8<i>θ</i> + cos 10<i>θ</i> = <span class="frac"><span class="num">sin 11<i>θ</i> − sin <i>θ</i></span><span class="den">2 sin <i>θ</i></span></span> 。 <span class="q-mark">（4 分）</span></div>
+          <p class="sub-q"><strong>(b)</strong> 利用 (a) 部的结果：</p>
+          <p class="sub-qq"><strong>(i)</strong> 证明 cos<sup>2</sup><i>θ</i> + cos<sup>2</sup>2<i>θ</i> + cos<sup>2</sup>3<i>θ</i> + cos<sup>2</sup>4<i>θ</i> + cos<sup>2</sup>5<i>θ</i> = <span class="frac"><span class="num">9 sin <i>θ</i> + sin 11<i>θ</i></span><span class="den">4 sin <i>θ</i></span></span> ； <span class="q-mark">（4 分）</span></p>
+          <p class="sub-qq"><strong>(ii)</strong> 由此，求 cos<sup>2</sup><span class="frac"><span class="num">π</span><span class="den">11</span></span> + cos<sup>2</sup><span class="frac"><span class="num">2π</span><span class="den">11</span></span> + cos<sup>2</sup><span class="frac"><span class="num">3π</span><span class="den">11</span></span> + cos<sup>2</sup><span class="frac"><span class="num">4π</span><span class="den">11</span></span> + cos<sup>2</sup><span class="frac"><span class="num">5π</span><span class="den">11</span></span> 的真确值。 <span class="q-mark">（3 分）</span></p>
+        </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 14 题 · 不可在边界以外书写）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-14">
+        <div class="ms-header">
+          <div class="ms-title">📋 培僑中文卷分步评分标准（满分 11 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（培僑中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> 设 <i>I</i> = cos 2<i>θ</i> + cos 4<i>θ</i> + cos 6<i>θ</i> + cos 8<i>θ</i> + cos 10<i>θ</i>。<br>两边同乘 2 sin <i>θ</i>：2 sin <i>θ</i> · <i>I</i> = 2 sin <i>θ</i> cos 2<i>θ</i> + 2 sin <i>θ</i> cos 4<i>θ</i> + … + 2 sin <i>θ</i> cos 10<i>θ</i></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">看到右方分母 2 sin <i>θ</i>，立刻同乘 2 sin <i>θ</i> 触发裂项！</div></div><div class="ms-row"><div class="ms-step">= (sin 3<i>θ</i> − sin <i>θ</i>) + (sin 5<i>θ</i> − sin 3<i>θ</i>) + (sin 7<i>θ</i> − sin 5<i>θ</i>) + (sin 9<i>θ</i> − sin 7<i>θ</i>) + (sin 11<i>θ</i> − sin 9<i>θ</i>)</div><div class="ms-mark"><span class="mk-badge mk-m">1M+1A</span></div><div class="ms-note">套用 2 cos <i>A</i> sin <i>B</i> = sin(<i>A</i>+<i>B</i>) − sin(<i>A</i>−<i>B</i>)，5 项全部准确裂开</div></div><div class="ms-row"><div class="ms-step">= sin 11<i>θ</i> − sin <i>θ</i>。因 sin <i>θ</i> ≠ 0，两边同除以 2 sin <i>θ</i> 得 <i>I</i> = <span class="frac"><span class="num">sin 11<i>θ</i> − sin <i>θ</i></span><span class="den">2 sin <i>θ</i></span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">中间项首尾相消，证毕！</div></div><div class="ms-row"><div class="ms-step"><strong>(b)(i)</strong> 利用降幂公式 cos<sup>2</sup><i>α</i> = <span class="frac"><span class="num">1 + cos 2<i>α</i></span><span class="den">2</span></span>：<br>左方 = <span class="frac"><span class="num">1 + cos 2<i>θ</i></span><span class="den">2</span></span> + <span class="frac"><span class="num">1 + cos 4<i>θ</i></span><span class="den">2</span></span> + <span class="frac"><span class="num">1 + cos 6<i>θ</i></span><span class="den">2</span></span> + <span class="frac"><span class="num">1 + cos 8<i>θ</i></span><span class="den">2</span></span> + <span class="frac"><span class="num">1 + cos 10<i>θ</i></span><span class="den">2</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note"><strong>连续两年压轴必考招：</strong>遇 ∑cos<sup>2</sup> 或 ∑sin<sup>2</sup> 立刻降幂！</div></div><div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">5</span><span class="den">2</span></span> + <span class="frac"><span class="num">1</span><span class="den">2</span></span>(cos 2<i>θ</i> + cos 4<i>θ</i> + cos 6<i>θ</i> + cos 8<i>θ</i> + cos 10<i>θ</i>)</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">把 5 个 1/2 合并为 5/2</div></div><div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">5</span><span class="den">2</span></span> + <span class="frac"><span class="num">1</span><span class="den">2</span></span> · <span class="frac"><span class="num">sin 11<i>θ</i> − sin <i>θ</i></span><span class="den">2 sin <i>θ</i></span></span> = <span class="frac"><span class="num">10 sin <i>θ</i> + sin 11<i>θ</i> − sin <i>θ</i></span><span class="den">4 sin <i>θ</i></span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">代入 (a) 部结论并通分至 4 sin <i>θ</i></div></div><div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">9 sin <i>θ</i> + sin 11<i>θ</i></span><span class="den">4 sin <i>θ</i></span></span> = 右方。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">10 sin <i>θ</i> − sin <i>θ</i> = 9 sin <i>θ</i>，完美证毕！</div></div><div class="ms-row"><div class="ms-step"><strong>(b)(ii)</strong> 在 (b)(i) 中代入 <i>θ</i> = <span class="frac"><span class="num">π</span><span class="den">11</span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">精准匹配 π/11 至 5π/11</div></div><div class="ms-row"><div class="ms-step">由于 sin <span class="frac"><span class="num">π</span><span class="den">11</span></span> ≠ 0，且 sin(11 · <span class="frac"><span class="num">π</span><span class="den">11</span></span>) = sin π = 0，</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note"><strong>得分细节：</strong>须写明 sin(π/11) ≠ 0 与 sin π = 0！</div></div><div class="ms-row"><div class="ms-step">∴ 原式 = <span class="frac"><span class="num">9 sin(π/11) + 0</span><span class="den">4 sin(π/11)</span></span> = <strong><span class="frac"><span class="num">9</span><span class="den">4</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">直接约掉 sin(π/11) 秒得 9/4！</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>① (b)(i) 把 5 项的常数 1/2 漏数成 4/2；② (b)(ii) 忘记写明 sin(π/11) ≠ 0。</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="puikiu-past-papers.html#p24_q15">培僑拆解秘籍 2024–25 Q15 & 2025–26 Q13 → 直达精讲</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <div class="paper-end">── 试 卷 完 ──</div>
+
+    <!-- 100 分三梯队诊断面板 -->
+    <section class="diag-panel no-print" id="diag-panel">
+      <div class="diag-top">
+        <h2>📊 培僑 100 分全真评估与留科诊断报告</h2>
+        <button type="button" class="btn-reset-scores" onclick="resetScores()">清空分数重测</button>
+      </div>
+
+      <div class="diag-kpis">
+        <div class="kpi-card">
+          <div class="kpi-label">第一梯队（Q1–6 / 39分）</div>
+          <div class="kpi-val" id="kpiT1">—</div>
+          <div class="kpi-sub">二项式+MI+化简送分盘</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">第二梯队（Q7–10 / 26分）</div>
+          <div class="kpi-val" id="kpiT2">—</div>
+          <div class="kpi-sub">和差化积+复角套路盘</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">第三梯队（Q11–14 / 35分）</div>
+          <div class="kpi-val" id="kpiT3">—</div>
+          <div class="kpi-sub">特殊角+降幂压轴盘</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">全卷总分（/ 100 分）</div>
+          <div class="kpi-val" id="kpiTotal">—</div>
+          <div class="kpi-sub" id="kpiDone">已批改 0 / 14 题</div>
+        </div>
+      </div>
+
+      <div class="ch-bars">
+        <div class="ch-bar-card">
+          <div class="ch-bar-head"><span>第一梯队 · 必拿送分盘</span><span id="t1Txt">0 / 39</span></div>
+          <div class="bar-track"><div class="bar-fill" id="t1Bar"></div></div>
+        </div>
+        <div class="ch-bar-card">
+          <div class="ch-bar-head"><span>第二梯队 · 套路稳拿盘</span><span id="t2Txt">0 / 26</span></div>
+          <div class="bar-track"><div class="bar-fill" id="t2Bar"></div></div>
+        </div>
+        <div class="ch-bar-card">
+          <div class="ch-bar-head"><span>第三梯队 · 压轴冲刺盘</span><span id="t3Txt">0 / 35</span></div>
+          <div class="bar-track"><div class="bar-fill" id="t3Bar"></div></div>
+        </div>
+      </div>
+
+      <div class="verdict-box" id="verdictBox">
+        💡 做完后点击顶部 <strong>「✅ 批改与给分标准」</strong>，逐题填入实得分数，系统将自动按<strong>培僑三梯队权重</strong>输出留科风险诊断与精准回刷清单。
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+const Q_META = [{"num": 1, "tier": "t1", "max_marks": 7, "ref": "培僑拆解秘籍 2025–26 Q1", "href": "puikiu-past-papers.html#p25_q1"}, {"num": 2, "tier": "t1", "max_marks": 5, "ref": "培僑拆解秘籍 2025–26 Q2 & 2024–25 Q1", "href": "puikiu-past-papers.html#p25_q2"}, {"num": 3, "tier": "t1", "max_marks": 7, "ref": "培僑拆解秘籍 2025–26 Q3 & 2024–25 Q3", "href": "puikiu-past-papers.html#p25_q3"}, {"num": 4, "tier": "t1", "max_marks": 6, "ref": "培僑拆解秘籍 2025–26 Q4", "href": "puikiu-past-papers.html#p25_q4"}, {"num": 5, "tier": "t1", "max_marks": 5, "ref": "培僑拆解秘籍 2025–26 Q5 & 2024–25 Q9", "href": "puikiu-past-papers.html#p25_q5"}, {"num": 6, "tier": "t1", "max_marks": 9, "ref": "培僑拆解秘籍 2025–26 Q6 & 2024–25 Q4", "href": "puikiu-past-papers.html#p25_q6"}, {"num": 7, "tier": "t2", "max_marks": 8, "ref": "培僑拆解秘籍 2025–26 Q7", "href": "puikiu-past-papers.html#p25_q7"}, {"num": 8, "tier": "t2", "max_marks": 6, "ref": "培僑拆解秘籍 2025–26 Q8", "href": "puikiu-past-papers.html#p25_q8"}, {"num": 9, "tier": "t2", "max_marks": 6, "ref": "培僑拆解秘籍 2025–26 Q9", "href": "puikiu-past-papers.html#p25_q9"}, {"num": 10, "tier": "t2", "max_marks": 6, "ref": "培僑拆解秘籍 2024–25 Q11", "href": "puikiu-past-papers.html#p24_q11"}, {"num": 11, "tier": "t3", "max_marks": 7, "ref": "培僑拆解秘籍 2025–26 Q11 & 2024–25 Q13", "href": "puikiu-past-papers.html#p25_q11"}, {"num": 12, "tier": "t3", "max_marks": 8, "ref": "培僑拆解秘籍 2025–26 Q12 & 2025–26 Q14", "href": "puikiu-past-papers.html#p25_q12"}, {"num": 13, "tier": "t3", "max_marks": 9, "ref": "培僑拆解秘籍 2025–26 Q13", "href": "puikiu-past-papers.html#p25_q13"}, {"num": 14, "tier": "t3", "max_marks": 11, "ref": "培僑拆解秘籍 2024–25 Q15 & 2025–26 Q13", "href": "puikiu-past-papers.html#p24_q15"}];
+const STORAGE_KEY = "puikiu_m2_100_pred_scores_v1";
+
+function setMode(mode) {
+  const isMark = mode === "marking";
+  document.body.classList.toggle("mode-exam", !isMark);
+  document.body.classList.toggle("mode-marking", isMark);
+  document.getElementById("btnModeExam").classList.toggle("active", !isMark);
+  document.getElementById("btnModeMark").classList.toggle("active", isMark);
+  document.querySelectorAll(".ms-box").forEach(b => b.classList.toggle("open", isMark));
+  document.querySelectorAll(".btn-toggle-ms").forEach(btn => {
+    btn.textContent = isMark ? "收起评分标准" : "展开评分标准";
+  });
+}
+
+function toggleSingleMS(qNum) {
+  const box = document.getElementById("ms-" + qNum);
+  const btn = document.querySelector('.btn-toggle-ms[data-q="' + qNum + '"]');
+  const nowOpen = !box.classList.contains("open");
+  if (document.body.classList.contains("mode-marking") && !nowOpen) {
+    document.body.classList.remove("mode-marking");
+    document.body.classList.add("mode-exam");
+    document.getElementById("btnModeExam").classList.add("active");
+    document.getElementById("btnModeMark").classList.remove("active");
+    document.querySelectorAll(".ms-box").forEach(b => b.classList.add("open"));
+    box.classList.remove("open");
+  } else {
+    box.classList.toggle("open", nowOpen);
+  }
+  btn.textContent = box.classList.contains("open") ? "收起评分标准" : "展开评分标准";
+}
+
+// 150-Min (2h30m) Exam Countdown Timer
+let totalSeconds = 150 * 60;
+let timerId = null;
+
+function renderTimer() {
+  const h = Math.floor(totalSeconds / 3600);
+  const m = Math.floor((totalSeconds % 3600) / 60);
+  const s = totalSeconds % 60;
+  const disp = document.getElementById("timerDisp");
+  const box = document.getElementById("timerBox");
+  disp.textContent = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  box.classList.remove("warn", "danger");
+  if (totalSeconds <= 300) box.classList.add("danger");
+  else if (totalSeconds <= 900) box.classList.add("warn");
+}
+
+function toggleTimer() {
+  const btn = document.getElementById("btnTimerToggle");
+  if (timerId !== null) {
+    clearInterval(timerId);
+    timerId = null;
+    btn.textContent = "继续";
+    return;
+  }
+  if (totalSeconds <= 0) totalSeconds = 150 * 60;
+  btn.textContent = "暂停";
+  timerId = setInterval(() => {
+    if (totalSeconds > 0) {
+      totalSeconds -= 1;
+      renderTimer();
+    }
+    if (totalSeconds === 0) {
+      clearInterval(timerId);
+      timerId = null;
+      btn.textContent = "开始";
+      alert("⏱️ 两小时三十分钟全真模拟时间到！请立刻停笔，切换至「批改与给分标准」逐题打分。");
+    }
+  }, 1000);
+}
+
+function resetTimer() {
+  if (timerId !== null) { clearInterval(timerId); timerId = null; }
+  totalSeconds = 150 * 60;
+  document.getElementById("btnTimerToggle").textContent = "开始";
+  renderTimer();
+}
+
+function loadScores() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) { return {}; }
+}
+function saveScores(obj) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (e) {}
+}
+function fmt(v) { return Number.isInteger(v) ? String(v) : v.toFixed(1); }
+
+function updateDiagnostics() {
+  const scores = {};
+  let filled = 0;
+  const got = { t1: 0, t2: 0, t3: 0 };
+  const mx = { t1: 0, t2: 0, t3: 0 };
+  const weak = [];
+
+  Q_META.forEach(q => {
+    mx[q.tier] += q.max_marks;
+    const inp = document.querySelector('.q-score-input[data-q="' + q.num + '"]');
+    const raw = inp ? inp.value.trim() : "";
+    if (raw !== "") {
+      let v = parseFloat(raw);
+      if (isNaN(v)) return;
+      if (v < 0) v = 0;
+      if (v > q.max_marks) v = q.max_marks;
+      if (v !== parseFloat(raw)) inp.value = v;
+      scores[q.num] = v;
+      filled += 1;
+      got[q.tier] += v;
+      if (v / q.max_marks < 0.7) {
+        weak.push({ num: q.num, got: v, max: q.max_marks, ref: q.ref, href: q.href });
+      }
+    }
+  });
+
+  saveScores(scores);
+  const total = got.t1 + got.t2 + got.t3;
+
+  document.getElementById("kpiT1").textContent = filled ? fmt(got.t1) : "—";
+  document.getElementById("kpiT2").textContent = filled ? fmt(got.t2) : "—";
+  document.getElementById("kpiT3").textContent = filled ? fmt(got.t3) : "—";
+  document.getElementById("kpiTotal").textContent = filled ? fmt(total) : "—";
+  document.getElementById("kpiDone").textContent = "已批改 " + filled + " / 14 题";
+  document.getElementById("topScorePill").textContent = filled ? ("📊 实得 " + fmt(total) + "/100") : "📊 实得 —/100";
+  document.getElementById("headerScoreDisp").textContent = filled ? (fmt(total) + " / 100") : "____ / 100";
+
+  ["t1", "t2", "t3"].forEach(k => {
+    const pct = mx[k] ? Math.round((got[k] / mx[k]) * 100) : 0;
+    document.getElementById(k + "Txt").textContent = fmt(got[k]) + " / " + mx[k] + " (" + pct + "%)";
+    const bar = document.getElementById(k + "Bar");
+    bar.style.width = pct + "%";
+    bar.style.background = pct >= 75 ? "#059669" : (pct >= 55 ? "#d97706" : "#e11d48");
+  });
+
+  const vbox = document.getElementById("verdictBox");
+  vbox.className = "verdict-box";
+  if (filled === 0) {
+    vbox.innerHTML = "💡 做完后点击顶部 <strong>「✅ 批改与给分标准」</strong>，逐题填入实得分数，系统将自动按<strong>培僑三梯队权重</strong>输出留科风险诊断与精准回刷清单。";
+    return;
+  }
+
+  let title = "", advice = "";
+  if (total >= 85) {
+    vbox.classList.add("v-dist");
+    title = "🟢 优秀高分线（" + fmt(total) + " / 100）—— 留读 M2 毫无悬念！";
+    advice = "连培僑最难的压轴双戏法都基本吃透，考前保持手感、注意细节不丢白分即可冲击全级前列！";
+  } else if (total >= 72) {
+    vbox.classList.add("v-safe");
+    title = "🔵 稳妥达标线（" + fmt(total) + " / 100）—— 留科稳稳过关！";
+    advice = "基础与中档题非常扎实，把下面失分题对应的真题拆解再过一遍，考试上 80+ 轻轻松松。";
+  } else if (total >= 60) {
+    vbox.classList.add("v-pass");
+    title = "🟡 留科安全线附近（" + fmt(total) + " / 100）—— 踩线过关，须防临场波动！";
+    advice = "优先把第一梯队（Q1–6）和第二梯队（Q7–10）漏掉的分数全部补回，安全垫立刻拉高 10–15 分！";
+  } else {
+    vbox.classList.add("v-risk");
+    title = "🔴 留科高危预警（" + fmt(total) + " / 100，距 60 安全线差 " + fmt(Math.max(0, 60 - total)) + " 分）";
+    advice = "立刻暂停硬啃压轴！先死保第一梯队（Q1–6 共 39 分）与第二梯队（Q7–10 共 26 分），以及压轴题 Q11–14 的 (a) 部送分步，立刻就能翻盘过 65 分！";
+  }
+
+  let weakHtml = "";
+  if (weak.length > 0) {
+    weakHtml = '<div style="margin-top:8px;"><strong>🎯 考前必补失分清单（得分率 &lt; 70%）：</strong><ul class="weak-list">'
+      + weak.map(w => "<li><strong>第 " + w.num + " 题</strong>（实得 " + fmt(w.got) + "/" + w.max + " 分）→ <a class=\"cross-lnk\" href=\"" + w.href + "\">立刻回看：" + w.ref + " →</a></li>").join("")
+      + "</ul></div>";
+  } else if (filled === 14) {
+    weakHtml = '<div style="margin-top:6px;">✨ 全卷 14 题得分率均达 70% 以上，零短板！</div>';
+  }
+  vbox.innerHTML = '<div style="font-weight:800;font-size:15px;margin-bottom:4px;">' + title + "</div><div>" + advice + "</div>" + weakHtml;
+}
+
+function resetScores() {
+  if (!confirm("确定清空全部 14 题分数并重置 2:30:00 计时器吗？")) return;
+  document.querySelectorAll(".q-score-input").forEach(inp => inp.value = "");
+  localStorage.removeItem(STORAGE_KEY);
+  resetTimer();
+  updateDiagnostics();
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const saved = loadScores();
+  document.querySelectorAll(".q-score-input").forEach(inp => {
+    const q = inp.dataset.q;
+    if (saved[q] !== undefined) inp.value = saved[q];
+    inp.addEventListener("input", updateDiagnostics);
+  });
+  renderTimer();
+  updateDiagnostics();
+});
+</script>
+</body>
+</html>

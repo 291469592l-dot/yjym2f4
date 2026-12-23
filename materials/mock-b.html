@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HKDSE M2 第 1–3 章 考前限时模拟测验卷 B（全中文版 · 附分步评分标准）</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --paper: #ffffff;
+    --ink: #1e293b;
+    --muted: #526074;
+    --line: #dbe3ee;
+    --navy: #0f294a;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --emerald: #047857;
+    --emerald-soft: #ecfdf5;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --rose: #be123c;
+    --rose-soft: #fff1f2;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    --shadow: 0 6px 24px rgba(15, 41, 74, 0.07);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    line-height: 1.72;
+    font-size: 15.5px;
+    padding-top: 64px;
+  }
+
+  /* ===== Sticky Single-Row Topbar ===== */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 900;
+    background: rgba(15, 41, 74, 0.96);
+    color: #fff;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.16);
+  }
+  .topbar-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    height: 58px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 14.5px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .brand-pill {
+    background: #f59e0b;
+    color: #111827;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 800;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: #dbeafe;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s;
+  }
+  .mode-btn.active {
+    background: #fff;
+    color: var(--navy);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  }
+
+  .timer-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.11);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .timer-disp {
+    font-family: Consolas, "Courier New", monospace;
+    font-weight: 700;
+    font-size: 15px;
+    min-width: 50px;
+    text-align: center;
+    color: #fde68a;
+  }
+  .timer-box.warn { background: rgba(217, 119, 6, 0.35); border-color: #fbbf24; }
+  .timer-box.danger { background: rgba(225, 29, 72, 0.45); border-color: #fda4af; }
+  .t-btn {
+    border: none;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .t-btn:hover { background: rgba(255,255,255,0.3); }
+
+  .top-act {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .top-act:hover { background: rgba(255,255,255,0.22); }
+  .top-act-score {
+    background: #10b981;
+    border-color: #10b981;
+    color: #fff;
+  }
+  .top-act-score:hover { background: #059669; }
+
+  /* ===== Main Exam Paper Sheet ===== */
+  .paper-wrap {
+    max-width: 980px;
+    margin: 18px auto 60px;
+    padding: 0 16px;
+  }
+  .paper-sheet {
+    background: var(--paper);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    padding: 34px 42px 42px;
+  }
+
+  /* Official HKDSE Chinese Paper Header */
+  .exam-header {
+    border: 2px solid var(--navy);
+    border-radius: 10px;
+    padding: 20px 24px 18px;
+    margin-bottom: 24px;
+    background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+  }
+  .exam-org {
+    text-align: center;
+    font-size: 13.5px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .exam-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 4px 0 4px;
+    letter-spacing: 1px;
+  }
+  .exam-sub {
+    text-align: center;
+    font-size: 14.5px;
+    color: var(--blue);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .candidate-bar {
+    display: grid;
+    grid-template-columns: 1.3fr 1.1fr 1fr 1fr;
+    gap: 10px;
+    border-top: 1px dashed #cbd5e1;
+    border-bottom: 1px dashed #cbd5e1;
+    padding: 10px 0;
+    font-size: 13.5px;
+    margin-bottom: 12px;
+  }
+  .cand-field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cand-line {
+    flex: 1;
+    border-bottom: 1px solid #94a3b8;
+    height: 18px;
+    display: inline-block;
+  }
+  .cand-score-live {
+    font-weight: 800;
+    color: var(--rose);
+    font-size: 15px;
+  }
+
+  .instructions {
+    background: #f8fafc;
+    border-left: 4px solid var(--navy);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13.5px;
+    color: #334155;
+  }
+  .instructions ol {
+    margin: 4px 0 0;
+    padding-left: 20px;
+  }
+  .instructions li { margin: 2px 0; }
+
+  .benchmark-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .bm-item {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid transparent;
+  }
+  .bm-pass { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+  .bm-safe { background: var(--blue-soft); color: var(--blue); border-color: #bfdbfe; }
+  .bm-dist { background: var(--emerald-soft); color: var(--emerald); border-color: #a7f3d0; }
+
+  /* Section Banner */
+  .sec-banner {
+    margin: 28px 0 16px;
+    padding: 11px 18px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sec-banner h2 {
+    margin: 0;
+    font-size: 17px;
+    letter-spacing: 0.5px;
+  }
+  .sec-banner .sec-meta {
+    font-size: 13px;
+    color: #bfdbfe;
+    font-weight: 600;
+  }
+
+  /* Question Card */
+  .q-card {
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 18px 22px 20px;
+    margin-bottom: 18px;
+    background: #fff;
+    transition: border-color .15s;
+  }
+  .q-card:hover { border-color: #93c5fd; }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #edf2f7;
+  }
+  .q-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .q-total-badge {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+  }
+  .q-ch-tag {
+    background: var(--purple-soft);
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid #ddd6fe;
+  }
+  body.mode-exam .ms-only-inline { display: none; }
+
+  .q-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .score-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 3px 9px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+  }
+  .q-score-input {
+    width: 46px;
+    border: 1px solid #94a3b8;
+    border-radius: 5px;
+    padding: 2px 4px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--blue);
+  }
+  .btn-mini {
+    border: 1px solid #bfdbfe;
+    background: var(--blue-soft);
+    color: var(--blue);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-mini:hover { background: #dbeafe; }
+
+  .q-prompt p { margin: 6px 0; }
+  .sub-q { padding-left: 6px; }
+  .sub-qq { padding-left: 28px; }
+  .eq-center {
+    text-align: center;
+    margin: 12px 0;
+    font-size: 16.5px;
+  }
+  .q-mark {
+    float: right;
+    font-weight: 700;
+    color: #475569;
+    font-size: 13.5px;
+  }
+
+  /* Print-only answer lines (visible when printing in Exam Mode) */
+  .print-workspace { display: none; }
+  .ws-label {
+    font-size: 11.5px;
+    color: #94a3b8;
+    margin-bottom: 4px;
+  }
+  .ans-line {
+    height: 26px;
+    border-bottom: 1px dotted #cbd5e1;
+  }
+
+  /* Marking Scheme Panel */
+  .ms-box {
+    display: none;
+    margin-top: 16px;
+    border: 1.5px solid #93c5fd;
+    border-radius: 10px;
+    background: #f8fbff;
+    overflow: hidden;
+  }
+  body.mode-marking .ms-box,
+  .ms-box.open {
+    display: block;
+  }
+  .ms-header {
+    background: #e0ecff;
+    padding: 9px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid #bfdbfe;
+  }
+  .ms-title {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--navy);
+  }
+  .ms-legend {
+    font-size: 12px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .ms-table {
+    display: flex;
+    flex-direction: column;
+  }
+  .ms-row {
+    display: grid;
+    grid-template-columns: 1.55fr 66px 1.05fr;
+    border-bottom: 1px solid #e2e8f0;
+    align-items: center;
+  }
+  .ms-row:last-child { border-bottom: none; }
+  .ms-thead {
+    background: #f1f5f9;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #475569;
+  }
+  .ms-step {
+    padding: 9px 12px;
+    font-size: 14.5px;
+    border-right: 1px solid #e2e8f0;
+  }
+  .ms-mark {
+    padding: 8px 4px;
+    text-align: center;
+    border-right: 1px solid #e2e8f0;
+  }
+  .ms-note {
+    padding: 9px 12px;
+    font-size: 13px;
+    color: #475569;
+  }
+  .mk-badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .mk-m { background: #dbeafe; color: #1d4ed8; }
+  .mk-a { background: #d1fae5; color: #047857; }
+  .mk-c { background: #fef3c7; color: #b45309; }
+  .mk-dot { color: #cbd5e1; font-weight: 800; }
+
+  .ms-footer {
+    background: #fff;
+    padding: 10px 14px;
+    border-top: 1px solid #dbeafe;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .ms-pitfall { color: var(--rose); }
+  .ms-ref { color: var(--blue); }
+
+  /* Official HKDSE Formula Sheet Box */
+  .formula-appendix {
+    margin-top: 28px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px 20px;
+    background: #fafcff;
+  }
+  .formula-appendix h3 {
+    margin: 0 0 6px;
+    font-size: 15.5px;
+    color: var(--navy);
+  }
+  .formula-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .f-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 18px;
+    font-size: 14px;
+  }
+  .f-item {
+    padding: 6px 10px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+  }
+
+  /* Diagnostic Dashboard */
+  .diag-panel {
+    margin-top: 30px;
+    border: 2px solid var(--navy);
+    border-radius: 12px;
+    padding: 22px 24px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  }
+  .diag-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .diag-top h2 {
+    margin: 0;
+    font-size: 18.5px;
+    color: var(--navy);
+  }
+  .diag-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 24px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+
+  .ch-bars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .ch-bar-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 11px 13px;
+  }
+  .ch-bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .bar-track {
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--blue);
+    transition: width .25s ease;
+  }
+
+  .verdict-box {
+    padding: 14px 16px;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 14px;
+  }
+  .verdict-box.v-dist { background: var(--emerald-soft); border-color: #6ee7b7; color: #065f46; }
+  .verdict-box.v-safe { background: var(--blue-soft); border-color: #93c5fd; color: #1e40af; }
+  .verdict-box.v-pass { background: var(--amber-soft); border-color: #fcd34d; color: #92400e; }
+  .verdict-box.v-risk { background: var(--rose-soft); border-color: #fda4af; color: #9f1239; }
+
+  .weak-list {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    font-size: 13.5px;
+  }
+  .btn-reset-scores {
+    border: 1px solid #fecdd3;
+    background: #fff1f2;
+    color: var(--rose);
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-reset-scores:hover { background: #ffe4e6; }
+
+  /* ===== Math Typography ===== */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+    line-height: 1.15;
+    font-size: 0.92em;
+  }
+  .frac .num {
+    border-bottom: 1.2px solid currentColor;
+    padding: 0 4px 1px;
+  }
+  .frac .den {
+    padding: 1px 4px 0;
+  }
+  .sig-wrap {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin-right: 3px;
+  }
+  .sig-sym {
+    font-size: 1.38em;
+    line-height: 1;
+    font-family: "Cambria Math", "Times New Roman", serif;
+  }
+  .sig-lim {
+    display: inline-flex;
+    flex-direction: column;
+    font-size: 0.68em;
+    line-height: 1.05;
+    margin-left: 1px;
+  }
+  .rad {
+    display: inline-flex;
+    align-items: baseline;
+  }
+  .rad-sym {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.08em;
+    margin-right: 1px;
+  }
+  .rad-body {
+    border-top: 1.2px solid currentColor;
+    padding: 0 2px;
+    line-height: 1.15;
+  }
+  i { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-style: italic; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 860px) {
+    .paper-sheet { padding: 20px 18px; }
+    .candidate-bar { grid-template-columns: repeat(2, 1fr); }
+    .diag-kpis { grid-template-columns: repeat(2, 1fr); }
+    .ch-bars, .f-grid, .benchmark-strip { grid-template-columns: 1fr; }
+    .ms-row { grid-template-columns: 1fr 58px; }
+    .ms-note { grid-column: 1 / -1; border-top: 1px dashed #e2e8f0; background: #fafcff; }
+    .topbar-inner { overflow-x: auto; }
+  }
+
+  /* ===== Print Optimization ===== */
+  @media print {
+    body {
+      background: #fff;
+      padding-top: 0;
+      font-size: 13.5px;
+    }
+    .topbar, .no-print, .diag-panel { display: none !important; }
+    .paper-wrap { max-width: 100%; margin: 0; padding: 0; }
+    .paper-sheet {
+      box-shadow: none;
+      border: none;
+      padding: 0;
+    }
+    .q-card {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      border-color: #cbd5e1;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    body.mode-exam .print-workspace {
+      display: block;
+      margin-top: 12px;
+    }
+    body.mode-exam .ms-box { display: none !important; }
+    body.mode-marking .ms-box {
+      display: block !important;
+      break-inside: auto;
+    }
+    body.mode-marking .print-workspace { display: none !important; }
+    .sec-banner {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .mk-badge {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+
+  .hub-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f59e0b;
+    color: #111827 !important;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-right: 4px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  .hub-back-btn:hover { background: #fbbf24; }
+  .cross-lnk {
+    color: #1d4ed8;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .cross-lnk:hover { color: #1e3a8a; }
+
+</style>
+</head>
+<body class="mode-exam">
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <a href="../index.html" class="hub-back-btn no-print" title="返回留科通关总控台">🏠 总控台</a>
+    <div class="brand">
+      📝 HKDSE M2 第 1–3 章 模拟卷 B
+      <span class="brand-pill">B卷 · 变式强化</span>
+    </div>
+    <div class="toolbar">
+      <div class="mode-switch" role="group" aria-label="视图切换">
+        <button type="button" class="mode-btn active" id="btnModeExam" onclick="setMode('exam')">📝 纯试题卷</button>
+        <button type="button" class="mode-btn" id="btnModeMark" onclick="setMode('marking')">✅ 批改与给分标准</button>
+      </div>
+      <div class="timer-box" id="timerBox">
+        <span>⏱️</span>
+        <span class="timer-disp" id="timerDisp">60:00</span>
+        <button type="button" class="t-btn" id="btnTimerToggle" onclick="toggleTimer()">开始</button>
+        <button type="button" class="t-btn" onclick="resetTimer()">重置</button>
+      </div>
+      <button type="button" class="top-act" onclick="window.print()">🖨️ 打印</button>
+      <a href="#diag-panel" class="top-act top-act-score" id="topScorePill">📊 实得 —/60</a>
+    </div>
+  </div>
+</header>
+
+<main class="paper-wrap">
+  <div class="paper-sheet">
+
+    <!-- 正式考卷卷头 -->
+    <section class="exam-header">
+      <div class="exam-org">香港中学文凭考试 · 数学 延伸部分 单元二（代数与微积分）</div>
+      <h1 class="exam-title">第 1 至 3 章 考前限时模拟测验卷 B（全中文版）</h1>
+      <div class="exam-sub">高频陷阱与变式强化卷（与 A 卷零重复）｜测试范围：Ch 1 · Ch 2 · Ch 3</div>
+
+      <div class="candidate-bar">
+        <div class="cand-field"><strong>姓名：</strong><span class="cand-line"></span></div>
+        <div class="cand-field"><strong>日期：</strong><span class="cand-line"></span></div>
+        <div class="cand-field"><strong>限时：</strong>60 分钟</div>
+        <div class="cand-field"><strong>得分：</strong><span class="cand-score-live" id="headerScoreDisp">____ / 60</span></div>
+      </div>
+
+      <div class="instructions">
+        <strong>考生须知：</strong>
+        <ol>
+          <li>本试卷分<strong>甲、乙两部</strong>，全部题目均须作答。全卷共 8 题，总分 <strong>60 分</strong>（建议甲部用时 36 分钟，乙部用时 24 分钟）。</li>
+          <li><strong>所有题目均须列出详细计算步骤</strong>；只写出最终答案而欠缺步骤者，将不会获给满分。</li>
+          <li>除特别指明外，<strong>所有数值答案须以真确值表示</strong>（保留最简分数、根式或 π，切勿随意化为小数）。</li>
+          <li>本卷末附有 HKDSE 考场官方「和差化积 / 积化和差」公式表；<strong>复角公式与二倍角公式考场不提供，须自行默背</strong>。</li>
+        </ol>
+      </div>
+
+      <div class="benchmark-strip">
+        <div class="bm-item bm-pass">🟡 留科安全线：36 / 60（60%）</div>
+        <div class="bm-item bm-safe">🔵 稳妥达标线：44 / 60（73%）</div>
+        <div class="bm-item bm-dist">🟢 优秀高分线：52 / 60（87%）</div>
+      </div>
+    </section>
+
+    <!-- 甲部 -->
+    <div class="sec-banner">
+      <h2>甲部（短题目 · 40 分）</h2>
+      <div class="sec-meta">共 6 题（第 1–6 题）｜建议用时 36 分钟｜目标稳拿 30 分以上</div>
+    </div>
+    
+    
+    <article class="q-card" id="q-1" data-q="1" data-sec="A" data-ch="ch1" data-max="6">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 1 题</span>
+          <span class="q-total-badge">共 6 分</span>
+          <span class="q-ch-tag ms-only-inline">第 1 章 · 截断求和与常数项数双重陷阱（1A）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入该题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="1" min="0" max="6" step="0.5" placeholder="—" aria-label="第1题得分"> / 6
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="1" onclick="toggleSingleMS(1)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+        
+          <p>已知对所有正整数 <i>n</i>，<span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi"><i>n</i></span><span class="lo"><i>k</i> = 1</span></span></span><i>k</i>(<i>k</i> + 1) = <span class="frac"><span class="num"><i>n</i>(<i>n</i> + 1)(<i>n</i> + 2)</span><span class="den">3</span></span> 。求下列各式的值：</p>
+          <p class="sub-q"><strong>(a)</strong> <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">40</span><span class="lo"><i>k</i> = 15</span></span></span><i>k</i>(<i>k</i> + 1) ； <span class="q-mark">（3 分）</span></p>
+          <p class="sub-q"><strong>(b)</strong> <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">40</span><span class="lo"><i>k</i> = 15</span></span></span>(2<i>k</i><sup>2</sup> + 2<i>k</i> − 5) 。 <span class="q-mark">（3 分）</span></p>
+        
+      </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 1 题）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-1">
+        <div class="ms-header">
+          <div class="ms-title">📋 HKDSE 中文卷分步评分标准（满分 6 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（全中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">40</span><span class="lo"><i>k</i>=15</span></span></span><i>k</i>(<i>k</i>+1) = <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">40</span><span class="lo"><i>k</i>=1</span></span></span><i>k</i>(<i>k</i>+1) − <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi"><b>14</b></span><span class="lo"><i>k</i>=1</span></span></span><i>k</i>(<i>k</i>+1)</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note"><strong>截断核心：</strong>保留第 15 项，故只能减去 1 至 <strong>14</strong>！</div></div><div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">40 × 41 × 42</span><span class="den">3</span></span> − <span class="frac"><span class="num">14 × 15 × 16</span><span class="den">3</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">分别代入 <i>n</i> = 40 及 <i>n</i> = 14</div></div><div class="ms-row"><div class="ms-step">= 22 960 − 1 120 = <strong>21 840</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">计算准确</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">40</span><span class="lo"><i>k</i>=15</span></span></span>(2<i>k</i><sup>2</sup> + 2<i>k</i> − 5) = 2<span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">40</span><span class="lo"><i>k</i>=15</span></span></span><i>k</i>(<i>k</i>+1) − <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">40</span><span class="lo"><i>k</i>=15</span></span></span>5</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">识别 2<i>k</i><sup>2</sup> + 2<i>k</i> = 2<i>k</i>(<i>k</i> + 1)，且 −5 须保留求和号</div></div><div class="ms-row"><div class="ms-step">= 2(21 840) − 5 × (40 − 15 + 1)</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note"><strong>项数陷阱：</strong>15 到 40 共有 40 − 15 + 1 = <strong>26 项</strong>，绝不是 25 项！</div></div><div class="ms-row"><div class="ms-step">= 43 680 − 130 = <strong>43 550</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">全对得满分</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>① (a) 部错减至 <i>k</i> = 15；② (b) 部忘记给常数 −5 乘以总项数 26，或把项数错算成 40 − 15 = 25。</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="guide.html#ex2">急救手册 1A · 例题 1 & 例题 2（截断下限减 1 与纯常数求和） → 直达例题</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-2" data-q="2" data-sec="A" data-ch="ch2" data-max="6">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 2 题</span>
+          <span class="q-total-badge">共 6 分</span>
+          <span class="q-ch-tag ms-only-inline">第 2 章 · 阶乘化简与二项式系数比值（2A–2B）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入该题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="2" min="0" max="6" step="0.5" placeholder="—" aria-label="第2题得分"> / 6
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="2" onclick="toggleSingleMS(2)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+        
+          <p class="sub-q"><strong>(a)</strong> 化简 <span class="frac"><span class="num">(<i>n</i> + 2)! − (<i>n</i> + 1)!</span><span class="den"><i>n</i>!</span></span>（答案以 <i>n</i> 的多项式表示）。 <span class="q-mark">（2 分）</span></p>
+          <p class="sub-q"><strong>(b)</strong> 已知 (1 + 3<i>x</i>)<sup><i>n</i></sup> 的展开式中，<i>x</i><sup>2</sup> 的系数是 <i>x</i> 的系数的 9 倍，其中 <i>n</i> 为正整数。求 <i>n</i> 的值及 <i>x</i><sup>3</sup> 的系数。 <span class="q-mark">（4 分）</span></p>
+        
+      </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 2 题）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-2">
+        <div class="ms-header">
+          <div class="ms-title">📋 HKDSE 中文卷分步评分标准（满分 6 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（全中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> <span class="frac"><span class="num">(<i>n</i> + 2)! − (<i>n</i> + 1)!</span><span class="den"><i>n</i>!</span></span> = <span class="frac"><span class="num">(<i>n</i> + 2)(<i>n</i> + 1)<i>n</i>! − (<i>n</i> + 1)<i>n</i>!</span><span class="den"><i>n</i>!</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">将大阶乘逐层拆到最小的 <i>n</i>! 后提取公因式</div></div><div class="ms-row"><div class="ms-step">= (<i>n</i> + 1)[(<i>n</i> + 2) − 1] = (<i>n</i> + 1)<sup>2</sup> = <strong><i>n</i><sup>2</sup> + 2<i>n</i> + 1</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">按题目要求化成 <i>n</i> 的多项式</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> (1 + 3<i>x</i>)<sup><i>n</i></sup> = 1 + <i>C</i><sup><i>n</i></sup><sub>1</sub>(3<i>x</i>) + <i>C</i><sup><i>n</i></sup><sub>2</sub>(3<i>x</i>)<sup>2</sup> + … = 1 + 3<i>nx</i> + <span class="frac"><span class="num">9<i>n</i>(<i>n</i> − 1)</span><span class="den">2</span></span><i>x</i><sup>2</sup> + …</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">注意 (3<i>x</i>)<sup>2</sup> = 9<i>x</i><sup>2</sup>，勿漏给 3 平方</div></div><div class="ms-row"><div class="ms-step">由题意，<span class="frac"><span class="num">9<i>n</i>(<i>n</i> − 1)</span><span class="den">2</span></span> = 9(3<i>n</i>) &nbsp;⇒&nbsp; <i>n</i>(<i>n</i> − 1) = 6<i>n</i> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">列出系数 9 倍关系方程</div></div><div class="ms-row"><div class="ms-step">由于 <i>n</i> 为正整数（<i>n</i> ≠ 0），两边同除以 <i>n</i> 得 <i>n</i> − 1 = 6 ⇒ <i>n</i> = <strong>7</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">说明 <i>n</i> ≠ 0 并求出 <i>n</i> = 7</div></div><div class="ms-row"><div class="ms-step"><i>x</i><sup>3</sup> 的系数 = <i>C</i><sup>7</sup><sub>3</sub> · 3<sup>3</sup> = 35 × 27 = <strong>945</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">准确算出组合数与 3<sup>3</sup> 的乘积</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>① (a) 部把 (<i>n</i>+2)! − (<i>n</i>+1)! 错算成 1!；② (b) 部展开 (3<i>x</i>)<sup>2</sup> 时忘记把 3 平方，写成 3<i>n</i>(<i>n</i>−1)/2。</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="guide.html#ex5">急救手册 2A · 例题 5 & 2B · 例题 9（阶乘约简与系数方程求 n） → 直达例题</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-3" data-q="3" data-sec="A" data-ch="ch2" data-max="7">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 3 题</span>
+          <span class="q-total-badge">共 7 分</span>
+          <span class="q-ch-tag ms-only-inline">第 2 章 · 二项式展开与双括号乘积求参数（2B）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入该题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="3" min="0" max="7" step="0.5" placeholder="—" aria-label="第3题得分"> / 7
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="3" onclick="toggleSingleMS(3)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+        
+          <p>把 (2 + <i>x</i>)<sup>5</sup> 按 <i>x</i> 的升幂序展开，直至 <i>x</i><sup>2</sup> 项。已知 (2 + <i>x</i>)<sup>5</sup>(1 + <span class="frac"><span class="num"><i>k</i></span><span class="den"><i>x</i></span></span>)<sup>2</sup> 的展开式中 <i>x</i><sup>−1</sup> 的系数为 16（其中 <i>k</i> 为常数）。</p>
+          <p class="sub-q"><strong>(a)</strong> 求 <i>k</i> 的可能值。 <span class="q-mark">（4 分）</span></p>
+          <p class="sub-q"><strong>(b)</strong> 若 <i>k</i> &lt; 0，求该展开式中的常数项。 <span class="q-mark">（3 分）</span></p>
+        
+      </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 3 题）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-3">
+        <div class="ms-header">
+          <div class="ms-title">📋 HKDSE 中文卷分步评分标准（满分 7 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（全中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> (2 + <i>x</i>)<sup>5</sup> = 2<sup>5</sup> + <i>C</i><sup>5</sup><sub>1</sub>·2<sup>4</sup><i>x</i> + <i>C</i><sup>5</sup><sub>2</sub>·2<sup>3</sup><i>x</i><sup>2</sup> + … = <strong>32 + 80<i>x</i> + 80<i>x</i><sup>2</sup> + …</strong></div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">按升幂序准确展开至 <i>x</i><sup>2</sup> 项（注意首项是 2<sup>5</sup> = 32 而非 1！）</div></div><div class="ms-row"><div class="ms-step">又 (1 + <span class="frac"><span class="num"><i>k</i></span><span class="den"><i>x</i></span></span>)<sup>2</sup> = 1 + <span class="frac"><span class="num">2<i>k</i></span><span class="den"><i>x</i></span></span> + <span class="frac"><span class="num"><i>k</i><sup>2</sup></span><span class="den"><i>x</i><sup>2</sup></span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">正确展开完全平方</div></div><div class="ms-row"><div class="ms-step"><i>x</i><sup>−1</sup> 的系数 = 32(2<i>k</i>) + 80(<i>k</i><sup>2</sup>) = 16</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">配齐两对：常数×<i>x</i><sup>−1</sup> 及 <i>x</i>×<i>x</i><sup>−2</sup></div></div><div class="ms-row"><div class="ms-step">80<i>k</i><sup>2</sup> + 64<i>k</i> − 16 = 0 &nbsp;⇒&nbsp; 5<i>k</i><sup>2</sup> + 4<i>k</i> − 1 = 0 &nbsp;⇒&nbsp; (5<i>k</i> − 1)(<i>k</i> + 1) = 0<br>∴ <i>k</i> = <strong><span class="frac"><span class="num">1</span><span class="den">5</span></span></strong> 或 <i>k</i> = <strong>−1</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">两解全对得满分</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> 由于 <i>k</i> &lt; 0，故取 <i>k</i> = −1。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">按题干条件正确舍去 <i>k</i> = 1/5</div></div><div class="ms-row"><div class="ms-step">常数项 = 32(1) + 80(2<i>k</i>) + 80(<i>k</i><sup>2</sup>) = 32(1) + 80(−2) + 80(1)</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">三对全配齐：常数×1、<i>x</i>×(−2/<i>x</i>)、<i>x</i><sup>2</sup>×(1/<i>x</i><sup>2</sup>)</div></div><div class="ms-row"><div class="ms-step">= 32 − 160 + 80 = <strong>−48</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">计算准确</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>① 展开 (2 + <i>x</i>)<sup>5</sup> 时习惯性把首项写成 1（忘记 2 的各次幂）；② 漏配 80<i>x</i> · (<i>k</i><sup>2</sup>/<i>x</i><sup>2</sup>) 这一对 <i>x</i><sup>−1</sup> 项。</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="guide.html#ex8">急救手册 2B · 例题 8（双括号配对与条件取舍） → 直达例题</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-4" data-q="4" data-sec="A" data-ch="ch3" data-max="7">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 4 题</span>
+          <span class="q-total-badge">共 7 分</span>
+          <span class="q-ch-tag ms-only-inline">第 3 章 · 特殊角化简与 sec²θ 同角方程（3B–3C）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入该题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="4" min="0" max="7" step="0.5" placeholder="—" aria-label="第4题得分"> / 7
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="4" onclick="toggleSingleMS(4)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+        
+          <p class="sub-q"><strong>(a)</strong> 不使用计算器，求 sin <span class="frac"><span class="num">5π</span><span class="den">6</span></span> − cos <span class="frac"><span class="num">4π</span><span class="den">3</span></span> + tan<sup>2</sup> <span class="frac"><span class="num">5π</span><span class="den">4</span></span> 的真确值。 <span class="q-mark">（3 分）</span></p>
+          <p class="sub-q"><strong>(b)</strong> 解方程 sec<sup>2</sup><i>θ</i> + tan <i>θ</i> − 1 = 0，其中 0 ≤ <i>θ</i> &lt; 2π。 <span class="q-mark">（4 分）</span></p>
+        
+      </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 4 题）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-4">
+        <div class="ms-header">
+          <div class="ms-title">📋 HKDSE 中文卷分步评分标准（满分 7 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（全中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> sin <span class="frac"><span class="num">5π</span><span class="den">6</span></span> = sin(π − <span class="frac"><span class="num">π</span><span class="den">6</span></span>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span>；cos <span class="frac"><span class="num">4π</span><span class="den">3</span></span> = cos(π + <span class="frac"><span class="num">π</span><span class="den">3</span></span>) = −<span class="frac"><span class="num">1</span><span class="den">2</span></span>；tan <span class="frac"><span class="num">5π</span><span class="den">4</span></span> = tan(π + <span class="frac"><span class="num">π</span><span class="den">4</span></span>) = 1。</div><div class="ms-mark"><span class="mk-badge mk-m">1M+1A</span></div><div class="ms-note">正确用参考角与象限符号化简三个弧度角（三项全对得 1M+1A）</div></div><div class="ms-row"><div class="ms-step">原式 = <span class="frac"><span class="num">1</span><span class="den">2</span></span> − (−<span class="frac"><span class="num">1</span><span class="den">2</span></span>) + 1<sup>2</sup> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> + <span class="frac"><span class="num">1</span><span class="den">2</span></span> + 1 = <strong>2</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">注意减去 −1/2 变加号</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> 将恒等式 sec<sup>2</sup><i>θ</i> = 1 + tan<sup>2</sup><i>θ</i> 代入方程：<br>(1 + tan<sup>2</sup><i>θ</i>) + tan <i>θ</i> − 1 = 0</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note"><strong>必背同角恒等式：</strong>1 + tan<sup>2</sup><i>θ</i> = sec<sup>2</sup><i>θ</i></div></div><div class="ms-row"><div class="ms-step">tan<sup>2</sup><i>θ</i> + tan <i>θ</i> = 0 &nbsp;⇒&nbsp; tan <i>θ</i> (tan <i>θ</i> + 1) = 0</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note"><strong>严禁两边同除以 tan <i>θ</i>！</strong>必须提公因式防丢根</div></div><div class="ms-row"><div class="ms-step">tan <i>θ</i> = 0 &nbsp;或&nbsp; tan <i>θ</i> = −1</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">列出两分支方程</div></div><div class="ms-row"><div class="ms-step">在 0 ≤ <i>θ</i> &lt; 2π 内，<i>θ</i> = <strong>0，<span class="frac"><span class="num">3π</span><span class="den">4</span></span>，π 或 <span class="frac"><span class="num">7π</span><span class="den">4</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">全部 4 个弧度根完整正确方得此分（注意 2π 不在区间内）</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>① (a) 部把第三象限的 cos(4π/3) 错算成 +1/2；② (b) 部直接约掉 tan <i>θ</i> 导致痛失 0 和 π 两个根，或把 2π 误写进答案（题干是严格小于 2π）。</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="guide.html#ex11">急救手册 3B–3C · 例题 11 & 例题 12（象限参考角与同角公式） → 直达例题</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-5" data-q="5" data-sec="A" data-ch="ch3" data-max="7">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 5 题</span>
+          <span class="q-total-badge">共 7 分</span>
+          <span class="q-ch-tag ms-only-inline">第 3 章 · 辅助角公式、分式最值与移位解方程（3D）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入该题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="5" min="0" max="7" step="0.5" placeholder="—" aria-label="第5题得分"> / 7
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="5" onclick="toggleSingleMS(5)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+        
+          <p class="sub-q"><strong>(a)</strong> 把 <span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span> sin <i>x</i> − cos <i>x</i> 化为 <i>R</i> sin(<i>x</i> − <i>α</i>) 的形式，其中 <i>R</i> &gt; 0 且 0 &lt; <i>α</i> &lt; <span class="frac"><span class="num">π</span><span class="den">2</span></span> 。 <span class="q-mark">（3 分）</span></p>
+          <p class="sub-q"><strong>(b)</strong> 由此，求函数 <i>g</i>(<i>x</i>) = <span class="frac"><span class="num">12</span><span class="den">5 + <span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span> sin <i>x</i> − cos <i>x</i></span></span> 的最大值与最小值。 <span class="q-mark">（2 分）</span></p>
+          <p class="sub-q"><strong>(c)</strong> 由此，解方程 <span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span> sin <i>x</i> − cos <i>x</i> = <span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span>，其中 0 ≤ <i>x</i> &lt; 2π。 <span class="q-mark">（2 分）</span></p>
+        
+      </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 5 题）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-5">
+        <div class="ms-header">
+          <div class="ms-title">📋 HKDSE 中文卷分步评分标准（满分 7 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（全中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> <i>R</i> sin(<i>x</i> − <i>α</i>) = (<i>R</i> cos <i>α</i>) sin <i>x</i> − (<i>R</i> sin <i>α</i>) cos <i>x</i>，<br>比较系数得 <i>R</i> cos <i>α</i> = <span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span> 及 <i>R</i> sin <i>α</i> = 1。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">展开 <i>R</i> sin(<i>x</i> − <i>α</i>) 并准确对比系数</div></div><div class="ms-row"><div class="ms-step"><i>R</i> = <span class="rad"><span class="rad-sym">√</span><span class="rad-body">(<span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span>)<sup>2</sup> + 1<sup>2</sup></span></span> = 2；tan <i>α</i> = <span class="frac"><span class="num">1</span><span class="den"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span></span></span> ⇒ <i>α</i> = <span class="frac"><span class="num">π</span><span class="den">6</span></span>（因 0 &lt; <i>α</i> &lt; <span class="frac"><span class="num">π</span><span class="den">2</span></span>）。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">算出 <i>R</i> = 2 及 <i>α</i> = π/6</div></div><div class="ms-row"><div class="ms-step">∴ <span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span> sin <i>x</i> − cos <i>x</i> = <strong>2 sin(<i>x</i> − <span class="frac"><span class="num">π</span><span class="den">6</span></span>)</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">写出完整规范结果</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> 由于 −1 ≤ sin(<i>x</i> − <span class="frac"><span class="num">π</span><span class="den">6</span></span>) ≤ 1，分母满足 3 ≤ 5 + 2 sin(<i>x</i> − <span class="frac"><span class="num">π</span><span class="den">6</span></span>) ≤ 7。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">分母恒正，故<strong>分母最小时分式最大、分母最大时分式最小</strong></div></div><div class="ms-row"><div class="ms-step">∴ <i>g</i>(<i>x</i>) 的最大值 = <span class="frac"><span class="num">12</span><span class="den">3</span></span> = <strong>4</strong>，最小值 = <strong><span class="frac"><span class="num">12</span><span class="den">7</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">两极值全对得 1A</div></div><div class="ms-row"><div class="ms-step"><strong>(c)</strong> 2 sin(<i>x</i> − <span class="frac"><span class="num">π</span><span class="den">6</span></span>) = <span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span> ⇒ sin(<i>x</i> − <span class="frac"><span class="num">π</span><span class="den">6</span></span>) = <span class="frac"><span class="num"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span></span><span class="den">2</span></span> 。<br>由 0 ≤ <i>x</i> &lt; 2π 得 −<span class="frac"><span class="num">π</span><span class="den">6</span></span> ≤ <i>x</i> − <span class="frac"><span class="num">π</span><span class="den">6</span></span> &lt; <span class="frac"><span class="num">11π</span><span class="den">6</span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">先将区间平移为 <i>x</i> − π/6 的范围</div></div><div class="ms-row"><div class="ms-step"><i>x</i> − <span class="frac"><span class="num">π</span><span class="den">6</span></span> = <span class="frac"><span class="num">π</span><span class="den">3</span></span> 或 <span class="frac"><span class="num">2π</span><span class="den">3</span></span> &nbsp;⇒&nbsp; <i>x</i> = <strong><span class="frac"><span class="num">π</span><span class="den">2</span></span> 或 <span class="frac"><span class="num">5π</span><span class="den">6</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">两弧度解全对得 1A</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>① (a) 部把 sin <i>α</i> 与 cos <i>α</i> 搞反，错算出 <i>α</i> = π/3；② (b) 部把分式最大最小值搞反；③ (c) 部忘记把 <i>x</i> − π/6 的解加回 π/6。</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="guide.html#ex14">急救手册 3D · 例题 14（辅助角 R sin(x−α) 求值域与解方程） → 直达例题</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-6" data-q="6" data-sec="A" data-ch="ch3" data-max="7">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 6 题</span>
+          <span class="q-total-badge">共 7 分</span>
+          <span class="q-ch-tag ms-only-inline">第 3 章 · 二倍角精确值与半角象限定号（3E）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入该题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="6" min="0" max="7" step="0.5" placeholder="—" aria-label="第6题得分"> / 7
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="6" onclick="toggleSingleMS(6)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+        
+          <p>已知 sin <i>θ</i> = <span class="frac"><span class="num">4</span><span class="den">5</span></span>，其中 <span class="frac"><span class="num">π</span><span class="den">2</span></span> &lt; <i>θ</i> &lt; π。求下列各式的真确值：</p>
+          <p class="sub-q"><strong>(a)</strong> sin 2<i>θ</i> 及 cos 2<i>θ</i>； <span class="q-mark">（4 分）</span></p>
+          <p class="sub-q"><strong>(b)</strong> tan <span class="frac"><span class="num"><i>θ</i></span><span class="den">2</span></span> 。 <span class="q-mark">（3 分）</span></p>
+        
+      </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 6 题）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-6">
+        <div class="ms-header">
+          <div class="ms-title">📋 HKDSE 中文卷分步评分标准（满分 7 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（全中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> 由于 <span class="frac"><span class="num">π</span><span class="den">2</span></span> &lt; <i>θ</i> &lt; π（第二象限），cos <i>θ</i> &lt; 0，故 cos <i>θ</i> = −<span class="rad"><span class="rad-sym">√</span><span class="rad-body">1 − (4/5)<sup>2</sup></span></span> = −<span class="frac"><span class="num">3</span><span class="den">5</span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">先定象限号：第二象限 cos <i>θ</i> 为负</div></div><div class="ms-row"><div class="ms-step">sin 2<i>θ</i> = 2 sin <i>θ</i> cos <i>θ</i> = 2(<span class="frac"><span class="num">4</span><span class="den">5</span></span>)(−<span class="frac"><span class="num">3</span><span class="den">5</span></span>) = <strong>−<span class="frac"><span class="num">24</span><span class="den">25</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M+1A</span></div><div class="ms-note">套用 sin 2<i>θ</i> 公式 1M，计算正确 1A</div></div><div class="ms-row"><div class="ms-step">cos 2<i>θ</i> = 1 − 2 sin<sup>2</sup><i>θ</i> = 1 − 2(<span class="frac"><span class="num">16</span><span class="den">25</span></span>) = <strong>−<span class="frac"><span class="num">7</span><span class="den">25</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">亦可用 2cos<sup>2</sup><i>θ</i> − 1 或 cos<sup>2</sup><i>θ</i> − sin<sup>2</sup><i>θ</i>，结果一致</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> 设 <i>t</i> = tan <span class="frac"><span class="num"><i>θ</i></span><span class="den">2</span></span>。由万能公式 cos <i>θ</i> = <span class="frac"><span class="num">1 − <i>t</i><sup>2</sup></span><span class="den">1 + <i>t</i><sup>2</sup></span></span> = −<span class="frac"><span class="num">3</span><span class="den">5</span></span>（或由 cos <i>θ</i> = 2 cos<sup>2</sup>(<span class="frac"><span class="num"><i>θ</i></span><span class="den">2</span></span>) − 1）。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">运用半角或 <i>t</i>-公式建立关于 tan(<i>θ</i>/2) 的方程</div></div><div class="ms-row"><div class="ms-step">5(1 − <i>t</i><sup>2</sup>) = −3(1 + <i>t</i><sup>2</sup>) &nbsp;⇒&nbsp; 2<i>t</i><sup>2</sup> = 8 &nbsp;⇒&nbsp; <i>t</i> = 2 或 <i>t</i> = −2。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">解出 <i>t</i> = ±2（亦可用 tan(<i>θ</i>/2) = sin<i>θ</i> / (1 + cos<i>θ</i>) = (4/5)/(2/5) = 2，一步免开方！）</div></div><div class="ms-row"><div class="ms-step">由 <span class="frac"><span class="num">π</span><span class="den">2</span></span> &lt; <i>θ</i> &lt; π 得 <span class="frac"><span class="num">π</span><span class="den">4</span></span> &lt; <span class="frac"><span class="num"><i>θ</i></span><span class="den">2</span></span> &lt; <span class="frac"><span class="num">π</span><span class="den">2</span></span>（第一象限），故 tan <span class="frac"><span class="num"><i>θ</i></span><span class="den">2</span></span> &gt; 0，舍去 −2，得 tan <span class="frac"><span class="num"><i>θ</i></span><span class="den">2</span></span> = <strong>2</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note"><strong>必须指明 <i>θ</i>/2 的象限并舍去负根！</strong></div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>① 忘记第二象限 cos <i>θ</i> = −3/5；② (b) 部看到 <i>θ</i> 在第二象限就误以为 tan(<i>θ</i>/2) 也是负的——其实 <i>θ</i>/2 在第一象限，必为正值！</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="guide.html#ex15">急救手册 3E · 例题 15（二倍角与半角象限判定） → 直达例题</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    
+
+    <!-- 乙部 -->
+    <div class="sec-banner">
+      <h2>乙部（长题目 · 20 分）</h2>
+      <div class="sec-meta">共 2 题（第 7–8 题）｜建议用时 24 分钟｜抢拿步骤分与压轴分</div>
+    </div>
+    
+    
+    <article class="q-card" id="q-7" data-q="7" data-sec="B" data-ch="ch1" data-max="10">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 7 题</span>
+          <span class="q-total-badge">共 10 分</span>
+          <span class="q-ch-tag ms-only-inline">第 1 章 · 指数幂次型数学归纳法 + 「由此」截断与换元（1B 压轴）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入该题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="7" min="0" max="10" step="0.5" placeholder="—" aria-label="第7题得分"> / 10
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="7" onclick="toggleSingleMS(7)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+        
+          <p class="sub-q"><strong>(a)</strong> 利用数学归纳法，证明对所有正整数 <i>n</i>，</p>
+          <div class="eq-center"><span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi"><i>n</i></span><span class="lo"><i>r</i> = 1</span></span></span><i>r</i> · 2<sup><i>r</i></sup> = 2 + (<i>n</i> − 1)2<sup><i>n</i>+1</sup> 。 <span class="q-mark">（6 分）</span></div>
+          <p class="sub-q"><strong>(b)</strong> 由此，求下列各式的值：</p>
+          <p class="sub-qq"><strong>(i)</strong> &nbsp; <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">10</span><span class="lo"><i>r</i> = 5</span></span></span><i>r</i> · 2<sup><i>r</i></sup> ； <span class="q-mark">（2 分）</span></p>
+          <p class="sub-qq"><strong>(ii)</strong> &nbsp; <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">10</span><span class="lo"><i>r</i> = 1</span></span></span>(<i>r</i> + 1)2<sup><i>r</i>+1</sup> 。 <span class="q-mark">（2 分）</span></p>
+        
+      </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 7 题）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-7">
+        <div class="ms-header">
+          <div class="ms-title">📋 HKDSE 中文卷分步评分标准（满分 10 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（全中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> 设 <i>P</i>(<i>n</i>) 为命题「<span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi"><i>n</i></span><span class="lo"><i>r</i>=1</span></span></span><i>r</i>·2<sup><i>r</i></sup> = 2 + (<i>n</i> − 1)2<sup><i>n</i>+1</sup>」。<br>当 <i>n</i> = 1 时，左方 = 1 · 2<sup>1</sup> = 2；右方 = 2 + (1 − 1)2<sup>2</sup> = 2 = 左方。∴ <i>P</i>(1) 成立。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">分别计算左方与右方验证 <i>n</i> = 1</div></div><div class="ms-row"><div class="ms-step">假设对<strong>某</strong>正整数 <i>k</i>，<i>P</i>(<i>k</i>) 成立，即 <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi"><i>k</i></span><span class="lo"><i>r</i>=1</span></span></span><i>r</i>·2<sup><i>r</i></sup> = 2 + (<i>k</i> − 1)2<sup><i>k</i>+1</sup> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">标准归纳假设句式</div></div><div class="ms-row"><div class="ms-step">当 <i>n</i> = <i>k</i> + 1 时，<br>左方 = <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi"><i>k</i></span><span class="lo"><i>r</i>=1</span></span></span><i>r</i>·2<sup><i>r</i></sup> + (<i>k</i> + 1)2<sup><i>k</i>+1</sup></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">拆出新增的第 (<i>k</i>+1) 项</div></div><div class="ms-row"><div class="ms-step">= 2 + (<i>k</i> − 1)2<sup><i>k</i>+1</sup> + (<i>k</i> + 1)2<sup><i>k</i>+1</sup> &nbsp;（由归纳假设）</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">正确代入归纳假设</div></div><div class="ms-row"><div class="ms-step">= 2 + [(<i>k</i> − 1) + (<i>k</i> + 1)] · 2<sup><i>k</i>+1</sup> = 2 + 2<i>k</i> · 2<sup><i>k</i>+1</sup> = 2 + <i>k</i> · 2<sup><i>k</i>+2</sup> = 2 + [(<i>k</i> + 1) − 1]2<sup>(<i>k</i>+1)+1</sup> = 右方。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note"><strong>核心技巧：提取公因式 2<sup><i>k</i>+1</sup></strong>，合并 2<i>k</i> · 2<sup><i>k</i>+1</sup> = <i>k</i> · 2<sup><i>k</i>+2</sup>！</div></div><div class="ms-row"><div class="ms-step">∴ <i>P</i>(<i>k</i> + 1) 亦成立。根据数学归纳法原理，对所有正整数 <i>n</i>，<i>P</i>(<i>n</i>) 皆成立。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">完整结语分</div></div><div class="ms-row"><div class="ms-step"><strong>(b)(i)</strong> <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">10</span><span class="lo"><i>r</i>=5</span></span></span><i>r</i>·2<sup><i>r</i></sup> = <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">10</span><span class="lo"><i>r</i>=1</span></span></span><i>r</i>·2<sup><i>r</i></sup> − <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi"><b>4</b></span><span class="lo"><i>r</i>=1</span></span></span><i>r</i>·2<sup><i>r</i></sup></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">截断必须减到 5 − 1 = <strong>4</strong></div></div><div class="ms-row"><div class="ms-step">= [2 + 9 · 2<sup>11</sup>] − [2 + 3 · 2<sup>5</sup>] = 18 432 − 96 = <strong>18 336</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">计算准确（两个常数 2 刚好抵消）</div></div><div class="ms-row"><div class="ms-step"><strong>(b)(ii)</strong> 令 <i>m</i> = <i>r</i> + 1，则当 <i>r</i> = 1 至 10 时，<i>m</i> = 2 至 11：<br><span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">10</span><span class="lo"><i>r</i>=1</span></span></span>(<i>r</i>+1)2<sup><i>r</i>+1</sup> = <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">11</span><span class="lo"><i>m</i>=2</span></span></span><i>m</i>·2<sup><i>m</i></sup> = <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">11</span><span class="lo"><i>m</i>=1</span></span></span><i>m</i>·2<sup><i>m</i></sup> − 1 · 2<sup>1</sup></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note"><strong>换元平移技巧：</strong>化归为从 2 加到 11，再补全第 1 项并减去</div></div><div class="ms-row"><div class="ms-step">= [2 + 10 · 2<sup>12</sup>] − 2 = 10 × 4 096 = <strong>40 960</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">结果干净漂亮</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>① (a) 部归纳步不会合并 2<i>k</i> · 2<sup><i>k</i>+1</sup> = <i>k</i> · 2<sup><i>k</i>+2</sup>；② (b)(ii) 忘记减去首项 1 · 2<sup>1</sup> = 2，错算出 40 962。</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="guide.html#ex4">急救手册 1B · 例题 3 & 例题 4（提取 2^(k+1) 公因式 + 下标平移） → 直达例题</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="q-card" id="q-8" data-q="8" data-sec="B" data-ch="ch3" data-max="10">
+      <div class="q-head">
+        <div class="q-title-wrap">
+          <span class="q-num">第 8 题</span>
+          <span class="q-total-badge">共 10 分</span>
+          <span class="q-ch-tag ms-only-inline">第 3 章 · 三倍角推导 + 积化和差裂项消元求真确值（3E–3F 压轴）</span>
+        </div>
+        <div class="q-actions no-print">
+          <label class="score-pill" title="输入该题实得分数">
+            实得：<input type="number" class="q-score-input" data-q="8" min="0" max="10" step="0.5" placeholder="—" aria-label="第8题得分"> / 10
+          </label>
+          <button type="button" class="btn-mini btn-toggle-ms" data-q="8" onclick="toggleSingleMS(8)">展开评分标准</button>
+        </div>
+      </div>
+
+      <div class="q-prompt">
+        
+          <p class="sub-q"><strong>(a)</strong> 证明恒等式：sin 3<i>θ</i> = 3 sin <i>θ</i> − 4 sin<sup>3</sup><i>θ</i> 。 <span class="q-mark">（3 分）</span></p>
+          <p class="sub-q"><strong>(b)</strong> 证明对所有使 sin <i>θ</i> ≠ 0 的 <i>θ</i>，</p>
+          <div class="eq-center">cos 2<i>θ</i> + cos 4<i>θ</i> + cos 6<i>θ</i> = <span class="frac"><span class="num">sin 7<i>θ</i></span><span class="den">2 sin <i>θ</i></span></span> − <span class="frac"><span class="num">1</span><span class="den">2</span></span> 。 <span class="q-mark">（4 分）</span></div>
+          <p class="sub-q"><strong>(c)</strong> 由此，求 cos <span class="frac"><span class="num">2π</span><span class="den">7</span></span> + cos <span class="frac"><span class="num">4π</span><span class="den">7</span></span> + cos <span class="frac"><span class="num">6π</span><span class="den">7</span></span> 的真确值。 <span class="q-mark">（3 分）</span></p>
+        
+      </div>
+
+      <div class="print-workspace">
+        <div class="ws-label">作答区（第 8 题）</div>
+        <div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div>
+      </div>
+
+      <div class="ms-box" id="ms-8">
+        <div class="ms-header">
+          <div class="ms-title">📋 HKDSE 中文卷分步评分标准（满分 10 分）</div>
+          <div class="ms-legend">
+            <span class="mk-badge mk-m">1M</span> 方法分 &nbsp;
+            <span class="mk-badge mk-a">1A</span> 答案分 &nbsp;
+            <span class="mk-badge mk-c">1</span> 完整结论分
+          </div>
+        </div>
+        <div class="ms-table">
+          <div class="ms-row ms-thead">
+            <div class="ms-step">标准参考步骤（全中文卷书写示范）</div>
+            <div class="ms-mark">给分</div>
+            <div class="ms-note">阅卷官批注与给分细则</div>
+          </div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> 左方 = sin(2<i>θ</i> + <i>θ</i>) = sin 2<i>θ</i> cos <i>θ</i> + cos 2<i>θ</i> sin <i>θ</i></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">拆成 2<i>θ</i> + <i>θ</i> 并用复角公式展开</div></div><div class="ms-row"><div class="ms-step">= (2 sin <i>θ</i> cos <i>θ</i>) cos <i>θ</i> + (1 − 2 sin<sup>2</sup><i>θ</i>) sin <i>θ</i> = 2 sin <i>θ</i> (1 − sin<sup>2</sup><i>θ</i>) + sin <i>θ</i> − 2 sin<sup>3</sup><i>θ</i></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">用二倍角公式并把 cos<sup>2</sup><i>θ</i> 换成 1 − sin<sup>2</sup><i>θ</i> 全部统一为 sin <i>θ</i></div></div><div class="ms-row"><div class="ms-step">= 3 sin <i>θ</i> − 4 sin<sup>3</sup><i>θ</i> = 右方。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">合并同类项证毕</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> 考虑 2 sin <i>θ</i> (cos 2<i>θ</i> + cos 4<i>θ</i> + cos 6<i>θ</i>)<br>= 2 sin <i>θ</i> cos 2<i>θ</i> + 2 sin <i>θ</i> cos 4<i>θ</i> + 2 sin <i>θ</i> cos 6<i>θ</i></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note"><strong>经典压轴神技：</strong>看到右方分母有 2 sin <i>θ</i>，立刻同乘 2 sin <i>θ</i> 触发积化和差！</div></div><div class="ms-row"><div class="ms-step">= [sin 3<i>θ</i> − sin <i>θ</i>] + [sin 5<i>θ</i> − sin 3<i>θ</i>] + [sin 7<i>θ</i> − sin 5<i>θ</i>]</div><div class="ms-mark"><span class="mk-badge mk-m">1M+1A</span></div><div class="ms-note">用 2 cos <i>A</i> sin <i>B</i> = sin(<i>A</i>+<i>B</i>) − sin(<i>A</i>−<i>B</i>) 逐项裂项（3 项全对得 1M+1A）</div></div><div class="ms-row"><div class="ms-step">= sin 7<i>θ</i> − sin <i>θ</i>。<br>由于 sin <i>θ</i> ≠ 0，两边同除以 2 sin <i>θ</i> 得 cos 2<i>θ</i> + cos 4<i>θ</i> + cos 6<i>θ</i> = <span class="frac"><span class="num">sin 7<i>θ</i></span><span class="den">2 sin <i>θ</i></span></span> − <span class="frac"><span class="num">1</span><span class="den">2</span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">中间项 sin 3<i>θ</i>、sin 5<i>θ</i> 全部首尾相消，除回 2 sin <i>θ</i> 即证毕！</div></div><div class="ms-row"><div class="ms-step"><strong>(c)</strong> 在 (b) 部恒等式中代入 <i>θ</i> = <span class="frac"><span class="num">π</span><span class="den">7</span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">精准看出 2π/7, 4π/7, 6π/7 对应 <i>θ</i> = π/7</div></div><div class="ms-row"><div class="ms-step">由于 sin <span class="frac"><span class="num">π</span><span class="den">7</span></span> ≠ 0，且 sin(7 · <span class="frac"><span class="num">π</span><span class="den">7</span></span>) = sin π = 0，</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note"><strong>评分关键细节：</strong>必须指明 sin(π/7) ≠ 0 方可合法代入 (b)！</div></div><div class="ms-row"><div class="ms-step">∴ cos <span class="frac"><span class="num">2π</span><span class="den">7</span></span> + cos <span class="frac"><span class="num">4π</span><span class="den">7</span></span> + cos <span class="frac"><span class="num">6π</span><span class="den">7</span></span> = <span class="frac"><span class="num">0</span><span class="den">2 sin(π/7)</span></span> − <span class="frac"><span class="num">1</span><span class="den">2</span></span> = <strong>−<span class="frac"><span class="num">1</span><span class="den">2</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">直接秒杀得出真确值 −1/2</div></div>
+        </div>
+        <div class="ms-footer">
+          <div class="ms-pitfall"><strong>⚠️ 常见扣分雷区：</strong>① (b) 部强行两两和差化积越算越乱（遇到等差角度 cos 连加，记住乘以 2 sin(公差/2) 裂项秒杀）；② (c) 部代入时忘记写明 sin(π/7) ≠ 0。</div>
+          <div class="ms-ref"><strong>🔗 若本题失分，请立刻回看：</strong><a class="cross-lnk" href="guide.html#ex17">急救手册 3E–3F · 例题 17 & 例题 19（三倍角 + 乘 2sinθ 裂项消元） → 直达例题</a></div>
+        </div>
+      </div>
+    </article>
+    
+
+    
+
+    <!-- 考场附表（与 HKDSE M2 真实试卷封底一致） -->
+    <section class="formula-appendix">
+      <h3>📎 考场官方提供参考公式表（与 HKDSE M2 真实试卷封底一致）</h3>
+      <p class="formula-note">注：真实 HKDSE M2 考卷仅提供下列 8 条和差化积 / 积化和差公式；<strong>复角公式、二倍角公式及扇形弧度公式不会印在考卷上，必须背熟！</strong></p>
+      <div class="f-grid">
+        <div class="f-item">sin(<i>A</i> + <i>B</i>) + sin(<i>A</i> − <i>B</i>) = 2 sin <i>A</i> cos <i>B</i></div>
+        <div class="f-item">sin <i>A</i> + sin <i>B</i> = 2 sin <span class="frac"><span class="num"><i>A</i> + <i>B</i></span><span class="den">2</span></span> cos <span class="frac"><span class="num"><i>A</i> − <i>B</i></span><span class="den">2</span></span></div>
+        <div class="f-item">sin(<i>A</i> + <i>B</i>) − sin(<i>A</i> − <i>B</i>) = 2 cos <i>A</i> sin <i>B</i></div>
+        <div class="f-item">sin <i>A</i> − sin <i>B</i> = 2 cos <span class="frac"><span class="num"><i>A</i> + <i>B</i></span><span class="den">2</span></span> sin <span class="frac"><span class="num"><i>A</i> − <i>B</i></span><span class="den">2</span></span></div>
+        <div class="f-item">cos(<i>A</i> + <i>B</i>) + cos(<i>A</i> − <i>B</i>) = 2 cos <i>A</i> cos <i>B</i></div>
+        <div class="f-item">cos <i>A</i> + cos <i>B</i> = 2 cos <span class="frac"><span class="num"><i>A</i> + <i>B</i></span><span class="den">2</span></span> cos <span class="frac"><span class="num"><i>A</i> − <i>B</i></span><span class="den">2</span></span></div>
+        <div class="f-item">cos(<i>A</i> + <i>B</i>) − cos(<i>A</i> − <i>B</i>) = −2 sin <i>A</i> sin <i>B</i></div>
+        <div class="f-item">cos <i>A</i> − cos <i>B</i> = −2 sin <span class="frac"><span class="num"><i>A</i> + <i>B</i></span><span class="den">2</span></span> sin <span class="frac"><span class="num"><i>A</i> − <i>B</i></span><span class="den">2</span></span></div>
+      </div>
+    </section>
+
+    <!-- 互动估分与留科诊断面板 -->
+    <section class="diag-panel no-print" id="diag-panel">
+      <div class="diag-top">
+        <h2>📊 自动汇总打分与留科诊断报告</h2>
+        <button type="button" class="btn-reset-scores" onclick="resetScores()">清空分数重新测验</button>
+      </div>
+
+      <div class="diag-kpis">
+        <div class="kpi-card">
+          <div class="kpi-label">甲部得分（/40）</div>
+          <div class="kpi-val" id="kpiSecA">—</div>
+          <div class="kpi-sub">基础保分区</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">乙部得分（/20）</div>
+          <div class="kpi-val" id="kpiSecB">—</div>
+          <div class="kpi-sub">综合拉分区</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">全卷总分（/60）</div>
+          <div class="kpi-val" id="kpiTotal">—</div>
+          <div class="kpi-sub" id="kpiPct">尚未填入分数</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">已批改题数</div>
+          <div class="kpi-val" id="kpiDone">0 / 8</div>
+          <div class="kpi-sub">自动本地保存</div>
+        </div>
+      </div>
+
+      <div class="ch-bars">
+        <div class="ch-bar-card">
+          <div class="ch-bar-head"><span>第 1 章 数学归纳法</span><span id="ch1Txt">0 / 16</span></div>
+          <div class="bar-track"><div class="bar-fill" id="ch1Bar"></div></div>
+        </div>
+        <div class="ch-bar-card">
+          <div class="ch-bar-head"><span>第 2 章 二项式定理</span><span id="ch2Txt">0 / 13</span></div>
+          <div class="bar-track"><div class="bar-fill" id="ch2Bar"></div></div>
+        </div>
+        <div class="ch-bar-card">
+          <div class="ch-bar-head"><span>第 3 章 续三角函数</span><span id="ch3Txt">0 / 31</span></div>
+          <div class="bar-track"><div class="bar-fill" id="ch3Bar"></div></div>
+        </div>
+      </div>
+
+      <div class="verdict-box" id="verdictBox">
+        💡 做完后点击顶部 <strong>「✅ 批改与给分标准」</strong>，逐题对照 HKDSE 给分细则填入各题实得分数，系统将自动生成针对性的<strong>留科风险评估</strong>与<strong>考前精准补漏清单</strong>。
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+const Q_META = [{"num": 1, "section": "A", "chapter": "ch1", "chapter_label": "第 1 章 · 截断求和与常数项数双重陷阱（1A）", "max_marks": 6, "guide_ref": "急救手册 1A · 例题 1 & 例题 2（截断下限减 1 与纯常数求和）", "href": "guide.html#ex2"}, {"num": 2, "section": "A", "chapter": "ch2", "chapter_label": "第 2 章 · 阶乘化简与二项式系数比值（2A–2B）", "max_marks": 6, "guide_ref": "急救手册 2A · 例题 5 & 2B · 例题 9（阶乘约简与系数方程求 n）", "href": "guide.html#ex5"}, {"num": 3, "section": "A", "chapter": "ch2", "chapter_label": "第 2 章 · 二项式展开与双括号乘积求参数（2B）", "max_marks": 7, "guide_ref": "急救手册 2B · 例题 8（双括号配对与条件取舍）", "href": "guide.html#ex8"}, {"num": 4, "section": "A", "chapter": "ch3", "chapter_label": "第 3 章 · 特殊角化简与 sec²θ 同角方程（3B–3C）", "max_marks": 7, "guide_ref": "急救手册 3B–3C · 例题 11 & 例题 12（象限参考角与同角公式）", "href": "guide.html#ex11"}, {"num": 5, "section": "A", "chapter": "ch3", "chapter_label": "第 3 章 · 辅助角公式、分式最值与移位解方程（3D）", "max_marks": 7, "guide_ref": "急救手册 3D · 例题 14（辅助角 R sin(x−α) 求值域与解方程）", "href": "guide.html#ex14"}, {"num": 6, "section": "A", "chapter": "ch3", "chapter_label": "第 3 章 · 二倍角精确值与半角象限定号（3E）", "max_marks": 7, "guide_ref": "急救手册 3E · 例题 15（二倍角与半角象限判定）", "href": "guide.html#ex15"}, {"num": 7, "section": "B", "chapter": "ch1", "chapter_label": "第 1 章 · 指数幂次型数学归纳法 + 「由此」截断与换元（1B 压轴）", "max_marks": 10, "guide_ref": "急救手册 1B · 例题 3 & 例题 4（提取 2^(k+1) 公因式 + 下标平移）", "href": "guide.html#ex4"}, {"num": 8, "section": "B", "chapter": "ch3", "chapter_label": "第 3 章 · 三倍角推导 + 积化和差裂项消元求真确值（3E–3F 压轴）", "max_marks": 10, "guide_ref": "急救手册 3E–3F · 例题 17 & 例题 19（三倍角 + 乘 2sinθ 裂项消元）", "href": "guide.html#ex17"}];
+const STORAGE_KEY = "ox_m2_ch1_3_mock_zh_B_scores_v1";
+
+// ===== Mode Switch =====
+function setMode(mode) {
+  const isMark = mode === "marking";
+  document.body.classList.toggle("mode-exam", !isMark);
+  document.body.classList.toggle("mode-marking", isMark);
+  document.getElementById("btnModeExam").classList.toggle("active", !isMark);
+  document.getElementById("btnModeMark").classList.toggle("active", isMark);
+  document.querySelectorAll(".ms-box").forEach(box => {
+    box.classList.toggle("open", isMark);
+  });
+  document.querySelectorAll(".btn-toggle-ms").forEach(btn => {
+    btn.textContent = isMark ? "收起评分标准" : "展开评分标准";
+  });
+}
+
+function toggleSingleMS(qNum) {
+  const box = document.getElementById("ms-" + qNum);
+  const btn = document.querySelector('.btn-toggle-ms[data-q="' + qNum + '"]');
+  const nowOpen = !box.classList.contains("open");
+  if (document.body.classList.contains("mode-marking") && !nowOpen) {
+    // Switch out of global marking mode when individually collapsing
+    document.body.classList.remove("mode-marking");
+    document.body.classList.add("mode-exam");
+    document.getElementById("btnModeExam").classList.add("active");
+    document.getElementById("btnModeMark").classList.remove("active");
+    document.querySelectorAll(".ms-box").forEach(b => b.classList.add("open"));
+    box.classList.remove("open");
+  } else {
+    box.classList.toggle("open", nowOpen);
+  }
+  btn.textContent = box.classList.contains("open") ? "收起评分标准" : "展开评分标准";
+}
+
+// ===== 60-Min Exam Countdown Timer =====
+let totalSeconds = 60 * 60;
+let timerId = null;
+
+function renderTimer() {
+  const m = Math.floor(totalSeconds / 60);
+  const s = totalSeconds % 60;
+  const disp = document.getElementById("timerDisp");
+  const box = document.getElementById("timerBox");
+  disp.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  box.classList.remove("warn", "danger");
+  if (totalSeconds <= 180) {
+    box.classList.add("danger");
+  } else if (totalSeconds <= 600) {
+    box.classList.add("warn");
+  }
+}
+
+function toggleTimer() {
+  const btn = document.getElementById("btnTimerToggle");
+  if (timerId !== null) {
+    clearInterval(timerId);
+    timerId = null;
+    btn.textContent = "继续";
+    return;
+  }
+  if (totalSeconds <= 0) totalSeconds = 60 * 60;
+  btn.textContent = "暂停";
+  timerId = setInterval(() => {
+    if (totalSeconds > 0) {
+      totalSeconds -= 1;
+      renderTimer();
+    }
+    if (totalSeconds === 0) {
+      clearInterval(timerId);
+      timerId = null;
+      btn.textContent = "开始";
+      alert("⏱️ 60 分钟模拟测验时间到！请立刻停笔，切换至「批改与给分标准」逐题打分。");
+    }
+  }, 1000);
+}
+
+function resetTimer() {
+  if (timerId !== null) {
+    clearInterval(timerId);
+    timerId = null;
+  }
+  totalSeconds = 60 * 60;
+  document.getElementById("btnTimerToggle").textContent = "开始";
+  renderTimer();
+}
+
+// ===== Score Tracking & Retention Diagnosis =====
+function loadScores() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveScores(obj) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+  } catch (e) {}
+}
+
+function formatNum(v) {
+  return Number.isInteger(v) ? String(v) : v.toFixed(1);
+}
+
+function updateDiagnostics() {
+  const scores = {};
+  let secA = 0, secB = 0, filled = 0;
+  const chGot = { ch1: 0, ch2: 0, ch3: 0 };
+  const chMax = { ch1: 0, ch2: 0, ch3: 0 };
+  const weakItems = [];
+
+  Q_META.forEach(q => {
+    chMax[q.chapter] += q.max_marks;
+    const inp = document.querySelector('.q-score-input[data-q="' + q.num + '"]');
+    const rawVal = inp ? inp.value.trim() : "";
+    if (rawVal !== "") {
+      let val = parseFloat(rawVal);
+      if (isNaN(val)) return;
+      if (val < 0) val = 0;
+      if (val > q.max_marks) val = q.max_marks;
+      if (val !== parseFloat(rawVal)) inp.value = val;
+      scores[q.num] = val;
+      filled += 1;
+      if (q.section === "A") secA += val;
+      else secB += val;
+      chGot[q.chapter] += val;
+      if (val / q.max_marks < 0.7) {
+        weakItems.push({
+          num: q.num,
+          got: val,
+          max: q.max_marks,
+          ref: q.guide_ref,
+          href: q.href
+        });
+      }
+    }
+  });
+
+  saveScores(scores);
+
+  const total = secA + secB;
+  const pct = Math.round((total / 60) * 100);
+
+  document.getElementById("kpiDone").textContent = filled + " / 8";
+  document.getElementById("kpiSecA").textContent = filled ? formatNum(secA) : "—";
+  document.getElementById("kpiSecB").textContent = filled ? formatNum(secB) : "—";
+  document.getElementById("kpiTotal").textContent = filled ? formatNum(total) : "—";
+  document.getElementById("kpiPct").textContent = filled ? ("总得分率 " + pct + "%") : "尚未填入分数";
+  document.getElementById("topScorePill").textContent = filled ? ("📊 实得 " + formatNum(total) + "/60") : "📊 实得 —/60";
+  document.getElementById("headerScoreDisp").textContent = filled ? (formatNum(total) + " / 60") : "____ / 60";
+
+  ["ch1", "ch2", "ch3"].forEach(ch => {
+    const rate = chMax[ch] ? Math.round((chGot[ch] / chMax[ch]) * 100) : 0;
+    document.getElementById(ch + "Txt").textContent = formatNum(chGot[ch]) + " / " + chMax[ch] + " (" + rate + "%)";
+    const bar = document.getElementById(ch + "Bar");
+    bar.style.width = rate + "%";
+    bar.style.background = rate >= 75 ? "#059669" : (rate >= 55 ? "#d97706" : "#e11d48");
+  });
+
+  const vbox = document.getElementById("verdictBox");
+  vbox.className = "verdict-box";
+
+  if (filled === 0) {
+    vbox.innerHTML = "💡 做完后点击顶部 <strong>「✅ 批改与给分标准」</strong>，逐题对照 HKDSE 给分细则填入各题实得分数，系统将自动生成针对性的<strong>留科风险评估</strong>与<strong>考前精准补漏清单</strong>。";
+    return;
+  }
+
+  let title = "";
+  let advice = "";
+  if (total >= 52) {
+    vbox.classList.add("v-dist");
+    title = "🟢 诊断结果：优秀高分线（" + formatNum(total) + " / 60）—— 留科完全稳妥！";
+    advice = "前三章主干与易错陷阱掌握非常扎实，考前只需快速过一遍扣分细节，保持细心与书写规范即可。";
+  } else if (total >= 44) {
+    vbox.classList.add("v-safe");
+    title = "🔵 诊断结果：稳妥达标线（" + formatNum(total) + " / 60）—— 留科很有把握！";
+    advice = "基础题型稳定，只需把下面得分率低于 70% 的失分点在考前重做 1 遍，就能稳稳冲上高分段。";
+  } else if (total >= 36) {
+    vbox.classList.add("v-pass");
+    title = "🟡 诊断结果：留科安全线附近（" + formatNum(total) + " / 60）—— 踩线通过，须考前精准补漏！";
+    advice = "目前虽已过 60% 安全线，但临场稍有失误仍有风险。请优先把甲部（第 1–6 题）所有漏掉的步骤分全部捡回来！";
+  } else {
+    vbox.classList.add("v-risk");
+    const gap = Math.max(0, 36 - total);
+    title = "🔴 诊断结果：留科高危预警（" + formatNum(total) + " / 60，距安全线还差 " + formatNum(gap) + " 分）";
+    advice = "切勿慌张！请立刻暂停刷难题，按下方清单回到《全中文救命详解手册》把失分题对应的标准模板逐行默写 2 遍，先抢下甲部 30+ 保底分！";
+  }
+
+  let weakHtml = "";
+  if (weakItems.length > 0) {
+    weakHtml = '<div style="margin-top:8px;"><strong>🎯 考前必补失分清单（得分率 &lt; 70%）：</strong><ul class="weak-list">'
+      + weakItems.map(w => "<li><strong>第 " + w.num + " 题</strong>（实得 " + formatNum(w.got) + "/" + w.max + " 分）→ <a class=\"cross-lnk\" href=\"" + w.href + "\">立刻回看：" + w.ref + " →</a></li>").join("")
+      + "</ul></div>";
+  } else if (filled === 8) {
+    weakHtml = '<div style="margin-top:6px;">✨ 全部 8 道题得分率均达 70% 以上，无明显短板！</div>';
+  }
+
+  vbox.innerHTML = '<div style="font-weight:800;font-size:15px;margin-bottom:4px;">' + title + "</div><div>" + advice + "</div>" + weakHtml;
+}
+
+function resetScores() {
+  if (!confirm("确定清空全部已填分数并重置计时器吗？")) return;
+  document.querySelectorAll(".q-score-input").forEach(inp => inp.value = "");
+  localStorage.removeItem(STORAGE_KEY);
+  resetTimer();
+  updateDiagnostics();
+}
+
+// Init on load
+window.addEventListener("DOMContentLoaded", () => {
+  const saved = loadScores();
+  document.querySelectorAll(".q-score-input").forEach(inp => {
+    const q = inp.dataset.q;
+    if (saved[q] !== undefined) inp.value = saved[q];
+    inp.addEventListener("input", updateDiagnostics);
+  });
+  renderTimer();
+  updateDiagnostics();
+});
+</script>
+</body>
+</html>

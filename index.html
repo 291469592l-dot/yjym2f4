@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>培僑中學 M2 留科通关总控台（唯一入口 · 轻松减负版）</title>
+<style>
+  :root {
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #526074;
+    --line: #dbe3ee;
+    --navy: #0f2544;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --emerald: #047857;
+    --emerald-soft: #ecfdf5;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --rose: #be123c;
+    --rose-soft: #fff1f2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    line-height: 1.68;
+    font-size: 15px;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0f2544 0%, #1d4ed8 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 12px 30px rgba(15, 37, 68, 0.16);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: #fbbf24;
+    color: #111827;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.3; }
+  .hero p { margin: 0; color: #dbeafe; font-size: 14.5px; max-width: 820px; }
+
+  /* Anti-anxiety Banner */
+  .calm-bar {
+    background: var(--emerald-soft);
+    border: 1.5px solid #6ee7b7;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .calm-text { color: #065f46; font-size: 14px; flex: 1; min-width: 260px; }
+  .calm-text strong { font-size: 15px; }
+  .conf-box {
+    min-width: 260px;
+    background: #fff;
+    border: 1px solid #a7f3d0;
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .conf-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800; color: var(--emerald); margin-bottom: 5px; }
+  .bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #2563eb); transition: width .3s ease; }
+  .conf-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+  /* Plan Selector */
+  .plan-box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 14px rgba(15, 37, 68, 0.05);
+  }
+  .plan-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .plan-head h2 { margin: 0; font-size: 17.5px; color: var(--navy); }
+  .plan-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .p-tab {
+    border: 2px solid #dbe3ee;
+    background: #f8fafc;
+    border-radius: 11px;
+    padding: 12px 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .p-tab:hover { border-color: #93c5fd; background: #eff6ff; }
+  .p-tab.active {
+    border-color: var(--blue);
+    background: #eff6ff;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.12);
+  }
+  .p-tab-title { font-weight: 800; font-size: 14.5px; color: var(--navy); }
+  .p-tab-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  /* Pomodoro mini timer */
+  .pomo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .pomo-disp { font-family: Consolas, monospace; color: var(--blue); font-size: 13.5px; }
+  .pomo-btn { border: none; background: var(--navy); color: #fff; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .pomo-btn:hover { background: var(--blue); }
+
+  /* Mission List */
+  .sec-title {
+    margin: 26px 0 12px;
+    font-size: 19px;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sec-hint { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+  .m-card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 13px;
+    padding: 16px 20px;
+    margin-bottom: 13px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: all .18s;
+  }
+  .m-card:hover { border-color: #93c5fd; box-shadow: 0 6px 18px rgba(15, 37, 68, 0.06); }
+  .m-card.done {
+    border-color: #6ee7b7;
+    background: linear-gradient(90deg, #ecfdf5 0%, #ffffff 28%);
+    opacity: 0.92;
+  }
+  .m-card.is-optional {
+    border-style: dashed;
+    background: #fafbfc;
+    opacity: 0.68;
+  }
+  .m-opt-badge {
+    display: none;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .m-card.is-optional .m-opt-badge { display: inline-block; }
+
+  .m-check-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding-top: 2px;
+  }
+  .m-chk { width: 20px; height: 20px; accent-color: #059669; cursor: pointer; }
+  .m-step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .m-card.done .m-step-num { background: #059669; }
+
+  .m-body { flex: 1; }
+  .m-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
+  .m-stage { background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 6px; }
+  .m-time { background: #f1f5f9; color: #334155; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+  .m-gain { background: var(--amber-soft); color: var(--amber); font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
+  .m-body h3 { margin: 0 0 4px; font-size: 16px; color: var(--navy); }
+  .m-body p { margin: 0 0 10px; font-size: 13.5px; color: #475569; }
+  .m-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .act-lnk {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all .15s;
+  }
+  .act-pri { background: var(--blue); color: #fff; }
+  .act-pri:hover { background: #1e40af; }
+  .act-sec { background: #f1f5f9; color: var(--navy); border: 1px solid #cbd5e1; }
+  .act-sec:hover { background: #e2e8f0; }
+
+  /* Symptom Fast-Track Grid */
+  .sym-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .sym-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 13px 15px;
+    color: var(--ink);
+    transition: all .15s;
+  }
+  .sym-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(29, 78, 216, 0.09);
+  }
+  .sym-title { font-weight: 800; font-size: 14px; color: var(--navy); margin-bottom: 4px; }
+  .sym-desc { font-size: 12.5px; color: #475569; flex: 1; margin-bottom: 8px; }
+  .sym-go { font-size: 12px; font-weight: 800; color: var(--blue); }
+
+  /* Optional Vault (Collapsed by Default to Reduce Burden!) */
+  .vault {
+    margin-top: 26px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .vault summary {
+    padding: 14px 18px;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--navy);
+    cursor: pointer;
+    background: #f8fafc;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .vault summary::-webkit-details-marker { display: none; }
+  .vault-body {
+    padding: 16px 18px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .v-item {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 12px 14px;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+  }
+  .v-item:hover { border-color: var(--blue); background: var(--blue-soft); }
+  .v-item strong { display: block; color: var(--navy); font-size: 14px; margin-bottom: 4px; }
+  .v-item span { font-size: 12.5px; color: var(--muted); }
+
+  .foot-reset {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .foot-reset button {
+    border: none;
+    background: transparent;
+    color: var(--rose);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 820px) {
+    .plan-tabs, .sym-grid, .vault-body { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-badge">培僑中學 S4 M2 留科专属 · 唯一主入口（100% 离线）</div>
+    <h1>🎯 培僑 M2 留科通关总控台</h1>
+    <p>把全套精讲、两年校内真题与全真押题串成一条<strong>极简微任务路线</strong>——不用自己翻文件、不用全部刷完，每次只花 <strong>20 分钟</strong> 打勾过一关，稳稳跨过留科安全线！</p>
+  </header>
+
+  <section class="calm-bar">
+    <div class="calm-text">
+      <strong>💚 先深呼吸，送你一颗定心丸：</strong><br>
+      你<strong>根本不需要</strong>把文件夹里的 6 份材料全做完！培僑卷头白送 10 条公式，且不考 3A 扇形——只要按下面顺序打完前 <strong>5 个绿灯微任务</strong>，你的预期得分就已经跨过 <strong>60 分留科安全线</strong>！
+    </div>
+    <div class="conf-box">
+      <div class="conf-head">
+        <span>🛡️ 留科安全信心条</span>
+        <span id="confScore">已攒 0 / 60+ 分</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="confBar"></div></div>
+      <div class="conf-sub" id="confSub">已完成 0 / 7 个微任务（自动本地保存）</div>
+    </div>
+  </section>
+
+  <!-- Step 1: Pick Remaining Days -->
+  <section class="plan-box">
+    <div class="plan-head">
+      <h2>📅 第一步：你距离测验还有几天？（点选后自动帮你减负！）</h2>
+      <div class="pomo-pill">
+        <span>🍅 25分钟轻松番茄钟</span>
+        <span class="pomo-disp" id="pomoDisp">25:00</span>
+        <button type="button" class="pomo-btn" id="pomoBtn" onclick="togglePomo()">开始</button>
+        <button type="button" class="pomo-btn" onclick="resetPomo()">重置</button>
+      </div>
+    </div>
+    <div class="plan-tabs">
+      <button type="button" class="p-tab" data-plan="d1" onclick="setPlan('d1')">
+        <div class="p-tab-title">🚨 1 天考前急救（约 3 小时）</div>
+        <div class="p-tab-sub">自动灰掉压轴难题，死保 60–68 分留科线！</div>
+      </button>
+      <button type="button" class="p-tab active" data-plan="d3" onclick="setPlan('d3')">
+        <div class="p-tab-title">⚡ 3 天稳过冲刺（推荐 · 每天 1.5h）</div>
+        <div class="p-tab-sub">吃透 7 大母题 + 1 次全真押题演练，冲 75+！</div>
+      </button>
+      <button type="button" class="p-tab" data-plan="d5" onclick="setPlan('d5')">
+        <div class="p-tab-title">🏆 5–7 天全面通关（冲 85+ 优秀）</div>
+        <div class="p-tab-sub">全 29 道校内真题 + 100 分押题 + 按需加练！</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- Step 2: Micro-Missions -->
+  <div class="sec-title">
+    <span>🗺️ 第二步：跟着打勾就行（每次只要 15–30 分钟，点完按钮再点「🏠 总控台」回来）</span>
+    <span class="sec-hint" id="planHint">当前模式：⚡ 3 天稳过冲刺（全部 7 关均建议完成）</span>
+  </div>
+
+  <section id="missionList">
+    
+    <div class="m-card" data-id="ms1" data-plans="d1 d3 d5" data-gain="8">
+      <div class="m-left">
+        <label class="m-check-wrap" title="完成后勾选打卡">
+          <input type="checkbox" class="m-chk" data-id="ms1" onchange="toggleMission('ms1')">
+          <span class="m-step-num">1</span>
+        </label>
+      </div>
+      <div class="m-body">
+        <div class="m-meta">
+          <span class="m-stage">第 1 关 · 卸下负担</span>
+          <span class="m-time">⏱️ 15 分钟</span>
+          <span class="m-gain">🎯 预计稳拿 +8 分</span>
+          <span class="m-opt-badge">选做加餐（1 天急救可先跳过）</span>
+        </div>
+        <h3>只背考场不给的 4 组公式（跳过卷头白送的 10 条！）</h3>
+        <p>培僑卷头直接印出复角 + 积化和差 + 和差化积 10 条公式，且不考 3A 扇形！先花 15 分钟看懂「考场白送 vs 必背 4 组」，瞬间减轻一半记忆负担。</p>
+        <div class="m-links"><a class="act-lnk act-pri" href="materials/puikiu-past-papers.html#dna">看培僑考情与必背 4 组公式 →</a><a class="act-lnk act-sec" href="materials/guide.html#formulas">3 秒防背错公式速查表 →</a></div>
+      </div>
+    </div>
+    
+    <div class="m-card" data-id="ms2" data-plans="d1 d3 d5" data-gain="17">
+      <div class="m-left">
+        <label class="m-check-wrap" title="完成后勾选打卡">
+          <input type="checkbox" class="m-chk" data-id="ms2" onchange="toggleMission('ms2')">
+          <span class="m-step-num">2</span>
+        </label>
+      </div>
+      <div class="m-body">
+        <div class="m-meta">
+          <span class="m-stage">第 2 关 · 送分保底盘</span>
+          <span class="m-time">⏱️ 25 分钟</span>
+          <span class="m-gain">🎯 预计稳拿 +17 分</span>
+          <span class="m-opt-badge">选做加餐（1 天急救可先跳过）</span>
+        </div>
+        <h3>吃透「二项式 3 件套」（每年稳拿 16–17 分！）</h3>
+        <p>培僑每年固定 3 题：① 参数联立；② 双括号配对；③ ∑λₖxᵏ 系数比值。先过 2 道基础例题，再看培僑两年真题模块 1，稳稳揣进 15+ 分！</p>
+        <div class="m-links"><a class="act-lnk act-pri" href="materials/puikiu-past-papers.html#sec-m1">直达培僑真题 · 模块 1（6 题） →</a><a class="act-lnk act-sec" href="materials/guide.html#ex8">先补基础例题（例 6 & 例 8） →</a><a class="act-lnk act-sec" href="materials/puikiu-predicted-100.html#q-1">小练押题卷 Q1, Q2, Q5 →</a></div>
+      </div>
+    </div>
+    
+    <div class="m-card" data-id="ms3" data-plans="d1 d3 d5" data-gain="12">
+      <div class="m-left">
+        <label class="m-check-wrap" title="完成后勾选打卡">
+          <input type="checkbox" class="m-chk" data-id="ms3" onchange="toggleMission('ms3')">
+          <span class="m-step-num">3</span>
+        </label>
+      </div>
+      <div class="m-body">
+        <div class="m-meta">
+          <span class="m-stage">第 2 关 · 送分保底盘</span>
+          <span class="m-time">⏱️ 25 分钟</span>
+          <span class="m-gain">🎯 预计稳拿 +12 分</span>
+          <span class="m-opt-badge">选做加餐（1 天急救可先跳过）</span>
+        </div>
+        <h3>背死中文 4 步「数学归纳法模板 + 截断求和」（必考 7–14 分！）</h3>
+        <p>培僑第 3 题雷打不动考分式裂项归纳法！牢记「某正整数 k」「左方=右方」「截断减到下限减 1」，再看秘籍 3 学会高次分子偷看右方反推因式分解！</p>
+        <div class="m-links"><a class="act-lnk act-pri" href="materials/puikiu-past-papers.html#sec-m2">直达培僑真题 · 模块 2（3 题） →</a><a class="act-lnk act-sec" href="materials/guide.html#ex3">背中文 4 步满分模板（例 3） →</a><a class="act-lnk act-sec" href="materials/puikiu-past-papers.html#secrets">看高次分子反推秘籍 →</a></div>
+      </div>
+    </div>
+    
+    <div class="m-card" data-id="ms4" data-plans="d1 d3 d5" data-gain="16">
+      <div class="m-left">
+        <label class="m-check-wrap" title="完成后勾选打卡">
+          <input type="checkbox" class="m-chk" data-id="ms4" onchange="toggleMission('ms4')">
+          <span class="m-step-num">4</span>
+        </label>
+      </div>
+      <div class="m-body">
+        <div class="m-meta">
+          <span class="m-stage">第 2 关 · 送分保底盘</span>
+          <span class="m-time">⏱️ 30 分钟</span>
+          <span class="m-gain">🎯 预计稳拿 +16 分</span>
+          <span class="m-opt-badge">选做加餐（1 天急救可先跳过）</span>
+        </div>
+        <h3>拿下 9 分纯化简 + 诱导公式翻译（每年 15–19 分送分块！）</h3>
+        <p>先花 3 分钟背熟「一秒诱导公式翻译表」，再把培僑模块 3 的 9 分化简套路（sec/csc 转 sin/cos + 平方差）刷一遍，此时你已稳握 50+ 保底分！</p>
+        <div class="m-links"><a class="act-lnk act-pri" href="materials/puikiu-past-papers.html#sec-m3">直达培僑真题 · 模块 3（5 题） →</a><a class="act-lnk act-sec" href="materials/puikiu-past-papers.html#secrets">看诱导公式一秒翻译表 →</a><a class="act-lnk act-sec" href="materials/puikiu-predicted-100.html#q-6">小练押题卷 Q4 & Q6 →</a></div>
+      </div>
+    </div>
+    
+    <div class="m-card" data-id="ms5" data-plans="d1 d3 d5" data-gain="15">
+      <div class="m-left">
+        <label class="m-check-wrap" title="完成后勾选打卡">
+          <input type="checkbox" class="m-chk" data-id="ms5" onchange="toggleMission('ms5')">
+          <span class="m-step-num">5</span>
+        </label>
+      </div>
+      <div class="m-body">
+        <div class="m-meta">
+          <span class="m-stage">第 3 关 · 稳过留科线</span>
+          <span class="m-time">⏱️ 30 分钟</span>
+          <span class="m-gain">🎯 预计稳拿 +15 分</span>
+          <span class="m-opt-badge">选做加餐（1 天急救可先跳过）</span>
+        </div>
+        <h3>攻克「和差化积保根 + 防增根舍去 + 复角联动」（冲破 65+ 安全线！）</h3>
+        <p>只需记住 3 条铁律：① 绝不约掉三角函数防丢根；② 同乘 sin/cos 后必检分母零点增根；③ 看到「由此」直接整体套用 (a) 部！做完这关，留科就稳了！</p>
+        <div class="m-links"><a class="act-lnk act-pri" href="materials/puikiu-past-papers.html#sec-m4">直达培僑真题 · 模块 4（5 题） →</a><a class="act-lnk act-sec" href="materials/puikiu-past-papers.html#sec-m5">直达培僑真题 · 模块 5（3 题） →</a><a class="act-lnk act-sec" href="materials/guide.html#quiz">5 分钟排雷快测检验 →</a></div>
+      </div>
+    </div>
+    
+    <div class="m-card" data-id="ms6" data-plans="d3 d5" data-gain="14">
+      <div class="m-left">
+        <label class="m-check-wrap" title="完成后勾选打卡">
+          <input type="checkbox" class="m-chk" data-id="ms6" onchange="toggleMission('ms6')">
+          <span class="m-step-num">6</span>
+        </label>
+      </div>
+      <div class="m-body">
+        <div class="m-meta">
+          <span class="m-stage">第 4 关 · 压轴白捡分</span>
+          <span class="m-time">⏱️ 30 分钟</span>
+          <span class="m-gain">🎯 预计稳拿 +14 分</span>
+          <span class="m-opt-badge">选做加餐（1 天急救可先跳过）</span>
+        </div>
+        <h3>看穿培僑压轴戏法 ①②（特殊角根式定号 + sin² 降幂公式）</h3>
+        <p>不强求压轴拿满分，但 (a)(b) 部全是固定模板！背死「区间定 +/− 号对照表」和「遇 ∑sin² 立刻换 (1−cos 2α)/2」，压轴轻松白捡 12–18 分！</p>
+        <div class="m-links"><a class="act-lnk act-pri" href="materials/puikiu-past-papers.html#sec-m6">直达培僑压轴 ① · 模块 6（4 题） →</a><a class="act-lnk act-pri" href="materials/puikiu-past-papers.html#sec-m7">直达培僑压轴 ② · 模块 7（3 题） →</a><a class="act-lnk act-sec" href="materials/puikiu-past-papers.html#secrets">看 3 秒定正负号对照表 →</a></div>
+      </div>
+    </div>
+    
+    <div class="m-card" data-id="ms7" data-plans="d1 d3 d5" data-gain="10">
+      <div class="m-left">
+        <label class="m-check-wrap" title="完成后勾选打卡">
+          <input type="checkbox" class="m-chk" data-id="ms7" onchange="toggleMission('ms7')">
+          <span class="m-step-num">7</span>
+        </label>
+      </div>
+      <div class="m-body">
+        <div class="m-meta">
+          <span class="m-stage">第 5 关 · 考前全真检验</span>
+          <span class="m-time">⏱️ 60–150 分钟</span>
+          <span class="m-gain">🎯 预计稳拿 +10 分</span>
+          <span class="m-opt-badge">选做加餐（1 天急救可先跳过）</span>
+        </div>
+        <h3>做 1 次真刀真枪限时演练，错哪题就一键跳回补哪题！</h3>
+        <p>时间紧（1 天）只需限时做<strong>培僑 100 分押题卷前 10 题（65 分主干）</strong>或模拟卷 A；时间充裕（3–5 天）完整跑一遍 100 分押题卷！打完分后，诊断清单里的失分题<strong>点一下直接跳回精讲</strong>！</p>
+        <div class="m-links"><a class="act-lnk act-pri" href="materials/puikiu-predicted-100.html">🔥 开启培僑 100 分全真押题预测卷 →</a><a class="act-lnk act-sec" href="materials/mock-a.html">⚡ 时间紧：先测 60 分钟模拟卷 A →</a></div>
+      </div>
+    </div>
+    
+  </section>
+
+  <!-- Step 3: Symptom Fast-Track -->
+  <div class="sec-title">
+    <span>🩺 哪里不会点哪里 · 痛点急救直通车（不用自己找页码，一点直达具体那道题！）</span>
+  </div>
+  <section class="sym-grid">
+    <a class="sym-card" href="materials/puikiu-past-papers.html#dna"><div class="sym-title">😵 公式太多背混了</div><div class="sym-desc">别全背！培僑卷头白送 10 条，只背 4 组就够</div><span class="sym-go">直达救急 →</span></a><a class="sym-card" href="materials/puikiu-past-papers.html#p25_q5"><div class="sym-title">❓ 看不懂 ∑λₖxᵏ 记号</div><div class="sym-desc">3 分钟看懂 λₖ 就是 xᵏ 系数（25-26 Q5 精讲）</div><span class="sym-go">直达救急 →</span></a><a class="sym-card" href="materials/guide.html#ex3"><div class="sym-title">📝 数学归纳法总被扣步骤分</div><div class="sym-desc">直接照背 HKDSE 全中文 4 步满分模板</div><span class="sym-go">直达救急 →</span></a><a class="sym-card" href="materials/puikiu-past-papers.html#secrets"><div class="sym-title">🤯 四次分子归纳法拆不动</div><div class="sym-desc">偷看右方目标反推因式分解（30 秒破解）</div><span class="sym-go">直达救急 →</span></a><a class="sym-card" href="materials/puikiu-past-papers.html#secrets"><div class="sym-title">🔄 诱导公式 π/2±x 老错正负号</div><div class="sym-desc">一秒翻译表：把 x 当 10° 锐角看原函数象限</div><span class="sym-go">直达救急 →</span></a><a class="sym-card" href="materials/puikiu-past-papers.html#p25_q7"><div class="sym-title">🕳️ 解三角方程总漏根/忘舍增根</div><div class="sym-desc">25-26 Q7 双坑精讲：保根 + 检分母零点</div><span class="sym-go">直达救急 →</span></a><a class="sym-card" href="materials/puikiu-past-papers.html#secrets"><div class="sym-title">⚖️ 压轴求根不知取「+」还是「−」</div><div class="sym-desc">cos π/5、sin π/8、tan π/10 3 秒定号表</div><span class="sym-go">直达救急 →</span></a><a class="sym-card" href="materials/puikiu-past-papers.html#p25_q13"><div class="sym-title">💥 看到 sin²x+sin²2x+sin²3x 发懵</div><div class="sym-desc">立刻用降幂公式 (1−cos 2α)/2（25-26 Q13）</div><span class="sym-go">直达救急 →</span></a><a class="sym-card" href="materials/guide.html#quiz"><div class="sym-title">⚡ 想 5 分钟快速排雷检验状态</div><div class="sym-desc">做急救手册文末 15 题高频排雷快测</div><span class="sym-go">直达救急 →</span></a>
+  </section>
+
+  <!-- Step 4: Optional Extra Vault (Collapsed by Default!) -->
+  <details class="vault">
+    <summary>
+      <span>📦 全部 6 份原文件直达库 & 选做加餐卷（默认折叠不造成压力 · 仅在需要加练时展开）</span>
+      <span style="font-size:12.5px;color:#1d4ed8;">点击展开 / 收起 ▾</span>
+    </summary>
+    <div class="vault-body">
+      <a class="v-item" href="materials/puikiu-past-papers.html">
+        <strong>02 · 培僑两年真题深度拆解（核心必看）</strong>
+        <span>24-25 & 25-26 全 29 题 7 大母题拆解 + 4 大防死穴秘籍</span>
+      </a>
+      <a class="v-item" href="materials/puikiu-predicted-100.html">
+        <strong>03 · 培僑 100 分全真押题预测卷（核心必测）</strong>
+        <span>1:1 复刻 14 题 + 卷头 10 条公式 + 错题直达精讲</span>
+      </a>
+      <a class="v-item" href="materials/guide.html">
+        <strong>01 · 牛津 Ch1–3 基础救命详解手册</strong>
+        <span>19 组手把手基础例题 + 15 题排雷快测（打底查漏用）</span>
+      </a>
+      <a class="v-item" href="materials/mock-a.html">
+        <strong>04 · 60 分钟限时小测卷 A（选做）</strong>
+        <span>适合时间紧时快速自测基础，错题一键回跳手册</span>
+      </a>
+      <a class="v-item" href="materials/mock-b.html">
+        <strong>05 · 60 分钟限时小测卷 B（选做加餐）</strong>
+        <span>强化辅助角、半角、指数归纳法，只挑弱项题做即可</span>
+      </a>
+      <a class="v-item" href="materials/mock-c.html">
+        <strong>06 · 60 分钟限时小测卷 C（选做加餐）</strong>
+        <span>强化降幂序、2n 项数坑与防丢根，只挑弱项题做即可</span>
+      </a>
+    </div>
+  </details>
+
+  <div class="foot-reset">
+    所有打勾进度均自动保存在本机浏览器，完全离线运行 · <button type="button" onclick="resetHub()">重置打卡进度</button>
+  </div>
+
+</div>
+
+<script>
+const HUB_KEY = "puikiu_m2_hub_state_v1";
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(HUB_KEY) || '{"plan":"d3","done":{}}'); }
+  catch (e) { return { plan: "d3", done: {} }; }
+}
+function saveState(st) {
+  try { localStorage.setItem(HUB_KEY, JSON.stringify(st)); } catch (e) {}
+}
+
+let state = loadState();
+
+function renderHub() {
+  // Plan buttons
+  document.querySelectorAll(".p-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.plan === state.plan);
+  });
+  const hints = {
+    d1: "当前模式：🚨 1 天考前急救（第 6 关压轴已自动标为选做，只需专注前 5 关 + 第 7 关前 10 题！）",
+    d3: "当前模式：⚡ 3 天稳过冲刺（Day1 第 1–3 关｜Day2 第 4–6 关｜Day3 第 7 关全真押题与补漏）",
+    d5: "当前模式：🏆 5–7 天全面通关（每天 1–2 关 + 完整 100 分押题 + 错题定向补强）"
+  };
+  document.getElementById("planHint").textContent = hints[state.plan] || hints.d3;
+
+  let doneCount = 0;
+  let scoreSum = 0;
+  document.querySelectorAll(".m-card").forEach(card => {
+    const id = card.dataset.id;
+    const plans = (card.dataset.plans || "").split(" ");
+    const gain = parseInt(card.dataset.gain || "0", 10);
+    const isDone = !!state.done[id];
+    const isOpt = !plans.includes(state.plan);
+    card.classList.toggle("done", isDone);
+    card.classList.toggle("is-optional", isOpt);
+    const chk = card.querySelector(".m-chk");
+    if (chk) chk.checked = isDone;
+    if (isDone) {
+      doneCount += 1;
+      scoreSum += gain;
+    }
+  });
+
+  const pct = Math.min(100, Math.round((scoreSum / 80) * 100));
+  document.getElementById("confBar").style.width = pct + "%";
+  document.getElementById("confScore").textContent = scoreSum >= 60
+    ? ("已攒 " + scoreSum + " 分 · 已过留科安全线！")
+    : ("已攒 " + scoreSum + " / 60 分安全线");
+  document.getElementById("confSub").textContent = "已完成 " + doneCount + " / 7 个微任务（自动本地保存）";
+}
+
+function setPlan(p) {
+  state.plan = p;
+  saveState(state);
+  renderHub();
+}
+
+function toggleMission(id) {
+  const chk = document.querySelector('.m-chk[data-id="' + id + '"]');
+  state.done[id] = chk ? chk.checked : !state.done[id];
+  saveState(state);
+  renderHub();
+}
+
+function resetHub() {
+  if (!confirm("确定清空所有微任务打卡进度吗？")) return;
+  state.done = {};
+  saveState(state);
+  renderHub();
+}
+
+// 25-min Pomodoro Timer
+let pomoSec = 25 * 60;
+let pomoId = null;
+function renderPomo() {
+  const m = Math.floor(pomoSec / 60);
+  const s = pomoSec % 60;
+  document.getElementById("pomoDisp").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+function togglePomo() {
+  const btn = document.getElementById("pomoBtn");
+  if (pomoId !== null) {
+    clearInterval(pomoId); pomoId = null; btn.textContent = "继续"; return;
+  }
+  if (pomoSec <= 0) pomoSec = 25 * 60;
+  btn.textContent = "暂停";
+  pomoId = setInterval(() => {
+    if (pomoSec > 0) { pomoSec -= 1; renderPomo(); }
+    if (pomoSec === 0) {
+      clearInterval(pomoId); pomoId = null; btn.textContent = "开始";
+      alert("🍅 25 分钟专注完成！站起来喝口水休息 5 分钟，顺手把刚完成的微任务打个勾吧！");
+    }
+  }, 1000);
+}
+function resetPomo() {
+  if (pomoId !== null) { clearInterval(pomoId); pomoId = null; }
+  pomoSec = 25 * 60;
+  document.getElementById("pomoBtn").textContent = "开始";
+  renderPomo();
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  renderHub();
+  renderPomo();
+});
+</script>
+</body>
+</html>
