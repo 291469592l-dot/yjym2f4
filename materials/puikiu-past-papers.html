@@ -530,6 +530,97 @@
     color: #9f1239;
   }
 
+  /* ===== Collapsible Alternative Solutions ===== */
+  .alt-box {
+    margin-top: 10px;
+    background: var(--purple-soft);
+    border: 1px solid #ddd6fe;
+    border-left: 4px solid var(--purple);
+    border-radius: 0 8px 8px 0;
+    overflow: hidden;
+  }
+  .alt-box summary {
+    padding: 8px 13px;
+    font-size: 13.2px;
+    font-weight: 700;
+    color: var(--purple);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    user-select: none;
+  }
+  .alt-box summary::-webkit-details-marker { display: none; }
+  .alt-box summary:hover { background: #ede9fe; }
+  .alt-toggle-hint {
+    font-size: 12px;
+    font-weight: 600;
+    color: #7c3aed;
+    white-space: nowrap;
+  }
+  .alt-box[open] summary {
+    border-bottom: 1px dashed #c4b5fd;
+  }
+  .alt-box[open] .alt-toggle-hint::after { content: "收起 ▴"; }
+  .alt-box:not([open]) .alt-toggle-hint::after { content: "展开思路 ▾"; }
+  .alt-body {
+    padding: 9px 14px 12px;
+    font-size: 13.4px;
+    color: #3b0764;
+    line-height: 1.72;
+  }
+  .alt-method-head {
+    font-size: 13px;
+    font-weight: 800;
+    color: #5b21b6;
+    margin: 10px 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .alt-method-head:first-child { margin-top: 2px; }
+  .alt-table {
+    border-color: #c4b5fd;
+    margin-bottom: 8px;
+  }
+  .alt-table .ms-thead {
+    background: #ede9fe;
+    color: #4c1d95;
+  }
+  .alt-tip {
+    font-size: 12.6px;
+    color: #5b21b6;
+    background: #fff;
+    border: 1px dashed #c4b5fd;
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin-top: 6px;
+  }
+  .alt-tag {
+    display: inline-block;
+    background: #ede9fe;
+    color: #5b21b6;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-right: 4px;
+  }
+  .f-btn-alt {
+    border-color: #c4b5fd;
+    background: var(--purple-soft);
+    color: var(--purple);
+    margin-left: auto;
+  }
+  .f-btn-alt.active {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: #fff;
+  }
+
   /* ===== Survival Secrets Grid ===== */
   .sec-grid {
     display: grid;
@@ -615,6 +706,34 @@
   .cross-lnk:hover { color: #1e3a8a; }
 
 
+  /* ===== Tiered Alt-Solution Badges ===== */
+  .alt-box.alt-rec {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    border-left-color: #059669;
+  }
+  .alt-box.alt-rec summary { color: #065f46; }
+  .alt-box.alt-rec summary:hover { background: #d1fae5; }
+  .alt-box.alt-rec .alt-toggle-hint { color: #047857; }
+  .alt-box.alt-rec[open] summary { border-bottom-color: #6ee7b7; }
+  .alt-box.alt-rec .alt-body { color: #064e3b; }
+  .alt-box.alt-rec .alt-method-head { color: #065f46; }
+  .alt-box.alt-rec .alt-table { border-color: #6ee7b7; }
+  .alt-box.alt-rec .alt-table .ms-thead { background: #d1fae5; color: #064e3b; }
+  .alt-box.alt-rec .alt-tag { background: #d1fae5; color: #065f46; }
+  .alt-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+  .alt-pill-rec { background: #059669; color: #fff; }
+  .alt-pill-opt { background: #7c3aed; color: #fff; }
+
+  /* ===== Pass65 Survival Mode ===== */
   .f-btn-pass65 {
     background: #ecfdf5;
     border: 1.5px solid #10b981;
@@ -810,6 +929,7 @@
   </section>
 
   <!-- 筛选与模块导航 -->
+  <div id="pass65" style="scroll-margin-top:68px;"></div>
   <section class="filter-bar no-print" id="questions">
     <div class="filter-row">
       <span class="f-lbl">🔍 刷题筛选：</span>
@@ -818,6 +938,7 @@
       <button type="button" class="f-btn" data-filter="2526" onclick="applyFilter('2526')">仅看 2025–26（14 题）</button>
       <button type="button" class="f-btn" data-filter="2425" onclick="applyFilter('2425')">仅看 2024–25（15 题）</button>
       <button type="button" class="f-btn" data-filter="undone" onclick="applyFilter('undone')">⭐ 仅看尚未搞懂</button>
+      <button type="button" class="f-btn f-btn-alt" id="btnToggleAlts" onclick="toggleAllAlts()">💡 展开全部另解（18 题）</button>
     </div>
     <div class="mod-pills">
       <a class="m-pill" href="#sec-m1"><strong>模块 1</strong> 二项式展开、双括号配对…</a><a class="m-pill" href="#sec-m2"><strong>模块 2</strong> 代数数学归纳法 + 「…</a><a class="m-pill" href="#sec-m3"><strong>模块 3</strong> 同角恒等式化简、象限定…</a><a class="m-pill" href="#sec-m4"><strong>模块 4</strong> 和差化积 / 积化和差…</a><a class="m-pill" href="#sec-m5"><strong>模块 5</strong> 复角巧算、韦达定理与前…</a><a class="m-pill" href="#sec-m6"><strong>模块 6</strong> 特殊角精确根式值：π/…</a><a class="m-pill" href="#sec-m7"><strong>模块 7</strong> 余弦连加裂项 / 三角…</a>
@@ -830,7 +951,7 @@
       <strong class="p65-ttl">🛡️ 已开启「保过 65 分极简模式」—— 已帮你藏起 17 道高耗难题，只留最稳的 12 题！</strong>
       <span class="pass65-pill" id="p65Prog">保过 12 题进度：0 / 12</span>
     </div>
-    <div><strong>4 节高效攻克顺序：</strong>第 1 节 二项式（4 题）→ 第 2 节 分式归纳法 + 三次展开（2 题）→ 第 3 节 象限 + 9 分化简（3 题）→ 第 4 节 压轴白捡 (a)+(c) 步骤分（3 题）。<strong>把这 12 题刷透就能稳稳跨过 60–68 分留科线</strong>，之后随时点击上方「全部 29 题」冲刺高分！</div>
+    <div><strong>4 节高效攻克顺序：</strong>第 1 节 二项式（4 题）→ 第 2 节 分式归纳法 + 三次展开（2 题）→ 第 3 节 象限 + 9 分化简（3 题）→ 第 4 节 压轴白捡 (a)+(c) 步骤分（3 题）。遇到带 <strong>「⭐ 推荐替代官答」</strong> 绿卡的题目，直接学另解更省力！</div>
   </section>
 
   <!-- 全 29 题 7 大模块详解主体 -->
@@ -904,7 +1025,7 @@
           <button type="button" class="btn-tog" data-id="p25_q2" onclick="toggleSol('p25_q2')">收起解析</button>
         </div>
       </div>
-      <div class="p65-tip">🟢【65分必拿 · 第1节二项式】直接用「② ÷ ①」相除消元，3 行秒拿 5 分！</div>
+      <div class="p65-tip">🟢【65分必拿 · 第1节二项式】直接展开下方绿色「⭐ 推荐替代官答：② ÷ ①」相除消元，3 行秒拿 5 分！</div>
 
       <div class="q-prompt">
           <p>已知 (2<i>kx</i> + 1)<sup><i>n</i></sup> = 1 − 4<i>x</i> + <span class="frac"><span class="num">20</span><span class="den">3</span></span><i>x</i><sup>2</sup> + 包含 <i>x</i> 较高幂的项，其中 <i>n</i> 是正整数，且 <i>k</i> 是常数。求 <i>k</i> 和 <i>n</i> 的值。 <span class="q-mark">（5 分）</span></p>
@@ -925,6 +1046,19 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>① 忘记把 2<i>k</i> 整体平方（错把 4<i>k</i><sup>2</sup> 写成 2<i>k</i><sup>2</sup>）；② 题目要求「真确值」，把 −1/3 写成小数直接扣分！
         </div>
+        <details class="alt-box alt-rec">
+          <summary><span><span class="alt-pill alt-pill-rec">⭐ 推荐替代官答</span>💡 思路拓展 · 一题多解（「② ÷ ① 直接相除」零大数 3 行秒杀！）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">另解 · 两式相除消元法</span>替换消元步（1M + 1A + 1A），免算 <i>k</i><sup>2</sup> 代换分式！</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">（承接前 2 步：由比较系数得 ① 2<i>nk</i> = −4 ⇒ <i>nk</i> = −2；② 2<i>n</i>(<i>n</i> − 1)<i>k</i><sup>2</sup> = <span class="frac"><span class="num">20</span><span class="den">3</span></span> 。）</div><div class="ms-mark"><span class="mk-badge mk-m">前2M</span></div><div class="ms-note">前 2 分与主解相同</div></div>
+              <div class="ms-row"><div class="ms-step">② ÷ ①（因 <i>nk</i> = −2 ≠ 0）：<span class="frac"><span class="num">2<i>n</i>(<i>n</i> − 1)<i>k</i><sup>2</sup></span><span class="den">2<i>nk</i></span></span> = <span class="frac"><span class="num">20/3</span><span class="den">−4</span></span> ⇒ (<i>n</i> − 1)<i>k</i> = −<span class="frac"><span class="num">5</span><span class="den">3</span></span> ⇒ <i>nk</i> − <i>k</i> = −<span class="frac"><span class="num">5</span><span class="den">3</span></span> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">直接整块约去 2<i>nk</i>，绝不展开 <i>n</i>(<i>n</i>−1)！</div></div>
+              <div class="ms-row"><div class="ms-step">把 <i>nk</i> = −2 代入：−2 − <i>k</i> = −<span class="frac"><span class="num">5</span><span class="den">3</span></span> ⇒ <i>k</i> = <strong>−<span class="frac"><span class="num">1</span><span class="den">3</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">一步心算出 <i>k</i>！</div></div>
+              <div class="ms-row"><div class="ms-step">代回 <i>nk</i> = −2 得 <i>n</i> = (−2) ÷ (−<span class="frac"><span class="num">1</span><span class="den">3</span></span>) = <strong>6</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">全程零大数乘法，计算弱学生首选！</div></div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -944,7 +1078,7 @@
           <button type="button" class="btn-tog" data-id="p25_q5" onclick="toggleSol('p25_q5')">收起解析</button>
         </div>
       </div>
-      <div class="p65-tip">🟢【65分必拿 · 第1节二项式】看穿 λₖ 只是 xᵏ 的系数，组合数对称秒锁 s=4，稳拿 5 分！</div>
+      <div class="p65-tip">🟢【65分必拿 · 第1节二项式】展开下方绿色「⭐ 推荐替代官答」，先提 2¹⁰ + 对称性秒锁 s=4，免算阶乘稳拿 5 分！</div>
 
       <div class="q-prompt">
           <p>设 (2 + <span class="frac"><span class="num"><i>x</i></span><span class="den">2</span></span>)<sup>10</sup> = <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">10</span><span class="lo"><i>k</i> = 0</span></span></span><i>λ</i><sub><i>k</i></sub><i>x</i><sup><i>k</i></sup> 。若 <span class="frac"><span class="num"><i>λ</i><sub><i>s</i></sub></span><span class="den"><i>λ</i><sub><i>s</i>+2</sub></span></span> = 16，求 <i>s</i> 的值。 <span class="q-mark">（5 分）</span></p>
@@ -965,6 +1099,21 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>① 把 2<sup>10−<i>r</i></sup> · (1/2)<sup><i>r</i></sup> 算错指数；② 展开 10! / [(<i>s</i>+2)!(8−<i>s</i>)!] 颠倒分子分母。用对称性 <i>s</i> + (<i>s</i>+2) = 10 可 3 秒验算答案！
         </div>
+        <details class="alt-box alt-rec">
+          <summary><span><span class="alt-pill alt-pill-rec">⭐ 推荐替代官答</span>💡 思路拓展 · 一题多解（提公因子简算 + 组合数对称性正规满分写法）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">另解 · 提公因子 + 对称性</span>对应全题 5 分（1M + 1M + 1M + 1M + 1A）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">(2 + <span class="frac"><span class="num"><i>x</i></span><span class="den">2</span></span>)<sup>10</sup> = 2<sup>10</sup>(1 + <span class="frac"><span class="num"><i>x</i></span><span class="den">4</span></span>)<sup>10</sup> = 2<sup>10</sup> <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">10</span><span class="lo"><i>r</i>=0</span></span></span><i>C</i><sup>10</sup><sub><i>r</i></sub> (<span class="frac"><span class="num"><i>x</i></span><span class="den">4</span></span>)<sup><i>r</i></sup></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">先提 2<sup>10</sup>，避免算 2<sup>10−<i>r</i></sup> ÷ 2<sup><i>r</i></sup> 时错指数</div></div>
+              <div class="ms-row"><div class="ms-step">∴ <i>λ</i><sub><i>s</i></sub> = 2<sup>10</sup> <i>C</i><sup>10</sup><sub><i>s</i></sub> (<span class="frac"><span class="num">1</span><span class="den">4</span></span>)<sup><i>s</i></sup>，且 <i>λ</i><sub><i>s</i>+2</sub> = 2<sup>10</sup> <i>C</i><sup>10</sup><sub><i>s</i>+2</sub> (<span class="frac"><span class="num">1</span><span class="den">4</span></span>)<sup><i>s</i>+2</sup> 。</div><div class="ms-mark"><span class="mk-dot">·</span></div><div class="ms-note">写出 <i>λ</i><sub><i>s</i></sub> 与 <i>λ</i><sub><i>s</i>+2</sub> 表达式</div></div>
+              <div class="ms-row"><div class="ms-step">由 <span class="frac"><span class="num"><i>λ</i><sub><i>s</i></sub></span><span class="den"><i>λ</i><sub><i>s</i>+2</sub></span></span> = 16，得 <span class="frac"><span class="num">2<sup>10</sup> <i>C</i><sup>10</sup><sub><i>s</i></sub> (1/4)<sup><i>s</i></sup></span><span class="den">2<sup>10</sup> <i>C</i><sup>10</sup><sub><i>s</i>+2</sub> (1/4)<sup><i>s</i>+2</sup></span></span> = 16 ⇒ 16 · <span class="frac"><span class="num"><i>C</i><sup>10</sup><sub><i>s</i></sub></span><span class="den"><i>C</i><sup>10</sup><sub><i>s</i>+2</sub></span></span> = 16</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">2<sup>10</sup> 直接约掉，(1/4)<sup>−2</sup> = 16 一步化简</div></div>
+              <div class="ms-row"><div class="ms-step">∴ <i>C</i><sup>10</sup><sub><i>s</i></sub> = <i>C</i><sup>10</sup><sub><i>s</i>+2</sub> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">化出组合数相等核心式</div></div>
+              <div class="ms-row"><div class="ms-step">因 <i>s</i> ≠ <i>s</i> + 2，由组合数对称性质 <i>C</i><sup><i>n</i></sup><sub><i>r</i></sub> = <i>C</i><sup><i>n</i></sup><sub><i>n</i>−<i>r</i></sub>，得 <i>s</i> + (<i>s</i> + 2) = 10 ⇒ 2<i>s</i> = 8 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">必须写明「因 <i>s</i> ≠ <i>s</i> + 2，由 <i>C</i><sup><i>n</i></sup><sub><i>r</i></sub> = <i>C</i><sup><i>n</i></sup><sub><i>n</i>−<i>r</i></sub>」拿齐方法分</div></div>
+              <div class="ms-row"><div class="ms-step">∴ <i>s</i> = <strong>4</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">准确答案（无需展开阶乘即可满分）</div></div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -984,7 +1133,7 @@
           <button type="button" class="btn-tog" data-id="p24_q1" onclick="toggleSol('p24_q1')">收起解析</button>
         </div>
       </div>
-      <div class="p65-tip">🟢【65分必拿 · 第1节二项式】直接用「② ÷ ①」绕开 441 大数，稳拿 6 分！</div>
+      <div class="p65-tip">🟢【65分必拿 · 第1节二项式】直接展开下方绿色「⭐ 推荐替代官答：② ÷ ①」绕开 441 大数，稳拿 6 分！</div>
 
       <div class="q-prompt">
           <p>已知 (1 − <i>ax</i><sup>3</sup>)<sup><i>n</i></sup> = 1 − 21<i>x</i><sup>3</sup> + 189<i>x</i><sup>6</sup> + 包含 <i>x</i> 较高幂的项，其中 <i>n</i> 是正整数和 <i>a</i> 是非零常数。</p>
@@ -1006,6 +1155,18 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>① 比较 <i>x</i><sup>3</sup> 系数时漏掉负号写出 <i>na</i> = −21；② (b) 部忘记算 (−3)<sup>4</sup>。
         </div>
+        <details class="alt-box alt-rec">
+          <summary><span><span class="alt-pill alt-pill-rec">⭐ 推荐替代官答</span>💡 思路拓展 · 一题多解（「② ÷ ① 直接相除」彻底消灭 441 与 378 大数！）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">(a) 另解 · 两式相除消元法</span>替换 (a) 后 2 步（1A + 1A），全程最大数字只有 21！</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">（承接前 2 步：由比较系数得 ① <i>na</i> = 21；② <span class="frac"><span class="num"><i>n</i>(<i>n</i> − 1)</span><span class="den">2</span></span><i>a</i><sup>2</sup> = 189 。）</div><div class="ms-mark"><span class="mk-badge mk-m">前2M</span></div><div class="ms-note">前 2 分与主解相同</div></div>
+              <div class="ms-row"><div class="ms-step">② ÷ ①（因 <i>na</i> = 21 ≠ 0）：<span class="frac"><span class="num">(<i>n</i> − 1)<i>a</i></span><span class="den">2</span></span> = <span class="frac"><span class="num">189</span><span class="den">21</span></span> = 9 ⇒ (<i>n</i> − 1)<i>a</i> = 18 ⇒ <i>na</i> − <i>a</i> = 18 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">左边直接约掉 <i>n</i> 和一个 <i>a</i>，绕开 21<sup>2</sup> = 441 与 <i>n</i>(<i>n</i>−1) 展开坑！</div></div>
+              <div class="ms-row"><div class="ms-step">把 ① 式 <i>na</i> = 21 代入：21 − <i>a</i> = 18 ⇒ <strong><i>a</i> = 3</strong>；再得 <strong><i>n</i> = 21 ÷ 3 = 7</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">3 行心算级搞定，强烈建议作为首选做法！</div></div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -1084,6 +1245,18 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>① 算 <i>a</i><sup>9</sup> = −4(2)<sup>7</sup> 时硬按大数 512 不会开 9 次方——换成底数 2 立刻看到 −2<sup>9</sup>；② 忘记 <i>b</i> 有正负两个解（±2），漏掉一半答案！
         </div>
+        <details class="alt-box alt-rec">
+          <summary><span><span class="alt-pill alt-pill-rec">⭐ 推荐替代官答</span>💡 思路拓展 · 一题多解（选对联立方程，一眼秒出 a = −b，免开 9 次方！）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">另解 · 联立同次幂 λ₉ = 3μ₁</span>承接前 3 步（3M），替换后 2 步（1M + 1A）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">（承接前 3 步：<i>λ</i><sub>9</sub> = 30<i>a</i><sup>9</sup>，<i>μ</i><sub>1</sub> = −10<i>b</i><sup>9</sup>，<i>μ</i><sub>3</sub> = −120<i>b</i><sup>7</sup>，且由 3<i>μ</i><sub>1</sub> = <i>μ</i><sub>3</sub> 得 <i>b</i> = 2 或 −2。）</div><div class="ms-mark"><span class="mk-badge mk-m">前3M</span></div><div class="ms-note">前 3 分写法与主解完全相同</div></div>
+              <div class="ms-row"><div class="ms-step">由 <i>λ</i><sub>9</sub> = 3<i>μ</i><sub>1</sub>：30<i>a</i><sup>9</sup> = 3(−10<i>b</i><sup>9</sup>) = −30<i>b</i><sup>9</sup> ⇒ <i>a</i><sup>9</sup> = −<i>b</i><sup>9</sup> ⇒ <i>a</i> = −<i>b</i> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">选用同为 9 次方的等式，因 9 为奇数，实数解唯一得 <i>a</i> = −<i>b</i>，彻底绕开 512 开 9 次方！</div></div>
+              <div class="ms-row"><div class="ms-step">当 <i>b</i> = 2 时，<i>a</i> = −2；当 <i>b</i> = −2 时，<i>a</i> = 2。<br>∴ <strong><i>a</i> = 2，<i>b</i> = −2</strong> 或 <strong><i>a</i> = −2，<i>b</i> = 2</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">成对清楚写出两组解</div></div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -1254,7 +1427,7 @@
           <button type="button" class="btn-tog" data-id="p25_q4" onclick="toggleSol('p25_q4')">收起解析</button>
         </div>
       </div>
-      <div class="p65-tip">🟢【65分必拿 · 第3节象限】第三象限 tan 正、sec/cosec 全负，勾股数 7-24-25 白捡 6 分！</div>
+      <div class="p65-tip">🟢【65分必拿 · 第3节象限】展开下方绿色「⭐ 推荐替代官答」坐标法锁死负号，勾股数 7-24-25 白捡 6 分！</div>
 
       <div class="q-prompt">
           <p>若 tan <i>θ</i> = <span class="frac"><span class="num">24</span><span class="den">7</span></span>，其中 π &lt; <i>θ</i> &lt; <span class="frac"><span class="num">3π</span><span class="den">2</span></span>，求下列三角比的值：</p>
@@ -1277,6 +1450,28 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>忘记检查第三象限符号，把 sec <i>θ</i> 和 cosec <i>θ</i> 写成正数直接痛失一半分数！
         </div>
+        <details class="alt-box alt-rec">
+          <summary><span><span class="alt-pill alt-pill-rec">⭐ 推荐替代官答</span>💡 思路拓展 · 一题多解（坐标系定义法 tan θ = y/x 满分标准写法 + (b) 独立公式法）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">另解 1 · 坐标定义法（最直观、免背衍生公式）</span>对应 (a) 3 分 + (b) 3 分</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step"><strong>(a)</strong> 设角 <i>θ</i> 终边上一点 <i>P</i>(<i>x</i>, <i>y</i>)，<i>r</i> = <span class="rad"><span class="rad-sym">√</span><span class="rad-body"><i>x</i><sup>2</sup> + <i>y</i><sup>2</sup></span></span> &gt; 0。<br>∵ π &lt; <i>θ</i> &lt; <span class="frac"><span class="num">3π</span><span class="den">2</span></span>（象限 III），∴ <i>x</i> &lt; 0 及 <i>y</i> &lt; 0。由 tan <i>θ</i> = <span class="frac"><span class="num"><i>y</i></span><span class="den"><i>x</i></span></span> = <span class="frac"><span class="num">24</span><span class="den">7</span></span> = <span class="frac"><span class="num">−24</span><span class="den">−7</span></span>，取 <i>x</i> = −7，<i>y</i> = −24 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">由象限与 tan <i>θ</i> = <i>y</i>/<i>x</i> 准确设出负坐标（正负号已锁定！）</div></div>
+              <div class="ms-row"><div class="ms-step"><i>r</i> = <span class="rad"><span class="rad-sym">√</span><span class="rad-body">(−7)<sup>2</sup> + (−24)<sup>2</sup></span></span> = <span class="rad"><span class="rad-sym">√</span><span class="rad-body">625</span></span> = 25 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">勾股定理准确算出斜边 <i>r</i> = 25</div></div>
+              <div class="ms-row"><div class="ms-step">∴ sec <i>θ</i> = <span class="frac"><span class="num"><i>r</i></span><span class="den"><i>x</i></span></span> = <span class="frac"><span class="num">25</span><span class="den">−7</span></span> = <strong>−<span class="frac"><span class="num">25</span><span class="den">7</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">直接由定义读出 sec <i>θ</i>，负号天然无误</div></div>
+              <div class="ms-row"><div class="ms-step"><strong>(b)</strong> 由三角比定义，cosec <i>θ</i> = <span class="frac"><span class="num"><i>r</i></span><span class="den"><i>y</i></span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">写出定义式 cosec <i>θ</i> = 1/sin <i>θ</i> = <i>r</i>/<i>y</i></div></div>
+              <div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">25</span><span class="den">−24</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">代入 <i>r</i> = 25 及 <i>y</i> = −24（不依赖 (a) 部答案！）</div></div>
+              <div class="ms-row"><div class="ms-step">= <strong>−<span class="frac"><span class="num">25</span><span class="den">24</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">准确答案，完全不用背 sec/tan = cosec</div></div>
+            </div>
+            <div class="alt-method-head"><span class="alt-tag">另解 2 · (b) 独立恒等式法</span>对应 (b) 3 分（1M + 1M + 1A，不依赖 (a) 部）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step"><strong>(b)</strong> cosec<sup>2</sup><i>θ</i> = 1 + cot<sup>2</sup><i>θ</i> = 1 + (<span class="frac"><span class="num">7</span><span class="den">24</span></span>)<sup>2</sup></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">利用 cot <i>θ</i> = 1/tan <i>θ</i> = 7/24 与同角公式</div></div>
+              <div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">625</span><span class="den">576</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">通分求值（24<sup>2</sup> + 7<sup>2</sup> = 625）</div></div>
+              <div class="ms-row"><div class="ms-step">∵ π &lt; <i>θ</i> &lt; <span class="frac"><span class="num">3π</span><span class="den">2</span></span>，∴ <i>θ</i> 属象限 III 及 cosec <i>θ</i> &lt; 0。∴ cosec <i>θ</i> = <strong>−<span class="frac"><span class="num">25</span><span class="den">24</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">写明象限定负号；即使 (a) 算错，(b) 仍稳拿满 3 分！</div></div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -1320,6 +1515,32 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>① (a) 部把 1 − sec<sup>2</sup><i>x</i> 错写成 +tan<sup>2</sup><i>x</i>（丢掉负号）；② (c) 部忘记 cosec(2π − <i>x</i>) 在第四象限是负的！
         </div>
+        <details class="alt-box">
+          <summary><span><span class="alt-pill alt-pill-opt">🔭 拓展备选</span>💡 思路拓展 · 一题多解（全转 sin/cos 与平方差先约分标准步骤）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">(a) 另解 · 先约分免通分</span>对应 (a) 3 分（1M + 1M + 1A，免记 1−sec²x 符号）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">原式 = <span class="frac"><span class="num">sin<sup>2</sup><i>x</i></span><span class="den">1 + 1/cos <i>x</i></span></span> + <span class="frac"><span class="num">sin<sup>2</sup><i>x</i></span><span class="den">1 − 1/cos <i>x</i></span></span> = <span class="frac"><span class="num">sin<sup>2</sup><i>x</i> cos <i>x</i></span><span class="den">cos <i>x</i> + 1</span></span> + <span class="frac"><span class="num">sin<sup>2</sup><i>x</i> cos <i>x</i></span><span class="den">cos <i>x</i> − 1</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">sec <i>x</i> 换 1/cos <i>x</i>，每项上下同乘 cos <i>x</i></div></div>
+              <div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">(1 − cos <i>x</i>)(1 + cos <i>x</i>) cos <i>x</i></span><span class="den">cos <i>x</i> + 1</span></span> + <span class="frac"><span class="num">(1 − cos <i>x</i>)(1 + cos <i>x</i>) cos <i>x</i></span><span class="den">cos <i>x</i> − 1</span></span> = cos <i>x</i>(1 − cos <i>x</i>) − cos <i>x</i>(1 + cos <i>x</i>)</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">拆 sin<sup>2</sup><i>x</i> = (1−cos <i>x</i>)(1+cos <i>x</i>) 先约去分母（注意 (1−cos <i>x</i>)/(cos <i>x</i>−1) = −1）</div></div>
+              <div class="ms-row"><div class="ms-step">= cos <i>x</i> − cos<sup>2</sup><i>x</i> − cos <i>x</i> − cos<sup>2</sup><i>x</i> = <strong>−2 cos<sup>2</sup><i>x</i></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">展开合并直出答案，完全绕过 1 − sec<sup>2</sup><i>x</i> 符号坑</div></div>
+            </div>
+            <div class="alt-method-head"><span class="alt-tag">(b) 另解 1 · 全转 sin/cos 万能退路</span>对应 (b) 3 分（1M + 1M + 1A）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">原式 = <span class="frac"><span class="num">1 − 1/cos <i>x</i></span><span class="den">sin <i>x</i> / cos <i>x</i></span></span> − <span class="frac"><span class="num">sin <i>x</i> / cos <i>x</i></span><span class="den">1 − 1/cos <i>x</i></span></span> = <span class="frac"><span class="num">cos <i>x</i> − 1</span><span class="den">sin <i>x</i></span></span> − <span class="frac"><span class="num">sin <i>x</i></span><span class="den">cos <i>x</i> − 1</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">全部转为最熟悉的 sin/cos</div></div>
+              <div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">(cos <i>x</i> − 1)<sup>2</sup> − sin<sup>2</sup><i>x</i></span><span class="den">sin <i>x</i> (cos <i>x</i> − 1)</span></span> = <span class="frac"><span class="num">cos<sup>2</sup><i>x</i> − 2 cos <i>x</i> + 1 − (1 − cos<sup>2</sup><i>x</i>)</span><span class="den">sin <i>x</i> (cos <i>x</i> − 1)</span></span> = <span class="frac"><span class="num">2 cos <i>x</i> (cos <i>x</i> − 1)</span><span class="den">sin <i>x</i> (cos <i>x</i> − 1)</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">通分后把 sin<sup>2</sup><i>x</i> 换 1 − cos<sup>2</sup><i>x</i> 并提公因式</div></div>
+              <div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">2 cos <i>x</i></span><span class="den">sin <i>x</i></span></span> = <strong>2 cot <i>x</i></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">约去 (cos <i>x</i> − 1) 得最简结果</div></div>
+            </div>
+            <div class="alt-method-head"><span class="alt-tag">(b) 另解 2 · 共轭化同分母</span>对应 (b) 3 分（1M + 1M + 1A）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">原式 = <span class="frac"><span class="num">1 − sec <i>x</i></span><span class="den">tan <i>x</i></span></span> − <span class="frac"><span class="num">tan <i>x</i> (1 + sec <i>x</i>)</span><span class="den">(1 − sec <i>x</i>)(1 + sec <i>x</i>)</span></span> = <span class="frac"><span class="num">1 − sec <i>x</i></span><span class="den">tan <i>x</i></span></span> − <span class="frac"><span class="num">tan <i>x</i> (1 + sec <i>x</i>)</span><span class="den">−tan<sup>2</sup><i>x</i></span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">第二项分子分母同乘 (1 + sec <i>x</i>) 凑 1 − sec<sup>2</sup><i>x</i> = −tan<sup>2</sup><i>x</i></div></div>
+              <div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">1 − sec <i>x</i></span><span class="den">tan <i>x</i></span></span> + <span class="frac"><span class="num">1 + sec <i>x</i></span><span class="den">tan <i>x</i></span></span> = <span class="frac"><span class="num">2</span><span class="den">tan <i>x</i></span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">自动变成同分母，±sec <i>x</i> 直接抵消</div></div>
+              <div class="ms-row"><div class="ms-step">= <strong>2 cot <i>x</i></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">化简至最简</div></div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -1339,7 +1560,7 @@
           <button type="button" class="btn-tog" data-id="p24_q4" onclick="toggleSol('p24_q4')">收起解析</button>
         </div>
       </div>
-      <div class="p65-tip">🟢【65分必拿 · 第3节9分化简】同样暴力转 sin/cos 通分，练熟这一招直接吃下 9 分大块！</div>
+      <div class="p65-tip">🟢【65分必拿 · 第3节9分化简】展开下方绿色「⭐ 推荐替代官答」(c)全转 sin/cos，练熟这一招吃下 9 分大块！</div>
 
       <div class="q-prompt">
           <p>化简下列各式：</p>
@@ -1361,6 +1582,25 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>① (b) 部看到三项不知道下手——只要全换 sin/cos 通分，分子 1 − sin<sup>2</sup><i>x</i> = cos<sup>2</sup><i>x</i> 瞬间现形；② (c) 部忘记 1/cos<sup>2</sup><i>x</i> 还是 sec<sup>2</sup><i>x</i>。
         </div>
+        <details class="alt-box alt-rec">
+          <summary><span><span class="alt-pill alt-pill-rec">⭐ 推荐替代官答</span>💡 思路拓展 · 一题多解（(b) 同角恒等式两行直出 &amp; (c) 全转 sin/cos 一步约分）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">(b) 另解 · 提公因式 + 同角变形</span>对应 (b) 3 分（1M + 1M + 1A）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">原式 = cosec<sup>2</sup><i>x</i> + sec<sup>2</sup><i>x</i> (cosec<sup>2</sup><i>x</i> − 1)</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">后两项提公因式 sec<sup>2</sup><i>x</i>（亦可将 sec<sup>2</sup><i>x</i> cosec<sup>2</sup><i>x</i> 直接拆为 sec<sup>2</sup><i>x</i> + cosec<sup>2</sup><i>x</i>）</div></div>
+              <div class="ms-row"><div class="ms-step">= cosec<sup>2</sup><i>x</i> + sec<sup>2</sup><i>x</i> cot<sup>2</sup><i>x</i> = cosec<sup>2</sup><i>x</i> + <span class="frac"><span class="num">1</span><span class="den">cos<sup>2</sup><i>x</i></span></span> · <span class="frac"><span class="num">cos<sup>2</sup><i>x</i></span><span class="den">sin<sup>2</sup><i>x</i></span></span> = cosec<sup>2</sup><i>x</i> + cosec<sup>2</sup><i>x</i></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">用 1 + cot<sup>2</sup><i>x</i> = cosec<sup>2</sup><i>x</i> 并约去 cos<sup>2</sup><i>x</i></div></div>
+              <div class="ms-row"><div class="ms-step">= <strong>2 cosec<sup>2</sup><i>x</i></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">合并得最简答案</div></div>
+            </div>
+            <div class="alt-method-head"><span class="alt-tag">(c) 另解 · 全转 sin/cos 一步约分</span>对应 (c) 3 分（1M + 1M + 1A）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">原式 = <span class="frac"><span class="num">sin<sup>4</sup><i>x</i> / cos<sup>4</sup><i>x</i> − 1</span><span class="den">sin<sup>2</sup><i>x</i> − cos<sup>2</sup><i>x</i></span></span> = <span class="frac"><span class="num">sin<sup>4</sup><i>x</i> − cos<sup>4</sup><i>x</i></span><span class="den">cos<sup>4</sup><i>x</i> (sin<sup>2</sup><i>x</i> − cos<sup>2</sup><i>x</i>)</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">tan<sup>4</sup><i>x</i> 转 sin<sup>4</sup><i>x</i>/cos<sup>4</sup><i>x</i> 并通分</div></div>
+              <div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">(sin<sup>2</sup><i>x</i> + cos<sup>2</sup><i>x</i>)(sin<sup>2</sup><i>x</i> − cos<sup>2</sup><i>x</i>)</span><span class="den">cos<sup>4</sup><i>x</i> (sin<sup>2</sup><i>x</i> − cos<sup>2</sup><i>x</i>)</span></span> = <span class="frac"><span class="num">1</span><span class="den">cos<sup>4</sup><i>x</i></span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">平方差分解，用 sin<sup>2</sup><i>x</i> + cos<sup>2</sup><i>x</i> = 1 并整块约去 (sin<sup>2</sup><i>x</i> − cos<sup>2</sup><i>x</i>)</div></div>
+              <div class="ms-row"><div class="ms-step">= <strong>sec<sup>4</sup><i>x</i></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">一气呵成，无需在 sec 与 sin/cos 之间来回切换</div></div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -1403,6 +1643,18 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>① (b) 部忘记 tan(π/2 + <i>x</i>) 在第二象限为负（= −cot <i>x</i>）；② (c) 部把 sin <i>θ</i> 和 sin 5<i>θ</i> 配对凑出 3<i>θ</i> 走死胡同！
         </div>
+        <details class="alt-box">
+          <summary><span><span class="alt-pill alt-pill-opt">🔭 拓展备选</span>💡 思路拓展 · 一题多解（(a) 不用和差化积，直接用卷头复角公式展开满分写法）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">(a) 另解 · 复角公式展开法</span>对应 (a) 3 分（1M + 1M + 1）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">左方 = <span class="frac"><span class="num">(cos <i>θ</i> cos 60° − sin <i>θ</i> sin 60°) + cos <i>θ</i></span><span class="den">(sin <i>θ</i> cos 60° + cos <i>θ</i> sin 60°) − sin <i>θ</i></span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">直接套用卷头已给的复角展开公式</div></div>
+              <div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">(<span class="frac"><span class="num">1</span><span class="den">2</span></span> cos <i>θ</i> − <span class="frac"><span class="num"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span></span><span class="den">2</span></span> sin <i>θ</i>) + cos <i>θ</i></span><span class="den">(<span class="frac"><span class="num">1</span><span class="den">2</span></span> sin <i>θ</i> + <span class="frac"><span class="num"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span></span><span class="den">2</span></span> cos <i>θ</i>) − sin <i>θ</i></span></span> = <span class="frac"><span class="num"><span class="frac"><span class="num"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span></span><span class="den">2</span></span>(<span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span> cos <i>θ</i> − sin <i>θ</i>)</span><span class="den"><span class="frac"><span class="num">1</span><span class="den">2</span></span>(<span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span> cos <i>θ</i> − sin <i>θ</i>)</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">代入 cos 60° = 1/2、sin 60° = √3/2，合并同类项并提公因式</div></div>
+              <div class="ms-row"><div class="ms-step">= <strong><span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span></strong> = 右方。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">整块约去 (√3 cos <i>θ</i> − sin <i>θ</i>) 完成证明</div></div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -1498,6 +1750,19 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>① (a) 忘记检验原方程分母 sin <i>x</i> ≠ 0，保留了增根 <i>x</i> = π；② (b) 没看清是 <strong>0 &lt; <i>x</i> &lt; π（不含等号）</strong> 把 0 和 π 写进最终答案。
         </div>
+        <details class="alt-box alt-rec">
+          <summary><span><span class="alt-pill alt-pill-rec">⭐ 推荐替代官答</span>💡 思路拓展 · 一题多解（(a) 移项通分保留分母标准步骤，天然防忘舍增根 x = π！）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">(a) 另解 · 保留分母通分法</span>对应 (a) 4 分（1M + 1M + 1M + 1A）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step"><span class="frac"><span class="num">cos <i>x</i></span><span class="den">sin <i>x</i></span></span> − sin <i>x</i> + <span class="frac"><span class="num">1</span><span class="den">sin <i>x</i></span></span> = 0 ⇒ <span class="frac"><span class="num">cos <i>x</i> + 1 − sin<sup>2</sup><i>x</i></span><span class="den">sin <i>x</i></span></span> = 0</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">移项统一通分，不丢掉分母 sin <i>x</i></div></div>
+              <div class="ms-row"><div class="ms-step"><span class="frac"><span class="num">cos <i>x</i> + cos<sup>2</sup><i>x</i></span><span class="den">sin <i>x</i></span></span> = 0 ⇒ <span class="frac"><span class="num">cos <i>x</i> (cos <i>x</i> + 1)</span><span class="den">sin <i>x</i></span></span> = 0</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">用 1 − sin<sup>2</sup><i>x</i> = cos<sup>2</sup><i>x</i> 并因式分解分子</div></div>
+              <div class="ms-row"><div class="ms-step">∴ cos <i>x</i> = 0 或 cos <i>x</i> = −1，<strong>且 sin <i>x</i> ≠ 0</strong> 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">分母始终可见，天然列出分子 = 0 与分母 ≠ 0 双条件</div></div>
+              <div class="ms-row"><div class="ms-step">在 0 ≤ <i>x</i> ≤ 2π 内：<i>x</i> = <strong><span class="frac"><span class="num">π</span><span class="den">2</span></span> 或 <span class="frac"><span class="num">3π</span><span class="den">2</span></span></strong>（<i>x</i> = π 使 sin π = 0，故舍去）。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">自动排查并舍去增根 <i>x</i> = π，稳拿 1A</div></div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -1538,6 +1803,17 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>看到 sec 2<i>x</i> = 0 误以为 2<i>x</i> = π/2（那是 cos 2<i>x</i> = 0！sec = 1/cos 永远不可能等于 0！）。
         </div>
+        <details class="alt-box">
+          <summary><span><span class="alt-pill alt-pill-opt">🔭 拓展备选</span>💡 思路拓展 · 一题多解（(a) 从右方通分 + 积化和差逆证标准步骤）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">(a) 另解 · 右推左</span>对应 (a) 2 分（1M + 1，不习惯拆分母时更顺手）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">右方 = <span class="frac"><span class="num">1</span><span class="den">2</span></span>(<span class="frac"><span class="num">1</span><span class="den">cos 2<i>x</i></span></span> + <span class="frac"><span class="num">1</span><span class="den">sin 3<i>x</i></span></span>) = <span class="frac"><span class="num">sin 3<i>x</i> + cos 2<i>x</i></span><span class="den">2 sin 3<i>x</i> cos 2<i>x</i></span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">sec/cosec 转为 cos/sin 后自然通分</div></div>
+              <div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">sin 3<i>x</i> + cos 2<i>x</i></span><span class="den">sin(3<i>x</i> + 2<i>x</i>) + sin(3<i>x</i> − 2<i>x</i>)</span></span> = <span class="frac"><span class="num">sin 3<i>x</i> + cos 2<i>x</i></span><span class="den">sin 5<i>x</i> + sin <i>x</i></span></span> = 左方。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">分母套用卷头积化和差公式，两步完成严格证明</div></div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -1579,6 +1855,25 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>(b) 部傻傻把 cos(<i>x</i> + 2<i>y</i>) 用复角公式硬拆成一堆项越拆越乱——看到 cos·sin 乘积，优先想积化和差！
         </div>
+        <details class="alt-box">
+          <summary><span><span class="alt-pill alt-pill-opt">🔭 拓展备选</span>💡 思路拓展 · 一题多解（(a) 复角+积化和差 &amp; (b) 从右方和差化积逆证满分步骤）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">(a) 另解 · 复角 + 积化和差</span>对应 (a) 3 分（1M + 1M + 1，不展开平方项）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">左方 = sin(<i>x</i> − <i>y</i>) [ (sin <i>x</i> cos <i>y</i> − cos <i>x</i> sin <i>y</i>) − 2 sin <i>x</i> cos <i>y</i> ] = −sin(<i>x</i> + <i>y</i>) sin(<i>x</i> − <i>y</i>)</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">提 sin(<i>x</i> − <i>y</i>) 并逆用复角公式认出 −sin(<i>x</i> + <i>y</i>)</div></div>
+              <div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">1</span><span class="den">2</span></span> [ cos((<i>x</i> + <i>y</i>) + (<i>x</i> − <i>y</i>)) − cos((<i>x</i> + <i>y</i>) − (<i>x</i> − <i>y</i>)) ] = <span class="frac"><span class="num">1</span><span class="den">2</span></span> (cos 2<i>x</i> − cos 2<i>y</i>)</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">套用卷头积化和差：−2 sin <i>A</i> sin <i>B</i> = cos(<i>A</i>+<i>B</i>) − cos(<i>A</i>−<i>B</i>)</div></div>
+              <div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">1</span><span class="den">2</span></span> [ (2 cos<sup>2</sup><i>x</i> − 1) − (2 cos<sup>2</sup><i>y</i> − 1) ] = <strong>cos<sup>2</sup><i>x</i> − cos<sup>2</sup><i>y</i></strong> = 右方。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">用二倍角公式化为 cos<sup>2</sup> 完成证明</div></div>
+            </div>
+            <div class="alt-method-head"><span class="alt-tag">(b) 另解 · 右推左（二倍角 + 和差化积）</span>对应 (b) 3 分（1M + 1M + 1）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">右方 = <span class="frac"><span class="num">1</span><span class="den">2</span></span> [ 2 sin(<i>x</i> + <i>y</i>) cos(<i>x</i> + <i>y</i>) − 2 sin <i>y</i> cos <i>y</i> ] = <span class="frac"><span class="num">1</span><span class="den">2</span></span> [ sin(2<i>x</i> + 2<i>y</i>) − sin 2<i>y</i> ]</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">逆用二倍角公式 2 sin <i>α</i> cos <i>α</i> = sin 2<i>α</i></div></div>
+              <div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">1</span><span class="den">2</span></span> · 2 cos(<span class="frac"><span class="num">(2<i>x</i> + 2<i>y</i>) + 2<i>y</i></span><span class="den">2</span></span>) sin(<span class="frac"><span class="num">(2<i>x</i> + 2<i>y</i>) − 2<i>y</i></span><span class="den">2</span></span>)</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">套用卷头和差化积公式 sin <i>A</i> − sin <i>B</i></div></div>
+              <div class="ms-row"><div class="ms-step">= <strong>cos(<i>x</i> + 2<i>y</i>) sin <i>x</i></strong> = 左方。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">化简即证毕</div></div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -1658,6 +1953,17 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>① 看到 0 ≤ <i>θ</i> ≤ π/2 忘记把 0 放进 sin 3<i>θ</i> = 0 的解里；② 没看清范围仅到 π/2，把 7π/6、11π/6 留了下来。
         </div>
+        <details class="alt-box">
+          <summary><span><span class="alt-pill alt-pill-opt">🔭 拓展备选</span>💡 思路拓展 · 一题多解（(a) 从左方和差化积顺推右方标准步骤）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">(a) 另解 · 左推右</span>对应 (a) 2 分（1M + 1）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">左方 = (cos 2<i>θ</i> − cos 4<i>θ</i>) + sin 3<i>θ</i> = −2 sin(<span class="frac"><span class="num">2<i>θ</i> + 4<i>θ</i></span><span class="den">2</span></span>) sin(<span class="frac"><span class="num">2<i>θ</i> − 4<i>θ</i></span><span class="den">2</span></span>) + sin 3<i>θ</i></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">同函数名 cos 凑对套用卷头和差化积</div></div>
+              <div class="ms-row"><div class="ms-step">= −2 sin 3<i>θ</i> sin(−<i>θ</i>) + sin 3<i>θ</i> = 2 sin 3<i>θ</i> sin <i>θ</i> + sin 3<i>θ</i> = <strong>sin 3<i>θ</i> (2 sin <i>θ</i> + 1)</strong> = 右方。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">用 sin(−<i>θ</i>) = −sin <i>θ</i> 后提公因式 sin 3<i>θ</i> 证毕</div></div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -1754,6 +2060,17 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>① 搞反 <i>A</i> 和 <i>B</i> 导致右边符号错了变成 +1；② 不算平移后的精确范围，漏检是否还有 7π/2。
         </div>
+        <details class="alt-box alt-rec">
+          <summary><span><span class="alt-pill alt-pill-rec">⭐ 推荐替代官答</span>💡 思路拓展 · 一题多解（(a) 提 cos A cos B 正向化切满分写法，无需「先知结论」作差！）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">(a) 另解 · 提 cos A cos B 正向化切</span>对应 (a) 2 分（1M + 1）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">因 tan <i>A</i> 及 tan <i>B</i> 有定义（cos <i>A</i> ≠ 0，cos <i>B</i> ≠ 0）：<br>左方 = sin <i>A</i> cos <i>B</i> + cos <i>A</i> sin <i>B</i> = cos <i>A</i> cos <i>B</i> (tan <i>A</i> + tan <i>B</i>) = cos <i>A</i> cos <i>B</i> (tan <i>A</i> + 3 tan <i>A</i>) = 4 cos <i>A</i> cos <i>B</i> tan <i>A</i></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">展开左方后提取 cos <i>A</i> cos <i>B</i>，直接代入 tan <i>B</i> = 3 tan <i>A</i></div></div>
+              <div class="ms-row"><div class="ms-step">右方 = 2(sin <i>B</i> cos <i>A</i> − cos <i>B</i> sin <i>A</i>) = 2 cos <i>A</i> cos <i>B</i> (tan <i>B</i> − tan <i>A</i>) = 2 cos <i>A</i> cos <i>B</i> (2 tan <i>A</i>) = 4 cos <i>A</i> cos <i>B</i> tan <i>A</i> = 左方。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">同理化简右方汇合证毕（连 tan <i>A</i> = 0 的边界亦自然成立，无需分情况！）</div></div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -1794,6 +2111,19 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>把韦达定理两根之和的负号丢掉（错写成 +5/2），或者把 <i>c</i>/<i>a</i> 漏掉分母 2 写成 −1！
         </div>
+        <details class="alt-box">
+          <summary><span><span class="alt-pill alt-pill-opt">🔭 拓展备选</span>💡 思路拓展 · 一题多解（(a) 左方顺推右方满分写法 + (b) 倒数方程验算）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">(a) 另解 · 左推右</span>对应 (a) 3 分（1M + 1M + 1）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">左方 = <span class="frac"><span class="num">tan <i>A</i> + tan <i>B</i></span><span class="den">1 − tan <i>A</i> tan <i>B</i></span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">写出卷头 tan(<i>A</i> + <i>B</i>) 复角公式</div></div>
+              <div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">(tan <i>A</i> + tan <i>B</i>) / (tan <i>A</i> tan <i>B</i>)</span><span class="den">(1 − tan <i>A</i> tan <i>B</i>) / (tan <i>A</i> tan <i>B</i>)</span></span> = <span class="frac"><span class="num">1/tan <i>B</i> + 1/tan <i>A</i></span><span class="den">1/(tan <i>A</i> tan <i>B</i>) − 1</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">因 cot <i>A</i>, cot <i>B</i> 有定义，故 tan <i>A</i> tan <i>B</i> ≠ 0，分子分母同除以 tan <i>A</i> tan <i>B</i></div></div>
+              <div class="ms-row"><div class="ms-step">= <span class="frac"><span class="num">cot <i>A</i> + cot <i>B</i></span><span class="den">cot <i>A</i> cot <i>B</i> − 1</span></span> = 右方。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">写为 cot 完成证明</div></div>
+            </div>
+            <div class="alt-tip"><strong>🔎 (b) 5 秒交叉验算：</strong>因 cot <i>A</i>, cot <i>B</i> 为 2<i>x</i><sup>2</sup> + 5<i>x</i> − 1 = 0 的两根，令 <i>y</i> = 1/<i>x</i> 得倒数方程 <i>y</i><sup>2</sup> − 5<i>y</i> − 2 = 0，其两根正是 tan <i>A</i>, tan <i>B</i>（和 = 5，积 = −2），代回 tan(<i>A</i> + <i>B</i>) = <span class="frac"><span class="num">5</span><span class="den">1 − (−2)</span></span> = <strong><span class="frac"><span class="num">5</span><span class="den">3</span></span></strong>，立判无误！</div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -1828,7 +2158,7 @@
           <button type="button" class="btn-tog" data-id="p25_q11" onclick="toggleSol('p25_q11')">收起解析</button>
         </div>
       </div>
-      <div class="p65-tip">🎯【65分压轴白捡 4/7 分 · 第4节】先只攻 (a) 代入 π/5（1分）+ (b) 默写 sin 3θ 推导（3分）；(c) 部以后再攻！</div>
+      <div class="p65-tip">🎯【65分压轴白捡 4/7 分 · 第4节】先只攻 (a) 代入 π/5（1分）+ (b) 现场拆 sin(2θ+θ)（3分）；(c) 部以后再攻！</div>
 
       <div class="q-prompt">
           <p><strong>(a)</strong> 证明 <span class="frac"><span class="num">π</span><span class="den">5</span></span> 为方程 sin 3<i>θ</i> = sin 2<i>θ</i> 的根。 <span class="q-mark">（1 分）</span></p>
@@ -1846,7 +2176,7 @@
             <div class="ms-mark">给分</div>
             <div class="ms-note">逐行保姆级拆解与得分心法</div>
           </div>
-          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> 把 <i>θ</i> = <span class="frac"><span class="num">π</span><span class="den">5</span></span> 代入：左方 = sin <span class="frac"><span class="num">3π</span><span class="den">5</span></span>；右方 = sin <span class="frac"><span class="num">2π</span><span class="den">5</span></span> = sin(π − <span class="frac"><span class="num">3π</span><span class="den">5</span></span>) = sin <span class="frac"><span class="num">3π</span><span class="den">5</span></span> = 左方。∴ <span class="frac"><span class="num">π</span><span class="den">5</span></span> 为方程的根。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">记住补角互补：2π/5 + 3π/5 = π</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> sin 3<i>θ</i> = sin(<i>θ</i> + 2<i>θ</i>) = sin <i>θ</i> cos 2<i>θ</i> + cos <i>θ</i> sin 2<i>θ</i></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">拆成 <i>θ</i> + 2<i>θ</i> 用复角公式</div></div><div class="ms-row"><div class="ms-step">= sin <i>θ</i> (1 − 2 sin<sup>2</sup><i>θ</i>) + cos <i>θ</i> (2 sin <i>θ</i> cos <i>θ</i>) = sin <i>θ</i> − 2 sin<sup>3</sup><i>θ</i> + 2 sin <i>θ</i> (1 − sin<sup>2</sup><i>θ</i>)</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">目标全用 sin <i>θ</i> 表示，故把 cos<sup>2</sup><i>θ</i> 换成 1 − sin<sup>2</sup><i>θ</i></div></div><div class="ms-row"><div class="ms-step">= <strong>3 sin <i>θ</i> − 4 sin<sup>3</sup><i>θ</i></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">必背三倍角结果</div></div><div class="ms-row"><div class="ms-step"><strong>(c)</strong> 由 (a)(b)，3 sin <span class="frac"><span class="num">π</span><span class="den">5</span></span> − 4 sin<sup>3</sup><span class="frac"><span class="num">π</span><span class="den">5</span></span> − 2 sin <span class="frac"><span class="num">π</span><span class="den">5</span></span> cos <span class="frac"><span class="num">π</span><span class="den">5</span></span> = 0</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">代入 (b) 并展开 sin 2(π/5)</div></div><div class="ms-row"><div class="ms-step">sin <span class="frac"><span class="num">π</span><span class="den">5</span></span> (3 − 4 sin<sup>2</sup><span class="frac"><span class="num">π</span><span class="den">5</span></span> − 2 cos <span class="frac"><span class="num">π</span><span class="den">5</span></span>) = 0。因 sin <span class="frac"><span class="num">π</span><span class="den">5</span></span> ≠ 0，故 3 − 4(1 − cos<sup>2</sup><span class="frac"><span class="num">π</span><span class="den">5</span></span>) − 2 cos <span class="frac"><span class="num">π</span><span class="den">5</span></span> = 0<br>⇒ 4 cos<sup>2</sup><span class="frac"><span class="num">π</span><span class="den">5</span></span> − 2 cos <span class="frac"><span class="num">π</span><span class="den">5</span></span> − 1 = 0 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note"><strong>关键换元：</strong>用 sin<sup>2</sup> = 1 − cos<sup>2</sup> 化成关于 cos(π/5) 的二次方程！</div></div><div class="ms-row"><div class="ms-step">由求根公式：cos <span class="frac"><span class="num">π</span><span class="den">5</span></span> = <span class="frac"><span class="num">2 ± <span class="rad"><span class="rad-sym">√</span><span class="rad-body">20</span></span></span><span class="den">8</span></span> = <span class="frac"><span class="num">1 + <span class="rad"><span class="rad-sym">√</span><span class="rad-body">5</span></span></span><span class="den">4</span></span> 或 <span class="frac"><span class="num">1 − <span class="rad"><span class="rad-sym">√</span><span class="rad-body">5</span></span></span><span class="den">4</span></span>（<strong>舍去</strong>，因 0 &lt; <span class="frac"><span class="num">π</span><span class="den">5</span></span> &lt; <span class="frac"><span class="num">π</span><span class="den">2</span></span> ⇒ cos <span class="frac"><span class="num">π</span><span class="den">5</span></span> &gt; 0）。<br>∴ cos <span class="frac"><span class="num">π</span><span class="den">5</span></span> = <strong><span class="frac"><span class="num">1 + <span class="rad"><span class="rad-sym">√</span><span class="rad-body">5</span></span></span><span class="den">4</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">第一象限余弦必为正，故舍去 (1−√5)/4</div></div>
+          <div class="ms-row"><div class="ms-step"><strong>(a)</strong> 把 <i>θ</i> = <span class="frac"><span class="num">π</span><span class="den">5</span></span> 代入：左方 = sin <span class="frac"><span class="num">3π</span><span class="den">5</span></span>；右方 = sin <span class="frac"><span class="num">2π</span><span class="den">5</span></span> = sin(π − <span class="frac"><span class="num">3π</span><span class="den">5</span></span>) = sin <span class="frac"><span class="num">3π</span><span class="den">5</span></span> = 左方。∴ <span class="frac"><span class="num">π</span><span class="den">5</span></span> 为方程的根。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">记住补角互补：2π/5 + 3π/5 = π</div></div><div class="ms-row"><div class="ms-step"><strong>(b)</strong> sin 3<i>θ</i> = sin(<i>θ</i> + 2<i>θ</i>) = sin <i>θ</i> cos 2<i>θ</i> + cos <i>θ</i> sin 2<i>θ</i></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">拆成 <i>θ</i> + 2<i>θ</i> 用复角公式</div></div><div class="ms-row"><div class="ms-step">= sin <i>θ</i> (1 − 2 sin<sup>2</sup><i>θ</i>) + cos <i>θ</i> (2 sin <i>θ</i> cos <i>θ</i>) = sin <i>θ</i> − 2 sin<sup>3</sup><i>θ</i> + 2 sin <i>θ</i> (1 − sin<sup>2</sup><i>θ</i>)</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">目标全用 sin <i>θ</i> 表示，故把 cos<sup>2</sup><i>θ</i> 换成 1 − sin<sup>2</sup><i>θ</i></div></div><div class="ms-row"><div class="ms-step">= <strong>3 sin <i>θ</i> − 4 sin<sup>3</sup><i>θ</i></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">DSE M2 不要求背三倍角，会用 sin(2<i>θ</i>+<i>θ</i>) 现场拆即可</div></div><div class="ms-row"><div class="ms-step"><strong>(c)</strong> 由 (a)(b)，3 sin <span class="frac"><span class="num">π</span><span class="den">5</span></span> − 4 sin<sup>3</sup><span class="frac"><span class="num">π</span><span class="den">5</span></span> − 2 sin <span class="frac"><span class="num">π</span><span class="den">5</span></span> cos <span class="frac"><span class="num">π</span><span class="den">5</span></span> = 0</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">代入 (b) 并展开 sin 2(π/5)</div></div><div class="ms-row"><div class="ms-step">sin <span class="frac"><span class="num">π</span><span class="den">5</span></span> (3 − 4 sin<sup>2</sup><span class="frac"><span class="num">π</span><span class="den">5</span></span> − 2 cos <span class="frac"><span class="num">π</span><span class="den">5</span></span>) = 0。因 sin <span class="frac"><span class="num">π</span><span class="den">5</span></span> ≠ 0，故 3 − 4(1 − cos<sup>2</sup><span class="frac"><span class="num">π</span><span class="den">5</span></span>) − 2 cos <span class="frac"><span class="num">π</span><span class="den">5</span></span> = 0<br>⇒ 4 cos<sup>2</sup><span class="frac"><span class="num">π</span><span class="den">5</span></span> − 2 cos <span class="frac"><span class="num">π</span><span class="den">5</span></span> − 1 = 0 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note"><strong>关键换元：</strong>用 sin<sup>2</sup> = 1 − cos<sup>2</sup> 化成关于 cos(π/5) 的二次方程！</div></div><div class="ms-row"><div class="ms-step">由求根公式：cos <span class="frac"><span class="num">π</span><span class="den">5</span></span> = <span class="frac"><span class="num">2 ± <span class="rad"><span class="rad-sym">√</span><span class="rad-body">20</span></span></span><span class="den">8</span></span> = <span class="frac"><span class="num">1 + <span class="rad"><span class="rad-sym">√</span><span class="rad-body">5</span></span></span><span class="den">4</span></span> 或 <span class="frac"><span class="num">1 − <span class="rad"><span class="rad-sym">√</span><span class="rad-body">5</span></span></span><span class="den">4</span></span>（<strong>舍去</strong>，因 0 &lt; <span class="frac"><span class="num">π</span><span class="den">5</span></span> &lt; <span class="frac"><span class="num">π</span><span class="den">2</span></span> ⇒ cos <span class="frac"><span class="num">π</span><span class="den">5</span></span> &gt; 0）。<br>∴ cos <span class="frac"><span class="num">π</span><span class="den">5</span></span> = <strong><span class="frac"><span class="num">1 + <span class="rad"><span class="rad-sym">√</span><span class="rad-body">5</span></span></span><span class="den">4</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">第一象限余弦必为正，故舍去 (1−√5)/4</div></div>
         </div>
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>① 约去 sin(π/5) 时没写明 sin(π/5) ≠ 0；② 没说明为何舍去 (1 − √5)/4！
@@ -1892,6 +2222,17 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>考场想不到为什么 <i>θ</i> = 6π/5 会让 cos 3<i>θ</i> = cos 2<i>θ</i>——记住口诀：<strong>看到分母是 5，永远检查 3<i>θ</i> ± 2<i>θ</i> 是不是 π 的整数倍！</strong>
         </div>
+        <details class="alt-box alt-rec">
+          <summary><span><span class="alt-pill alt-pill-rec">⭐ 推荐替代官答</span>💡 思路拓展 · 一题多解（(c) 化主值角证 cos 3θ = cos 2θ 标准步骤，不必死记口诀）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">(c) 首步另解 · 减 2π 化主值角</span>替换 (c) 第 1 步（1M），后续衔接拿满 3 分</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">当 <i>θ</i> = <span class="frac"><span class="num">6π</span><span class="den">5</span></span> 时：cos 3<i>θ</i> = cos <span class="frac"><span class="num">18π</span><span class="den">5</span></span> = cos(4π − <span class="frac"><span class="num">2π</span><span class="den">5</span></span>) = cos <span class="frac"><span class="num">2π</span><span class="den">5</span></span>；<br>cos 2<i>θ</i> = cos <span class="frac"><span class="num">12π</span><span class="den">5</span></span> = cos(2π + <span class="frac"><span class="num">2π</span><span class="den">5</span></span>) = cos <span class="frac"><span class="num">2π</span><span class="den">5</span></span>。∴ cos 3<i>θ</i> − cos 2<i>θ</i> = 0 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">各自减去 2π 的整数倍化回最小正角 2π/5，一眼相等！</div></div>
+              <div class="ms-row"><div class="ms-step">（后续承接主解：由 (a)(b) 得 (<i>x</i> − 1)(4<i>x</i><sup>2</sup> + 2<i>x</i> − 1) = 0 求出 3 根 [1M]，再由第三象限 cos &lt; 0 锁定唯一负根 −<span class="frac"><span class="num">1 + <span class="rad"><span class="rad-sym">√</span><span class="rad-body">5</span></span></span><span class="den">4</span></span> [1]。）</div><div class="ms-mark"><span class="mk-badge mk-c">续1M+1</span></div><div class="ms-note">完整衔接拿齐 (c) 部全部 3 分</div></div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -1911,7 +2252,7 @@
           <button type="button" class="btn-tog" data-id="p25_q12" onclick="toggleSol('p25_q12')">收起解析</button>
         </div>
       </div>
-      <div class="p65-tip">🎯【65分压轴白捡 5/8 分 · 第4节】只做 (a) 配方 2 行（2分），直接跳过 (b)，拿题干印好的 8x⁴−8x²+1=0 做 (c) 求根公式 + 计算器 3 秒定减号（3分）！</div>
+      <div class="p65-tip">🎯【65分压轴白捡 5/8 分 · 第4节】做 (a) 平方差 2 行（2分），直接跳过 (b)，看下方绿色「⭐ 推荐替代官答」用二倍角 3 行拿满 (c) 3 分！</div>
 
       <div class="q-prompt">
           <p><strong>(a)</strong> 证明 1 − sin<sup>4</sup><i>θ</i> − cos<sup>4</sup><i>θ</i> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> sin<sup>2</sup> 2<i>θ</i> 。 <span class="q-mark">（2 分）</span></p>
@@ -1934,6 +2275,24 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>4 个根都算出来了，最后却随便猜取「+」还是「−」——记住对比特殊角 <strong>π/4</strong>（因为 0 &lt; π/8 &lt; π/4 ⇒ sin(π/8) &lt; √2/2）立刻 100% 稳判！
         </div>
+        <details class="alt-box alt-rec">
+          <summary><span><span class="alt-pill alt-pill-rec">⭐ 推荐替代官答</span>💡 思路拓展 · 一题多解（(a) 平方差分解 &amp; (c) 题干特许「或其他方法」二倍角满分步骤！）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">(a) 另解 · 平方差分解</span>对应 (a) 2 分（1M + 1，免背 a⁴+b⁴ 配方）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">左方 = (1 − sin<sup>2</sup><i>θ</i>)(1 + sin<sup>2</sup><i>θ</i>) − cos<sup>4</sup><i>θ</i> = cos<sup>2</sup><i>θ</i> (1 + sin<sup>2</sup><i>θ</i> − cos<sup>2</sup><i>θ</i>)</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">平方差拆 1 − sin<sup>4</sup><i>θ</i> 后提公因式 cos<sup>2</sup><i>θ</i></div></div>
+              <div class="ms-row"><div class="ms-step">= cos<sup>2</sup><i>θ</i> (2 sin<sup>2</sup><i>θ</i>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span> (2 sin <i>θ</i> cos <i>θ</i>)<sup>2</sup> = <strong><span class="frac"><span class="num">1</span><span class="den">2</span></span> sin<sup>2</sup> 2<i>θ</i></strong> = 右方。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">用 1 − cos<sup>2</sup><i>θ</i> = sin<sup>2</sup><i>θ</i> 及二倍角证毕</div></div>
+            </div>
+            <div class="alt-method-head"><span class="alt-tag">(c) 神级另解 · 二倍角直出</span>对应 (c) 3 分（1M + 1M + 1A，题干明许「或其他方法」！）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">由二倍角公式 cos 2<i>θ</i> = 1 − 2 sin<sup>2</sup><i>θ</i>，取 <i>θ</i> = <span class="frac"><span class="num">π</span><span class="den">8</span></span>：cos <span class="frac"><span class="num">π</span><span class="den">4</span></span> = 1 − 2 sin<sup>2</sup><span class="frac"><span class="num">π</span><span class="den">8</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">选用二倍角公式，直接桥接 π/4 与 π/8</div></div>
+              <div class="ms-row"><div class="ms-step"><span class="frac"><span class="num"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">2</span></span></span><span class="den">2</span></span> = 1 − 2 sin<sup>2</sup><span class="frac"><span class="num">π</span><span class="den">8</span></span> ⇒ sin<sup>2</sup><span class="frac"><span class="num">π</span><span class="den">8</span></span> = <span class="frac"><span class="num">1 − <span class="rad"><span class="rad-sym">√</span><span class="rad-body">2</span></span>/2</span><span class="den">2</span></span> = <span class="frac"><span class="num">2 − <span class="rad"><span class="rad-sym">√</span><span class="rad-body">2</span></span></span><span class="den">4</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">代入 cos(π/4) = √2/2 解出 sin<sup>2</sup>(π/8)</div></div>
+              <div class="ms-row"><div class="ms-step">∵ 0 &lt; <span class="frac"><span class="num">π</span><span class="den">8</span></span> &lt; <span class="frac"><span class="num">π</span><span class="den">2</span></span>，∴ sin <span class="frac"><span class="num">π</span><span class="den">8</span></span> &gt; 0。<br>∴ sin <span class="frac"><span class="num">π</span><span class="den">8</span></span> = <strong><span class="frac"><span class="num"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">2 − <span class="rad"><span class="rad-sym">√</span><span class="rad-body">2</span></span></span></span></span><span class="den">2</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">写明象限取正开方即拿满 3 分！免解四次方程、免排除 √(2+√2)/2！</div></div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -1953,7 +2312,7 @@
           <button type="button" class="btn-tog" data-id="p25_q14" onclick="toggleSol('p25_q14')">收起解析</button>
         </div>
       </div>
-      <div class="p65-tip">🎯【65分压轴白捡 6/11 分 · 第4节】只做 (a) 默写 tan 3θ（3分），直接跳过 (b)，拿题干印好的 5x⁴−10x²+1=0 做 (c) 求根公式 + 计算器 3 秒定减号（3分）！</div>
+      <div class="p65-tip">🎯【65分压轴白捡 6/11 分 · 第4节】做 (a) 现场拆 tan(2θ+θ)（3分），直接跳过 (b)，拿题干 5x⁴−10x²+1=0 做 (c) 求根公式 + 计算器 3 秒定减号（3分）！</div>
 
       <div class="q-prompt">
           <p><strong>(a)</strong> 证明 tan 3<i>θ</i> = <span class="frac"><span class="num">3 tan <i>θ</i> − tan<sup>3</sup><i>θ</i></span><span class="den">1 − 3 tan<sup>2</sup><i>θ</i></span></span> 。 <span class="q-mark">（3 分）</span></p>
@@ -1964,7 +2323,7 @@
 
       <div class="sol-wrap open" id="sol-p25_q14">
         <div class="sig-box">
-          <strong>🎯 一眼破题信号与核心思路：</strong>全卷最值钱的 <strong>11 分压轴</strong>，其实拆开全是送步骤分的固定流程！(a) 必背 tan 3<i>θ</i> 推导；(b)(i) 看到 tan 3<i>θ</i> tan 2<i>θ</i> = 1 立刻化 <strong>tan 3<i>θ</i> = cot 2<i>θ</i> = tan(π/2 − 2<i>θ</i>)</strong>，别忘了锐角范围内 <strong>3<i>θ</i> = π/2 − 2<i>θ</i> 或 π + (π/2 − 2<i>θ</i>)</strong> 有两个解！(c) 用 0 &lt; tan(π/10) &lt; 1 秒舍正号！
+          <strong>🎯 一眼破题信号与核心思路：</strong>全卷最值钱的 <strong>11 分压轴</strong>，其实拆开全是送步骤分的固定流程！(a) 用复角 + 二倍角现场推导 tan 3<i>θ</i>（DSE M2 不要求死背）；(b)(i) 看到 tan 3<i>θ</i> tan 2<i>θ</i> = 1 立刻化 <strong>tan 3<i>θ</i> = cot 2<i>θ</i> = tan(π/2 − 2<i>θ</i>)</strong>，别忘了锐角范围内 <strong>3<i>θ</i> = π/2 − 2<i>θ</i> 或 π + (π/2 − 2<i>θ</i>)</strong> 有两个解！(c) 用 0 &lt; tan(π/10) &lt; 1 秒舍正号！
         </div>
         <div class="ms-table">
           <div class="ms-row ms-thead">
@@ -1977,6 +2336,23 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>① (b)(i) 忘记 tan 周期为 π，只写了 5<i>θ</i> = π/2 而漏掉 3π/10；② (c) 忘记用 0 &lt; tan(π/10) &lt; 1 排除取加号的根！
         </div>
+        <details class="alt-box alt-rec">
+          <summary><span><span class="alt-pill alt-pill-rec">⭐ 推荐替代官答</span>💡 思路拓展 · 一题多解（(b)(i) 化弦得 cos 5θ = 0 防漏根满分写法 &amp; (c) 单调性定根）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">(b)(i) 另解 · 化弦复角法</span>对应 (b)(i) 3 分（1M + 1M + 1A，极防漏根！）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step"><span class="frac"><span class="num">sin 3<i>θ</i> sin 2<i>θ</i></span><span class="den">cos 3<i>θ</i> cos 2<i>θ</i></span></span> = 1 ⇒ cos 3<i>θ</i> cos 2<i>θ</i> − sin 3<i>θ</i> sin 2<i>θ</i> = 0（且 cos 3<i>θ</i> cos 2<i>θ</i> ≠ 0）</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">化切为弦、去分母移项（附分母非零条件更严谨）</div></div>
+              <div class="ms-row"><div class="ms-step">cos(3<i>θ</i> + 2<i>θ</i>) = 0 ⇒ cos 5<i>θ</i> = 0 。</div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">逆用卷头复角公式 cos(<i>A</i> + <i>B</i>)</div></div>
+              <div class="ms-row"><div class="ms-step">因 0 &lt; <i>θ</i> &lt; <span class="frac"><span class="num">π</span><span class="den">2</span></span>，得 0 &lt; 5<i>θ</i> &lt; <span class="frac"><span class="num">5π</span><span class="den">2</span></span> ⇒ 5<i>θ</i> = <span class="frac"><span class="num">π</span><span class="den">2</span></span> 或 <span class="frac"><span class="num">3π</span><span class="den">2</span></span>。<br>∴ <i>θ</i> = <strong><span class="frac"><span class="num">π</span><span class="den">10</span></span> 或 <span class="frac"><span class="num">3π</span><span class="den">10</span></span></strong>（检验均满足 cos 3<i>θ</i> cos 2<i>θ</i> ≠ 0）。</div><div class="ms-mark"><span class="mk-badge mk-a">1A</span></div><div class="ms-note">两锐角解完整无漏，完全不怕忘加 tan 周期 π！</div></div>
+            </div>
+            <div class="alt-method-head"><span class="alt-tag">(c) 末步另解 · 单调性定根</span>替换 (c) 最后 1 分定号步骤</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">由 (b)(i)(ii)，tan <span class="frac"><span class="num">π</span><span class="den">10</span></span> 与 tan <span class="frac"><span class="num">3π</span><span class="den">10</span></span> 均为该方程的正根。因 0 &lt; <span class="frac"><span class="num">π</span><span class="den">10</span></span> &lt; <span class="frac"><span class="num">3π</span><span class="den">10</span></span> &lt; <span class="frac"><span class="num">π</span><span class="den">2</span></span> 且 tan <i>x</i> 在 (0, <span class="frac"><span class="num">π</span><span class="den">2</span></span>) 严格递增，故 0 &lt; tan <span class="frac"><span class="num">π</span><span class="den">10</span></span> &lt; tan <span class="frac"><span class="num">3π</span><span class="den">10</span></span>。<br>因 <span class="rad"><span class="rad-sym">√</span><span class="rad-body">1 − <span class="frac"><span class="num">2<span class="rad"><span class="rad-sym">√</span><span class="rad-body">5</span></span></span><span class="den">5</span></span></span></span> &lt; <span class="rad"><span class="rad-sym">√</span><span class="rad-body">1 + <span class="frac"><span class="num">2<span class="rad"><span class="rad-sym">√</span><span class="rad-body">5</span></span></span><span class="den">5</span></span></span></span>，∴ tan <span class="frac"><span class="num">π</span><span class="den">10</span></span> = <strong><span class="rad"><span class="rad-sym">√</span><span class="rad-body">1 − <span class="frac"><span class="num">2<span class="rad"><span class="rad-sym">√</span><span class="rad-body">5</span></span></span><span class="den">5</span></span></span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">同时看懂两正根的几何/函数意义，严谨拿齐证明分</div></div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -2116,6 +2492,18 @@
         <div class="pit-box">
           <strong>⚠️ 高频扣分雷区：</strong>① (b)(i) 算 sin(17π/2 − 17<i>u</i>/2) 时不会减去 8π 化成 π/2 − 17<i>u</i>/2；② (b)(ii) 没想到用 (a) − (b)(i) 筛偶数项！
         </div>
+        <details class="alt-box alt-rec">
+          <summary><span><span class="alt-pill alt-pill-rec">⭐ 推荐替代官答</span>💡 思路拓展 · 一题多解（(b)(i) 换元 θ → π + θ 满分标准步骤，不换字母且符号更稳！）</span><span class="alt-toggle-hint"></span></summary>
+          <div class="alt-body">
+            <div class="alt-method-head"><span class="alt-tag">(b)(i) 另解 · 换元 π + θ</span>对应 (b)(i) 3 分（1M + 1M + 1）</div>
+            <div class="ms-table alt-table">
+              <div class="ms-row ms-thead"><div class="ms-step">HKDSE 另解标准满分步骤</div><div class="ms-mark">给分</div><div class="ms-note">得分点与思维心法</div></div>
+              <div class="ms-row"><div class="ms-step">在 (a) 部恒等式中以 π + <i>θ</i> 替换 <i>θ</i>：<br>cos(π + <i>θ</i>) + cos 2(π + <i>θ</i>) + … + cos 8(π + <i>θ</i>) = <span class="frac"><span class="num">sin[17(π + <i>θ</i>)/2] − sin[(π + <i>θ</i>)/2]</span><span class="den">2 sin[(π + <i>θ</i>)/2]</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">直接以 π + <i>θ</i> 替换 <i>θ</i>，免去引入新字母 <i>u</i></div></div>
+              <div class="ms-row"><div class="ms-step">−cos <i>θ</i> + cos 2<i>θ</i> − cos 3<i>θ</i> + … + cos 8<i>θ</i> = <span class="frac"><span class="num">cos(17<i>θ</i>/2) − cos(<i>θ</i>/2)</span><span class="den">2 cos(<i>θ</i>/2)</span></span></div><div class="ms-mark"><span class="mk-badge mk-m">1M</span></div><div class="ms-note">由 cos(<i>k</i>π + <i>kθ</i>) = (−1)<sup><i>k</i></sup> cos <i>kθ</i>，且 sin(8π + π/2 + 17<i>θ</i>/2) = cos(17<i>θ</i>/2)</div></div>
+              <div class="ms-row"><div class="ms-step">两边同乘 −1：cos <i>θ</i> − cos 2<i>θ</i> + cos 3<i>θ</i> − … − cos 8<i>θ</i> = <strong>−<span class="frac"><span class="num">cos(17<i>θ</i>/2) − cos(<i>θ</i>/2)</span><span class="den">2 cos(<i>θ</i>/2)</span></span></strong> 。</div><div class="ms-mark"><span class="mk-badge mk-c">1</span></div><div class="ms-note">乘 −1 即证毕，避开减号诱导角易错点</div></div>
+            </div>
+          </div>
+        </details>
       </div>
     </article>
     
@@ -2207,9 +2595,7 @@ function refreshProgress() {
   });
   document.getElementById("progPill").textContent = "已搞懂 " + cnt + "/29";
   let p65Cnt = 0;
-  document.querySelectorAll('.q-card[data-pass65="1"]').forEach(c => {
-    if (doneMap[c.dataset.id]) p65Cnt += 1;
-  });
+  document.querySelectorAll('.q-card[data-pass65="1"]').forEach(c => { if (doneMap[c.dataset.id]) p65Cnt += 1; });
   const p65El = document.getElementById("p65Prog");
   if (p65El) p65El.textContent = "保过 12 题进度：" + p65Cnt + " / 12";
   if (currentFilter === "undone") applyFilter("undone");
@@ -2270,14 +2656,23 @@ function jumpToQ(id) {
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+let allAltsOpen = false;
+function toggleAllAlts() {
+  allAltsOpen = !allAltsOpen;
+  document.querySelectorAll(".alt-box").forEach(d => { d.open = allAltsOpen; });
+  const btn = document.getElementById("btnToggleAlts");
+  if (btn) {
+    btn.classList.toggle("active", allAltsOpen);
+    btn.textContent = allAltsOpen ? "💡 收起全部另解（18 题）" : "💡 展开全部另解（18 题）";
+  }
+}
+
 window.addEventListener("DOMContentLoaded", () => {
   refreshProgress();
   try {
     const params = new URLSearchParams(window.location.search);
     if (params.get("mode") === "pass65" || window.location.hash === "#pass65") {
       applyFilter("pass65");
-      const qSec = document.getElementById("questions");
-      if (qSec) window.scrollTo({ top: Math.max(0, qSec.offsetTop - 68), behavior: "instant" });
     }
   } catch (e) {}
 });
