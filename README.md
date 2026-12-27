@@ -9,3 +9,5 @@
 3. `materials/puikiu-predicted-100.html` — **培僑 100 分全真押题预测卷**（1:1 复刻 14 题 + 卷头 10 条公式 + 2.5 小时倒计时 + 错题一键直达精讲）
 4. `materials/guide.html` — **牛津 M2 Ch 1–3 基础救命详解手册**（19 组手把手例题 + 15 题高频排雷快测）
 5. `materials/mock-a.html` / `mock-b.html` / `mock-c.html` — **三套 60 分钟限时模拟小测卷（A / B / C）**（附分步给分标准与错题回跳）
+
+6. `materials/calc-hacks.html` — **计算减负与计算器 3 秒验算绝招**（二项式「②÷①」消大数、不展括号铁律、0.7 弧度验算 9 分化简、红灯止损清单，全附培僑真题演示）
