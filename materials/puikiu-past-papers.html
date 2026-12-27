@@ -614,6 +614,60 @@
   }
   .cross-lnk:hover { color: #1e3a8a; }
 
+
+  .f-btn-pass65 {
+    background: #ecfdf5;
+    border: 1.5px solid #10b981;
+    color: #065f46;
+  }
+  .f-btn-pass65:hover { background: #d1fae5; }
+  .f-btn-pass65.active {
+    background: #059669;
+    border-color: #059669;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+  }
+  .pass65-banner {
+    display: none;
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 1.5px solid #10b981;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    color: #065f46;
+    font-size: 13.8px;
+  }
+  body.mode-pass65 .pass65-banner { display: block; }
+  .pass65-banner-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .pass65-banner strong.p65-ttl { font-size: 15.5px; color: #064e3b; }
+  .pass65-pill {
+    background: #059669;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .p65-tip {
+    display: none;
+    background: #ecfdf5;
+    border-left: 4px solid #059669;
+    color: #065f46;
+    font-size: 13.2px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 0 7px 7px 0;
+    margin-bottom: 10px;
+  }
+  body.mode-pass65 .p65-tip { display: block; }
+
 </style>
 </head>
 <body>
@@ -759,6 +813,7 @@
   <section class="filter-bar no-print" id="questions">
     <div class="filter-row">
       <span class="f-lbl">🔍 刷题筛选：</span>
+      <button type="button" class="f-btn f-btn-pass65" data-filter="pass65" onclick="applyFilter('pass65')">🛡️ 保过 65 分极简模式（只看核心 12 题）</button>
       <button type="button" class="f-btn active" data-filter="all" onclick="applyFilter('all')">全部 29 题（按 7 大模块）</button>
       <button type="button" class="f-btn" data-filter="2526" onclick="applyFilter('2526')">仅看 2025–26（14 题）</button>
       <button type="button" class="f-btn" data-filter="2425" onclick="applyFilter('2425')">仅看 2024–25（15 题）</button>
@@ -767,6 +822,15 @@
     <div class="mod-pills">
       <a class="m-pill" href="#sec-m1"><strong>模块 1</strong> 二项式展开、双括号配对…</a><a class="m-pill" href="#sec-m2"><strong>模块 2</strong> 代数数学归纳法 + 「…</a><a class="m-pill" href="#sec-m3"><strong>模块 3</strong> 同角恒等式化简、象限定…</a><a class="m-pill" href="#sec-m4"><strong>模块 4</strong> 和差化积 / 积化和差…</a><a class="m-pill" href="#sec-m5"><strong>模块 5</strong> 复角巧算、韦达定理与前…</a><a class="m-pill" href="#sec-m6"><strong>模块 6</strong> 特殊角精确根式值：π/…</a><a class="m-pill" href="#sec-m7"><strong>模块 7</strong> 余弦连加裂项 / 三角…</a>
     </div>
+  </section>
+
+
+  <section class="pass65-banner no-print" id="pass65Banner">
+    <div class="pass65-banner-top">
+      <strong class="p65-ttl">🛡️ 已开启「保过 65 分极简模式」—— 已帮你藏起 17 道高耗难题，只留最稳的 12 题！</strong>
+      <span class="pass65-pill" id="p65Prog">保过 12 题进度：0 / 12</span>
+    </div>
+    <div><strong>4 节高效攻克顺序：</strong>第 1 节 二项式（4 题）→ 第 2 节 分式归纳法 + 三次展开（2 题）→ 第 3 节 象限 + 9 分化简（3 题）→ 第 4 节 压轴白捡 (a)+(c) 步骤分（3 题）。<strong>把这 12 题刷透就能稳稳跨过 60–68 分留科线</strong>，之后随时点击上方「全部 29 题」冲刺高分！</div>
   </section>
 
   <!-- 全 29 题 7 大模块详解主体 -->
@@ -783,7 +847,7 @@
       </div>
       <div class="mod-cards">
         
-    <article class="q-card" id="p25_q1" data-id="p25_q1" data-year="2526" data-mod="m1" data-qno="1">
+    <article class="q-card" id="p25_q1" data-id="p25_q1" data-year="2526" data-mod="m1" data-qno="1" data-pass65="1">
       <div class="q-head">
         <div class="q-badges">
           <span class="yr-badge yr-25">2025–26 · Q1</span>
@@ -798,6 +862,7 @@
           <button type="button" class="btn-tog" data-id="p25_q1" onclick="toggleSol('p25_q1')">收起解析</button>
         </div>
       </div>
+      <div class="p65-tip">🟢【65分必拿 · 第1节二项式】套展开配对固定模板，稳拿 6–7 分！</div>
 
       <div class="q-prompt">
           <p><strong>(a)</strong> 按 <i>x</i> 的降幂序，展开 (2 − <span class="frac"><span class="num">1</span><span class="den"><i>x</i></span></span>)<sup>7</sup> 至 <span class="frac"><span class="num">1</span><span class="den"><i>x</i><sup>3</sup></span></span> 项。 <span class="q-mark">（2 分）</span></p>
@@ -824,7 +889,7 @@
     </article>
     
 
-    <article class="q-card" id="p25_q2" data-id="p25_q2" data-year="2526" data-mod="m1" data-qno="2">
+    <article class="q-card" id="p25_q2" data-id="p25_q2" data-year="2526" data-mod="m1" data-qno="2" data-pass65="1">
       <div class="q-head">
         <div class="q-badges">
           <span class="yr-badge yr-25">2025–26 · Q2</span>
@@ -839,6 +904,7 @@
           <button type="button" class="btn-tog" data-id="p25_q2" onclick="toggleSol('p25_q2')">收起解析</button>
         </div>
       </div>
+      <div class="p65-tip">🟢【65分必拿 · 第1节二项式】直接用「② ÷ ①」相除消元，3 行秒拿 5 分！</div>
 
       <div class="q-prompt">
           <p>已知 (2<i>kx</i> + 1)<sup><i>n</i></sup> = 1 − 4<i>x</i> + <span class="frac"><span class="num">20</span><span class="den">3</span></span><i>x</i><sup>2</sup> + 包含 <i>x</i> 较高幂的项，其中 <i>n</i> 是正整数，且 <i>k</i> 是常数。求 <i>k</i> 和 <i>n</i> 的值。 <span class="q-mark">（5 分）</span></p>
@@ -863,7 +929,7 @@
     </article>
     
 
-    <article class="q-card" id="p25_q5" data-id="p25_q5" data-year="2526" data-mod="m1" data-qno="5">
+    <article class="q-card" id="p25_q5" data-id="p25_q5" data-year="2526" data-mod="m1" data-qno="5" data-pass65="1">
       <div class="q-head">
         <div class="q-badges">
           <span class="yr-badge yr-25">2025–26 · Q5</span>
@@ -878,6 +944,7 @@
           <button type="button" class="btn-tog" data-id="p25_q5" onclick="toggleSol('p25_q5')">收起解析</button>
         </div>
       </div>
+      <div class="p65-tip">🟢【65分必拿 · 第1节二项式】看穿 λₖ 只是 xᵏ 的系数，组合数对称秒锁 s=4，稳拿 5 分！</div>
 
       <div class="q-prompt">
           <p>设 (2 + <span class="frac"><span class="num"><i>x</i></span><span class="den">2</span></span>)<sup>10</sup> = <span class="sig-wrap"><span class="sig-sym">∑</span><span class="sig-lim"><span class="hi">10</span><span class="lo"><i>k</i> = 0</span></span></span><i>λ</i><sub><i>k</i></sub><i>x</i><sup><i>k</i></sup> 。若 <span class="frac"><span class="num"><i>λ</i><sub><i>s</i></sub></span><span class="den"><i>λ</i><sub><i>s</i>+2</sub></span></span> = 16，求 <i>s</i> 的值。 <span class="q-mark">（5 分）</span></p>
@@ -902,7 +969,7 @@
     </article>
     
 
-    <article class="q-card" id="p24_q1" data-id="p24_q1" data-year="2425" data-mod="m1" data-qno="1">
+    <article class="q-card" id="p24_q1" data-id="p24_q1" data-year="2425" data-mod="m1" data-qno="1" data-pass65="1">
       <div class="q-head">
         <div class="q-badges">
           <span class="yr-badge yr-24">2024–25 · Q1</span>
@@ -917,6 +984,7 @@
           <button type="button" class="btn-tog" data-id="p24_q1" onclick="toggleSol('p24_q1')">收起解析</button>
         </div>
       </div>
+      <div class="p65-tip">🟢【65分必拿 · 第1节二项式】直接用「② ÷ ①」绕开 441 大数，稳拿 6 分！</div>
 
       <div class="q-prompt">
           <p>已知 (1 − <i>ax</i><sup>3</sup>)<sup><i>n</i></sup> = 1 − 21<i>x</i><sup>3</sup> + 189<i>x</i><sup>6</sup> + 包含 <i>x</i> 较高幂的项，其中 <i>n</i> 是正整数和 <i>a</i> 是非零常数。</p>
@@ -1035,7 +1103,7 @@
       </div>
       <div class="mod-cards">
         
-    <article class="q-card" id="p25_q3" data-id="p25_q3" data-year="2526" data-mod="m2" data-qno="3">
+    <article class="q-card" id="p25_q3" data-id="p25_q3" data-year="2526" data-mod="m2" data-qno="3" data-pass65="1">
       <div class="q-head">
         <div class="q-badges">
           <span class="yr-badge yr-25">2025–26 · Q3</span>
@@ -1050,6 +1118,7 @@
           <button type="button" class="btn-tog" data-id="p25_q3" onclick="toggleSol('p25_q3')">收起解析</button>
         </div>
       </div>
+      <div class="p65-tip">🟢【65分必拿 · 第2节归纳法】背死中文 4 步模板 + (b)部截断减到 7，稳拿 7 分！</div>
 
       <div class="q-prompt">
           <p><strong>(a)</strong> 利用数学归纳法，证明对于所有正整数 <i>n</i>，<span class="frac"><span class="num">1</span><span class="den">1·5</span></span> + <span class="frac"><span class="num">1</span><span class="den">5·9</span></span> + <span class="frac"><span class="num">1</span><span class="den">9·13</span></span> + … + <span class="frac"><span class="num">1</span><span class="den">(4<i>n</i> − 3)(4<i>n</i> + 1)</span></span> = <span class="frac"><span class="num"><i>n</i></span><span class="den">4<i>n</i> + 1</span></span> 。 <span class="q-mark">（5 分）</span></p>
@@ -1170,7 +1239,7 @@
       </div>
       <div class="mod-cards">
         
-    <article class="q-card" id="p25_q4" data-id="p25_q4" data-year="2526" data-mod="m3" data-qno="4">
+    <article class="q-card" id="p25_q4" data-id="p25_q4" data-year="2526" data-mod="m3" data-qno="4" data-pass65="1">
       <div class="q-head">
         <div class="q-badges">
           <span class="yr-badge yr-25">2025–26 · Q4</span>
@@ -1185,6 +1254,7 @@
           <button type="button" class="btn-tog" data-id="p25_q4" onclick="toggleSol('p25_q4')">收起解析</button>
         </div>
       </div>
+      <div class="p65-tip">🟢【65分必拿 · 第3节象限】第三象限 tan 正、sec/cosec 全负，勾股数 7-24-25 白捡 6 分！</div>
 
       <div class="q-prompt">
           <p>若 tan <i>θ</i> = <span class="frac"><span class="num">24</span><span class="den">7</span></span>，其中 π &lt; <i>θ</i> &lt; <span class="frac"><span class="num">3π</span><span class="den">2</span></span>，求下列三角比的值：</p>
@@ -1211,7 +1281,7 @@
     </article>
     
 
-    <article class="q-card" id="p25_q6" data-id="p25_q6" data-year="2526" data-mod="m3" data-qno="6">
+    <article class="q-card" id="p25_q6" data-id="p25_q6" data-year="2526" data-mod="m3" data-qno="6" data-pass65="1">
       <div class="q-head">
         <div class="q-badges">
           <span class="yr-badge yr-25">2025–26 · Q6</span>
@@ -1226,6 +1296,7 @@
           <button type="button" class="btn-tog" data-id="p25_q6" onclick="toggleSol('p25_q6')">收起解析</button>
         </div>
       </div>
+      <div class="p65-tip">🟢【65分必拿 · 第3节9分化简】暴力全转 sin/cos 通分 + 计算器存 0.7 弧度验算，稳拿 7–9 分！</div>
 
       <div class="q-prompt">
           <p>化简下列各式：</p>
@@ -1253,7 +1324,7 @@
     </article>
     
 
-    <article class="q-card" id="p24_q4" data-id="p24_q4" data-year="2425" data-mod="m3" data-qno="4">
+    <article class="q-card" id="p24_q4" data-id="p24_q4" data-year="2425" data-mod="m3" data-qno="4" data-pass65="1">
       <div class="q-head">
         <div class="q-badges">
           <span class="yr-badge yr-24">2024–25 · Q4</span>
@@ -1268,6 +1339,7 @@
           <button type="button" class="btn-tog" data-id="p24_q4" onclick="toggleSol('p24_q4')">收起解析</button>
         </div>
       </div>
+      <div class="p65-tip">🟢【65分必拿 · 第3节9分化简】同样暴力转 sin/cos 通分，练熟这一招直接吃下 9 分大块！</div>
 
       <div class="q-prompt">
           <p>化简下列各式：</p>
@@ -1605,7 +1677,7 @@
       </div>
       <div class="mod-cards">
         
-    <article class="q-card" id="p25_q10" data-id="p25_q10" data-year="2526" data-mod="m5" data-qno="10">
+    <article class="q-card" id="p25_q10" data-id="p25_q10" data-year="2526" data-mod="m5" data-qno="10" data-pass65="1">
       <div class="q-head">
         <div class="q-badges">
           <span class="yr-badge yr-25">2025–26 · Q10</span>
@@ -1620,6 +1692,7 @@
           <button type="button" class="btn-tog" data-id="p25_q10" onclick="toggleSol('p25_q10')">收起解析</button>
         </div>
       </div>
+      <div class="p65-tip">🟢【65分必拿 · 第2节送分大题】纯初中三次展开 + 解 cos x = −√3/2，白捡 6 分！</div>
 
       <div class="q-prompt">
           <p><strong>(a)</strong> 展开 (2 + <span class="rad"><span class="rad-sym">√</span><span class="rad-body">3</span></span><i>y</i>)<sup>3</sup> 。 <span class="q-mark">（2 分）</span></p>
@@ -1740,7 +1813,7 @@
       </div>
       <div class="mod-cards">
         
-    <article class="q-card" id="p25_q11" data-id="p25_q11" data-year="2526" data-mod="m6" data-qno="11">
+    <article class="q-card" id="p25_q11" data-id="p25_q11" data-year="2526" data-mod="m6" data-qno="11" data-pass65="1">
       <div class="q-head">
         <div class="q-badges">
           <span class="yr-badge yr-25">2025–26 · Q11</span>
@@ -1755,6 +1828,7 @@
           <button type="button" class="btn-tog" data-id="p25_q11" onclick="toggleSol('p25_q11')">收起解析</button>
         </div>
       </div>
+      <div class="p65-tip">🎯【65分压轴白捡 4/7 分 · 第4节】先只攻 (a) 代入 π/5（1分）+ (b) 默写 sin 3θ 推导（3分）；(c) 部以后再攻！</div>
 
       <div class="q-prompt">
           <p><strong>(a)</strong> 证明 <span class="frac"><span class="num">π</span><span class="den">5</span></span> 为方程 sin 3<i>θ</i> = sin 2<i>θ</i> 的根。 <span class="q-mark">（1 分）</span></p>
@@ -1822,7 +1896,7 @@
     </article>
     
 
-    <article class="q-card" id="p25_q12" data-id="p25_q12" data-year="2526" data-mod="m6" data-qno="12">
+    <article class="q-card" id="p25_q12" data-id="p25_q12" data-year="2526" data-mod="m6" data-qno="12" data-pass65="1">
       <div class="q-head">
         <div class="q-badges">
           <span class="yr-badge yr-25">2025–26 · Q12</span>
@@ -1837,6 +1911,7 @@
           <button type="button" class="btn-tog" data-id="p25_q12" onclick="toggleSol('p25_q12')">收起解析</button>
         </div>
       </div>
+      <div class="p65-tip">🎯【65分压轴白捡 5/8 分 · 第4节】只做 (a) 配方 2 行（2分），直接跳过 (b)，拿题干印好的 8x⁴−8x²+1=0 做 (c) 求根公式 + 计算器 3 秒定减号（3分）！</div>
 
       <div class="q-prompt">
           <p><strong>(a)</strong> 证明 1 − sin<sup>4</sup><i>θ</i> − cos<sup>4</sup><i>θ</i> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> sin<sup>2</sup> 2<i>θ</i> 。 <span class="q-mark">（2 分）</span></p>
@@ -1863,7 +1938,7 @@
     </article>
     
 
-    <article class="q-card" id="p25_q14" data-id="p25_q14" data-year="2526" data-mod="m6" data-qno="14">
+    <article class="q-card" id="p25_q14" data-id="p25_q14" data-year="2526" data-mod="m6" data-qno="14" data-pass65="1">
       <div class="q-head">
         <div class="q-badges">
           <span class="yr-badge yr-25">2025–26 · Q14</span>
@@ -1878,6 +1953,7 @@
           <button type="button" class="btn-tog" data-id="p25_q14" onclick="toggleSol('p25_q14')">收起解析</button>
         </div>
       </div>
+      <div class="p65-tip">🎯【65分压轴白捡 6/11 分 · 第4节】只做 (a) 默写 tan 3θ（3分），直接跳过 (b)，拿题干印好的 5x⁴−10x²+1=0 做 (c) 求根公式 + 计算器 3 秒定减号（3分）！</div>
 
       <div class="q-prompt">
           <p><strong>(a)</strong> 证明 tan 3<i>θ</i> = <span class="frac"><span class="num">3 tan <i>θ</i> − tan<sup>3</sup><i>θ</i></span><span class="den">1 − 3 tan<sup>2</sup><i>θ</i></span></span> 。 <span class="q-mark">（3 分）</span></p>
@@ -2130,6 +2206,12 @@ function refreshProgress() {
     if (chk) chk.checked = isDone;
   });
   document.getElementById("progPill").textContent = "已搞懂 " + cnt + "/29";
+  let p65Cnt = 0;
+  document.querySelectorAll('.q-card[data-pass65="1"]').forEach(c => {
+    if (doneMap[c.dataset.id]) p65Cnt += 1;
+  });
+  const p65El = document.getElementById("p65Prog");
+  if (p65El) p65El.textContent = "保过 12 题进度：" + p65Cnt + " / 12";
   if (currentFilter === "undone") applyFilter("undone");
 }
 
@@ -2160,6 +2242,7 @@ function setGlobalSol(openAll) {
 
 function applyFilter(mode) {
   currentFilter = mode;
+  document.body.classList.toggle("mode-pass65", mode === "pass65");
   const doneMap = loadDone();
   document.querySelectorAll(".f-btn").forEach(b => {
     b.classList.toggle("active", b.dataset.filter === mode);
@@ -2172,6 +2255,7 @@ function applyFilter(mode) {
       let show = true;
       if (mode === "2526") show = (yr === "2526");
       else if (mode === "2425") show = (yr === "2425");
+      else if (mode === "pass65") show = (card.dataset.pass65 === "1");
       else if (mode === "undone") show = !doneMap[id];
       card.classList.toggle("hidden", !show);
       if (show) visibleInSec += 1;
@@ -2188,6 +2272,14 @@ function jumpToQ(id) {
 
 window.addEventListener("DOMContentLoaded", () => {
   refreshProgress();
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("mode") === "pass65" || window.location.hash === "#pass65") {
+      applyFilter("pass65");
+      const qSec = document.getElementById("questions");
+      if (qSec) window.scrollTo({ top: Math.max(0, qSec.offsetTop - 68), behavior: "instant" });
+    }
+  } catch (e) {}
 });
 </script>
 </body>
