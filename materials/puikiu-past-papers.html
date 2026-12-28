@@ -377,8 +377,111 @@
     border-color: #6ee7b7;
     background: linear-gradient(180deg, #f8fffb 0%, #ffffff 24%);
   }
+  .q-card.is-understood {
+    border-color: #93c5fd;
+    background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 22%);
+  }
+  .q-card.is-mistake {
+    border-color: #fda4af;
+    background: linear-gradient(180deg, #fff5f6 0%, #ffffff 24%);
+  }
   .q-card.hidden { display: none; }
   .mod-section.hidden { display: none; }
+
+  /* 3-State Mastery Pill Bar */
+  .state-grp {
+    display: inline-flex;
+    align-items: center;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .st-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 11.8px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .14s;
+  }
+  .st-btn:hover { background: #e2e8f0; color: var(--navy); }
+  .st-btn.st-understood.active { background: #2563eb; color: #fff; }
+  .st-btn.st-mastered.active { background: #059669; color: #fff; }
+  .st-btn.st-mistake.active { background: #e11d48; color: #fff; }
+
+  /* Mistake Reason & 1-Line Note Bar */
+  .mistake-bar {
+    display: none;
+    margin: -2px 0 11px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12.6px;
+    color: #9f1239;
+  }
+  .mistake-bar.show { display: flex; }
+  .mistake-bar select {
+    border: 1px solid #fda4af;
+    background: #fff;
+    color: #9f1239;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: inherit;
+  }
+  .mistake-bar input[type="text"] {
+    flex: 1;
+    min-width: 180px;
+    border: 1px solid #fda4af;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-size: 12.5px;
+    font-family: inherit;
+  }
+  .mistake-bar input[type="text"]:focus {
+    outline: none;
+    border-color: #e11d48;
+  }
+  .f-btn-warn {
+    border-color: #fda4af;
+    background: #fff1f2;
+    color: #be123c;
+  }
+  .f-btn-warn.active { background: #e11d48; border-color: #e11d48; color: #fff; }
+  .f-btn-blue {
+    border-color: #93c5fd;
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+  .f-btn-blue.active { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+  .btn-print-blank {
+    border: 1.5px solid #0f766e;
+    background: #0f766e;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 12.4px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-print-blank:hover { background: #115e59; }
+
+  /* Printable Blank Worksheet Elements (hidden on screen) */
+  .print-sheet-header, .print-workbox { display: none; }
 
   .q-head {
     display: flex;
@@ -676,9 +779,79 @@
   }
   @media print {
     body { background: #fff; padding-top: 0; font-size: 13px; }
-    .topbar, .no-print, .filter-bar { display: none !important; }
+    .topbar, .no-print, .filter-bar, .mistake-bar { display: none !important; }
     .sol-wrap { display: block !important; }
     .q-card { break-inside: avoid; box-shadow: none; }
+
+    /* Blank Handwritten Practice Sheet Mode */
+    body.print-blank-sheet { font-size: 12.5px; }
+    body.print-blank-sheet .hero,
+    body.print-blank-sheet .intel-grid,
+    body.print-blank-sheet #dna,
+    body.print-blank-sheet #matrix,
+    body.print-blank-sheet #secrets,
+    body.print-blank-sheet .mod-banner,
+    body.print-blank-sheet .sol-wrap,
+    body.print-blank-sheet .alt-box { display: none !important; }
+    body.print-blank-sheet .print-sheet-header {
+      display: block !important;
+      border: 2px solid #0f2544;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    body.print-blank-sheet .print-sheet-header h2 {
+      margin: 0 0 4px; font-size: 17px; color: #0f2544;
+    }
+    body.print-blank-sheet .print-sheet-meta {
+      font-size: 12px; color: #334155; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    body.print-blank-sheet .print-sheet-rules {
+      margin-top: 6px; padding-top: 5px; border-top: 1px dashed #94a3b8; font-size: 11.5px; color: #0f2544; font-weight: 700;
+    }
+    body.print-blank-sheet .q-card {
+      border: 1.2px solid #94a3b8;
+      padding: 10px 13px 10px;
+      margin-bottom: 12px;
+      background: #fff !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    body.print-blank-sheet .q-prompt {
+      background: #fff; border: none; padding: 4px 2px 6px; margin-bottom: 4px; font-size: 13px;
+    }
+    body.print-blank-sheet .p65-tip {
+      display: block !important;
+      background: #f8fafc; border-left: 3px solid #0f2544; color: #0f2544;
+      font-size: 11.5px; padding: 4px 8px; margin-bottom: 6px;
+    }
+    body.print-blank-sheet .print-workbox {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 175px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 10px;
+      background: repeating-linear-gradient(
+        to bottom,
+        #ffffff 0px,
+        #ffffff 23px,
+        #e2e8f0 23px,
+        #e2e8f0 24px
+      );
+    }
+    body.print-blank-sheet .print-workbox.tall { min-height: 225px; }
+    body.print-blank-sheet .pw-top {
+      font-size: 11px; color: #64748b; background: rgba(255,255,255,0.85);
+      align-self: flex-start; padding: 0 4px;
+    }
+    body.print-blank-sheet .pw-foot {
+      font-size: 11px; color: #334155; background: rgba(255,255,255,0.92);
+      border-top: 1px dashed #94a3b8; padding-top: 4px; margin-top: auto;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+    }
   }
 
   .hub-back-btn {
@@ -803,12 +976,13 @@
       <a class="nav-lnk" href="#matrix">两年对照</a>
       <a class="nav-lnk" href="#questions">29题精讲</a>
       <a class="nav-lnk" href="#secrets">防坑秘籍</a>
+      <a class="nav-lnk" href="cheatsheet.html">📄 1页速记卡</a>
       <div class="mode-grp">
         <button type="button" class="m-btn active" id="btnAllOpen" onclick="setGlobalSol(true)">📖 精读全展</button>
         <button type="button" class="m-btn" id="btnAllHide" onclick="setGlobalSol(false)">✍️ 遮解自测</button>
       </div>
-      <span class="prog-pill" id="progPill">已搞懂 0/29</span>
-      <button type="button" class="btn-print" onclick="window.print()">🖨️ 打印</button>
+      <span class="prog-pill" id="progPill">闭卷写对 0/29</span>
+      <button type="button" class="btn-print" onclick="window.print()" title="打印当前精讲版">🖨️ 打印</button>
     </nav>
   </div>
 </header>
@@ -928,17 +1102,31 @@
     </table>
   </section>
 
+  <div class="print-sheet-header" id="printSheetHeader">
+    <h2 id="printSheetTitle">✍️ 培僑中學 S4 M2 · 核心 12 题闭卷手写练习卷（留科保过 65 分专项）</h2>
+    <div class="print-sheet-meta">
+      <span>姓名：______________ &nbsp;&nbsp;日期：____ / ____ &nbsp;&nbsp;用时：______ 分钟</span>
+      <span>目标：合上解析独立算对，每题写完顺手计算器 3 秒验算</span>
+    </div>
+    <div class="print-sheet-rules">
+      📌 动笔三铁律：① 二项式联立先做「② ÷ ①」消大数 &nbsp;② 保留括号，展开 n(n−1) 必画弯箭头防漏乘 &nbsp;③ 每行只做一件事，见怪根/怪小数立刻停笔回查上 2 行！
+    </div>
+  </div>
+
   <!-- 筛选与模块导航 -->
   <div id="pass65" style="scroll-margin-top:68px;"></div>
   <section class="filter-bar no-print" id="questions">
     <div class="filter-row">
       <span class="f-lbl">🔍 刷题筛选：</span>
-      <button type="button" class="f-btn f-btn-pass65" data-filter="pass65" onclick="applyFilter('pass65')">🛡️ 保过 65 分极简模式（只看核心 12 题）</button>
-      <button type="button" class="f-btn active" data-filter="all" onclick="applyFilter('all')">全部 29 题（按 7 大模块）</button>
-      <button type="button" class="f-btn" data-filter="2526" onclick="applyFilter('2526')">仅看 2025–26（14 题）</button>
-      <button type="button" class="f-btn" data-filter="2425" onclick="applyFilter('2425')">仅看 2024–25（15 题）</button>
-      <button type="button" class="f-btn" data-filter="undone" onclick="applyFilter('undone')">⭐ 仅看尚未搞懂</button>
+      <button type="button" class="f-btn f-btn-pass65" data-filter="pass65" onclick="applyFilter('pass65')">🛡️ 保过 65 分极简模式（核心 12 题）</button>
+      <button type="button" class="f-btn active" data-filter="all" onclick="applyFilter('all')">全部 29 题</button>
+      <button type="button" class="f-btn" data-filter="2526" onclick="applyFilter('2526')">2025–26（14题）</button>
+      <button type="button" class="f-btn" data-filter="2425" onclick="applyFilter('2425')">2024–25（15题）</button>
+      <button type="button" class="f-btn f-btn-blue" data-filter="rewrite" onclick="applyFilter('rewrite')" id="btnFilterRewrite">👀 看懂待重写 (0)</button>
+      <button type="button" class="f-btn f-btn-warn" data-filter="mistake" onclick="applyFilter('mistake')" id="btnFilterMistake">⚠️ 错题复盘 (0)</button>
+      <button type="button" class="f-btn" data-filter="undone" onclick="applyFilter('undone')">⭐ 尚未写对</button>
       <button type="button" class="f-btn f-btn-alt" id="btnToggleAlts" onclick="toggleAllAlts()">💡 展开全部另解（18 题）</button>
+      <button type="button" class="btn-print-blank" onclick="printBlankSheet('current')" title="把当前筛选出的题目打印成带答题留白的 A4 空白卷">📝 打印当前为空白练习卷</button>
     </div>
     <div class="mod-pills">
       <a class="m-pill" href="#sec-m1"><strong>模块 1</strong> 二项式展开、双括号配对…</a><a class="m-pill" href="#sec-m2"><strong>模块 2</strong> 代数数学归纳法 + 「…</a><a class="m-pill" href="#sec-m3"><strong>模块 3</strong> 同角恒等式化简、象限定…</a><a class="m-pill" href="#sec-m4"><strong>模块 4</strong> 和差化积 / 积化和差…</a><a class="m-pill" href="#sec-m5"><strong>模块 5</strong> 复角巧算、韦达定理与前…</a><a class="m-pill" href="#sec-m6"><strong>模块 6</strong> 特殊角精确根式值：π/…</a><a class="m-pill" href="#sec-m7"><strong>模块 7</strong> 余弦连加裂项 / 三角…</a>
@@ -949,9 +1137,12 @@
   <section class="pass65-banner no-print" id="pass65Banner">
     <div class="pass65-banner-top">
       <strong class="p65-ttl">🛡️ 已开启「保过 65 分极简模式」—— 已帮你藏起 17 道高耗难题，只留最稳的 12 题！</strong>
-      <span class="pass65-pill" id="p65Prog">保过 12 题进度：0 / 12</span>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="pass65-pill" id="p65Prog">保过 12 题：闭卷写对 0 / 12</span>
+        <button type="button" class="btn-print-blank" onclick="printBlankSheet('pass65')">🖨️ 打印 A4 空白核心 12 题练习卷</button>
+      </div>
     </div>
-    <div><strong>4 节高效攻克顺序：</strong>第 1 节 二项式（4 题）→ 第 2 节 分式归纳法 + 三次展开（2 题）→ 第 3 节 象限 + 9 分化简（3 题）→ 第 4 节 压轴白捡 (a)+(c) 步骤分（3 题）。遇到带 <strong>「⭐ 推荐替代官答」</strong> 绿卡的题目，直接学另解更省力！</div>
+    <div><strong>4 节高效攻克顺序：</strong>第 1 节 二项式（4 题）→ 第 2 节 分式归纳法 + 三次展开（2 题）→ 第 3 节 象限 + 9 分化简（3 题）→ 第 4 节 压轴白捡 (a)+(c) 步骤分（3 题）。每题先点 <strong>「👀 看懂」</strong>，24 小时内合上解析独立算对再点 <strong>「✍️ 写对」</strong>！</div>
   </section>
 
   <!-- 全 29 题 7 大模块详解主体 -->
@@ -2569,44 +2760,144 @@
 
 <script>
 const STORE_KEY = "puikiu_m2_29qs_mastery_v1";
+const NOTES_KEY = "puikiu_m2_29qs_notes_v1";
+const MISTAKE_TAGS = ["漏乘/符号错", "大数算错/没用②÷①", "公式背错/象限错", "忘舍增根/漏根", "归纳法步骤漏写", "思路卡住"];
 let currentFilter = "all";
 
-function loadDone() {
+function loadStates() {
   try {
-    return JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+    const out = {};
+    Object.keys(raw).forEach(k => {
+      if (raw[k] === true || raw[k] === "mastered") out[k] = "mastered";
+      else if (raw[k] === "understood" || raw[k] === "mistake") out[k] = raw[k];
+    });
+    return out;
   } catch (e) {
     return {};
   }
 }
-function saveDone(obj) {
+function saveStates(obj) {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(obj)); } catch (e) {}
+}
+function loadNotes() {
+  try { return JSON.parse(localStorage.getItem(NOTES_KEY) || "{}"); } catch (e) { return {}; }
+}
+function saveNotes(obj) {
+  try { localStorage.setItem(NOTES_KEY, JSON.stringify(obj)); } catch (e) {}
+}
+
+function initEnhancedCards() {
+  document.querySelectorAll(".q-card").forEach(card => {
+    const id = card.dataset.id;
+    const ctrls = card.querySelector(".q-ctrls");
+    const oldChk = ctrls ? ctrls.querySelector(".master-chk") : null;
+    if (oldChk) {
+      const grp = document.createElement("div");
+      grp.className = "state-grp";
+      grp.innerHTML =
+        '<button type="button" class="st-btn st-understood" data-id="' + id + '" data-st="understood" onclick="setQState(\'' + id + '\',\'understood\')" title="课堂/看解析听懂了，记得24h内闭卷重写">👀 看懂</button>' +
+        '<button type="button" class="st-btn st-mastered" data-id="' + id + '" data-st="mastered" onclick="setQState(\'' + id + '\',\'mastered\')" title="已合上解析独立写对！">✍️ 写对</button>' +
+        '<button type="button" class="st-btn st-mistake" data-id="' + id + '" data-st="mistake" onclick="setQState(\'' + id + '\',\'mistake\')" title="算错或卡住，加入考前错题复盘">⚠️ 错题</button>';
+      oldChk.replaceWith(grp);
+    }
+
+    if (!card.querySelector(".mistake-bar")) {
+      const bar = document.createElement("div");
+      bar.className = "mistake-bar no-print";
+      bar.id = "mbar-" + id;
+      const opts = MISTAKE_TAGS.map(t => '<option value="' + t + '">' + t + '</option>').join("");
+      bar.innerHTML =
+        '<strong>⚠️ 错因记录：</strong>' +
+        '<select data-id="' + id + '" onchange="updateNote(\'' + id + '\')">' +
+        '<option value="">选择主要错因…</option>' + opts +
+        '</select>' +
+        '<input type="text" data-id="' + id + '" placeholder="一句话记坑点（如：把 n(n−1) 错展成 n²−1 / 忘舍 x=π）" oninput="updateNote(\'' + id + '\')">';
+      const prompt = card.querySelector(".q-prompt");
+      if (prompt) prompt.insertAdjacentElement("beforebegin", bar);
+    }
+
+    if (!card.querySelector(".print-workbox")) {
+      const mkTxt = (card.querySelector(".mk-pill") ? card.querySelector(".mk-pill").textContent : "") || "";
+      const mkNum = parseInt(mkTxt.replace(/[^\d]/g, ""), 10) || 6;
+      const wb = document.createElement("div");
+      wb.className = "print-workbox" + (mkNum >= 8 ? " tall" : "");
+      wb.innerHTML =
+        '<div class="pw-top">✍️ 闭卷作答区（保留括号 · 展开画弯箭头 · 竖排对齐）：</div>' +
+        '<div class="pw-foot"><span>自检：□ 闭卷一次写对 &nbsp;&nbsp;□ 漏乘/正负号错 &nbsp;&nbsp;□ 触发红灯已回查</span><span>计算器验算：□ 已验（nCr / 0.7弧度 / 增根）</span></div>';
+      const prompt = card.querySelector(".q-prompt");
+      if (prompt) prompt.insertAdjacentElement("afterend", wb);
+    }
+  });
 }
 
 function refreshProgress() {
-  const doneMap = loadDone();
-  let cnt = 0;
+  const stMap = loadStates();
+  const noteMap = loadNotes();
+  let masteredCnt = 0, understoodCnt = 0, mistakeCnt = 0;
+  let p65Mastered = 0, p65Understood = 0, p65Mistake = 0;
+
   document.querySelectorAll(".q-card").forEach(card => {
     const id = card.dataset.id;
-    const isDone = !!doneMap[id];
-    if (isDone) cnt += 1;
-    card.classList.toggle("is-done", isDone);
-    const chk = card.querySelector(".chk-done");
-    if (chk) chk.checked = isDone;
+    const st = stMap[id] || "none";
+    const isP65 = (card.dataset.pass65 === "1");
+    if (st === "mastered") { masteredCnt += 1; if (isP65) p65Mastered += 1; }
+    else if (st === "understood") { understoodCnt += 1; if (isP65) p65Understood += 1; }
+    else if (st === "mistake") { mistakeCnt += 1; if (isP65) p65Mistake += 1; }
+
+    card.classList.toggle("is-done", st === "mastered");
+    card.classList.toggle("is-understood", st === "understood");
+    card.classList.toggle("is-mistake", st === "mistake");
+
+    card.querySelectorAll(".st-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.st === st);
+    });
+
+    const mbar = document.getElementById("mbar-" + id);
+    if (mbar) {
+      const nObj = noteMap[id] || {};
+      const showBar = (st === "mistake") || !!(nObj.tag || nObj.text);
+      mbar.classList.toggle("show", showBar);
+      const sel = mbar.querySelector("select");
+      const inp = mbar.querySelector("input");
+      if (sel && sel.value !== (nObj.tag || "")) sel.value = nObj.tag || "";
+      if (inp && document.activeElement !== inp && inp.value !== (nObj.text || "")) inp.value = nObj.text || "";
+    }
   });
-  document.getElementById("progPill").textContent = "已搞懂 " + cnt + "/29";
-  let p65Cnt = 0;
-  document.querySelectorAll('.q-card[data-pass65="1"]').forEach(c => { if (doneMap[c.dataset.id]) p65Cnt += 1; });
+
+  const progEl = document.getElementById("progPill");
+  if (progEl) progEl.textContent = "闭卷写对 " + masteredCnt + "/29";
   const p65El = document.getElementById("p65Prog");
-  if (p65El) p65El.textContent = "保过 12 题进度：" + p65Cnt + " / 12";
-  if (currentFilter === "undone") applyFilter("undone");
+  if (p65El) {
+    p65El.textContent = "保过 12 题：写对 " + p65Mastered + "/12 · 看懂 " + p65Understood + " · 错题 " + p65Mistake;
+  }
+  const btnRw = document.getElementById("btnFilterRewrite");
+  if (btnRw) btnRw.textContent = "👀 看懂待重写 (" + understoodCnt + ")";
+  const btnMs = document.getElementById("btnFilterMistake");
+  if (btnMs) btnMs.textContent = "⚠️ 错题复盘 (" + mistakeCnt + ")";
+
+  if (["undone", "rewrite", "mistake"].includes(currentFilter)) {
+    applyFilter(currentFilter);
+  }
 }
 
-function toggleDone(id) {
-  const doneMap = loadDone();
-  const chk = document.querySelector('.chk-done[data-id="' + id + '"]');
-  doneMap[id] = chk ? chk.checked : !doneMap[id];
-  saveDone(doneMap);
+function setQState(id, nextState) {
+  const stMap = loadStates();
+  if (stMap[id] === nextState) delete stMap[id];
+  else stMap[id] = nextState;
+  saveStates(stMap);
   refreshProgress();
+}
+
+function updateNote(id) {
+  const mbar = document.getElementById("mbar-" + id);
+  if (!mbar) return;
+  const tag = (mbar.querySelector("select") ? mbar.querySelector("select").value : "").trim();
+  const text = (mbar.querySelector("input") ? mbar.querySelector("input").value : "").trim();
+  const noteMap = loadNotes();
+  if (!tag && !text) delete noteMap[id];
+  else noteMap[id] = { tag, text };
+  saveNotes(noteMap);
 }
 
 function toggleSol(id) {
@@ -2629,7 +2920,7 @@ function setGlobalSol(openAll) {
 function applyFilter(mode) {
   currentFilter = mode;
   document.body.classList.toggle("mode-pass65", mode === "pass65");
-  const doneMap = loadDone();
+  const stMap = loadStates();
   document.querySelectorAll(".f-btn").forEach(b => {
     b.classList.toggle("active", b.dataset.filter === mode);
   });
@@ -2638,17 +2929,53 @@ function applyFilter(mode) {
     sec.querySelectorAll(".q-card").forEach(card => {
       const yr = card.dataset.year;
       const id = card.dataset.id;
+      const st = stMap[id] || "none";
       let show = true;
       if (mode === "2526") show = (yr === "2526");
       else if (mode === "2425") show = (yr === "2425");
       else if (mode === "pass65") show = (card.dataset.pass65 === "1");
-      else if (mode === "undone") show = !doneMap[id];
+      else if (mode === "rewrite") show = (st === "understood");
+      else if (mode === "mistake") show = (st === "mistake");
+      else if (mode === "undone") show = (st !== "mastered");
       card.classList.toggle("hidden", !show);
       if (show) visibleInSec += 1;
     });
     sec.classList.toggle("hidden", visibleInSec === 0);
   });
 }
+
+let prevFilterBeforePrint = null;
+function printBlankSheet(scope) {
+  prevFilterBeforePrint = currentFilter;
+  const titleEl = document.getElementById("printSheetTitle");
+  if (scope === "pass65") {
+    applyFilter("pass65");
+    if (titleEl) titleEl.textContent = "✍️ 培僑中學 S4 M2 · 核心 12 题闭卷手写练习卷（留科保过 65 分专项）";
+  } else {
+    const names = {
+      pass65: "核心 12 题闭卷手写练习卷（保过 65 分）",
+      all: "两年真题全 29 题闭卷手写练习卷",
+      "2526": "2025–26 年度 14 题闭卷手写练习卷",
+      "2425": "2024–25 年度 15 题闭卷手写练习卷",
+      rewrite: "「看懂待重写」专属闭卷强化卷",
+      mistake: "「考前错题复盘」专属重做卷",
+      undone: "「尚未闭卷写对」专属强化卷"
+    };
+    if (titleEl) titleEl.textContent = "✍️ 培僑中學 S4 M2 · " + (names[currentFilter] || "闭卷手写练习卷");
+  }
+  document.body.classList.add("print-blank-sheet");
+  window.print();
+}
+
+window.addEventListener("afterprint", () => {
+  if (document.body.classList.contains("print-blank-sheet")) {
+    document.body.classList.remove("print-blank-sheet");
+    if (prevFilterBeforePrint !== null) {
+      applyFilter(prevFilterBeforePrint);
+      prevFilterBeforePrint = null;
+    }
+  }
+});
 
 function jumpToQ(id) {
   if (currentFilter !== "all") applyFilter("all");
@@ -2668,11 +2995,16 @@ function toggleAllAlts() {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
+  initEnhancedCards();
   refreshProgress();
   try {
     const params = new URLSearchParams(window.location.search);
     if (params.get("mode") === "pass65" || window.location.hash === "#pass65") {
       applyFilter("pass65");
+    } else if (params.get("mode") === "mistake") {
+      applyFilter("mistake");
+    } else if (params.get("mode") === "rewrite") {
+      applyFilter("rewrite");
     }
   } catch (e) {}
 });

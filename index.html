@@ -309,46 +309,14 @@
   }
 
   @media (max-width: 820px) {
-    .plan-tabs, .sym-grid, .vault-body { grid-template-columns: 1fr; }
-  }
-
-  .hack-callout {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-    border: 1.5px solid #f59e0b;
-    border-radius: 13px;
-    padding: 15px 20px;
-    margin-bottom: 20px;
-    text-decoration: none;
-    color: #78350f;
-    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.12);
-    transition: transform .15s, box-shadow .15s;
-  }
-  .hack-callout:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.2);
-  }
-  .hc-left strong { display: block; font-size: 16px; color: #92400e; margin-bottom: 3px; }
-  .hc-left span { font-size: 13.5px; color: #78350f; }
-  .hc-btn {
-    background: #d97706;
-    color: #fff;
-    font-weight: 800;
-    font-size: 13.5px;
-    padding: 9px 16px;
-    border-radius: 9px;
-    white-space: nowrap;
+    .plan-tabs, .sym-grid, .vault-body, .sync-grid { grid-template-columns: 1fr; }
   }
 
   .fast-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-bottom: 20px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-bottom: 18px;
   }
   .fast-card {
     display: flex;
@@ -356,7 +324,7 @@
     justify-content: space-between;
     gap: 10px;
     border-radius: 13px;
-    padding: 16px 18px;
+    padding: 15px 17px;
     text-decoration: none;
     transition: transform .15s, box-shadow .15s;
   }
@@ -375,21 +343,120 @@
     box-shadow: 0 4px 14px rgba(245, 158, 11, 0.14);
   }
   .fc-amber:hover { box-shadow: 0 8px 20px rgba(245, 158, 11, 0.22); }
-  .fc-title { font-weight: 800; font-size: 15.5px; margin-bottom: 3px; }
+  .fc-blue {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border: 1.5px solid #3b82f6;
+    color: #1e3a8a;
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.14);
+  }
+  .fc-blue:hover { box-shadow: 0 8px 20px rgba(59, 130, 246, 0.22); }
+  .fc-title { font-weight: 800; font-size: 15px; margin-bottom: 3px; }
   .fc-green .fc-title { color: #064e3b; }
   .fc-amber .fc-title { color: #92400e; }
-  .fc-desc { font-size: 13px; line-height: 1.55; }
+  .fc-blue .fc-title { color: #1e3a8a; }
+  .fc-desc { font-size: 12.8px; line-height: 1.52; }
   .fc-cta {
     align-self: flex-start;
     font-weight: 800;
-    font-size: 12.8px;
-    padding: 6px 13px;
+    font-size: 12.5px;
+    padding: 6px 12px;
     border-radius: 8px;
     color: #fff;
   }
   .fc-green .fc-cta { background: #059669; }
   .fc-amber .fc-cta { background: #d97706; }
-  @media (max-width: 820px) { .fast-grid { grid-template-columns: 1fr; } }
+  .fc-blue .fc-cta { background: #1d4ed8; }
+  @media (max-width: 900px) { .fast-grid { grid-template-columns: 1fr; } }
+
+  /* Live Cross-Page Sync Panel */
+  .sync-panel {
+    background: var(--card);
+    border: 1.5px solid #bfdbfe;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.06);
+  }
+  .sync-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .sync-head h2 { margin: 0; font-size: 16.5px; color: var(--navy); }
+  .btn-report {
+    border: none;
+    background: linear-gradient(135deg, #0f2544 0%, #1d4ed8 100%);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(29, 78, 216, 0.22);
+    transition: transform .14s;
+  }
+  .btn-report:hover { transform: translateY(-1px); }
+  .sync-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .sync-kpi {
+    background: #f8fafc;
+    border: 1px solid #dbe3ee;
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: border-color .15s, background .15s;
+  }
+  .sync-kpi:hover { border-color: #60a5fa; background: #eff6ff; }
+  .sk-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .sk-val { font-size: 18px; font-weight: 800; color: var(--navy); }
+  .sk-sub { font-size: 11.8px; color: #475569; }
+  .report-box {
+    display: none;
+    margin-top: 12px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  .report-box.show { display: block; }
+  .report-box textarea {
+    width: 100%;
+    height: 145px;
+    font-family: "Microsoft YaHei", Consolas, monospace;
+    font-size: 12.5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px;
+    color: var(--ink);
+    resize: vertical;
+  }
+  .report-msg {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--emerald);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .report-close {
+    border: none; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; font-size: 12px;
+  }
+  @media print {
+    body { background: #fff; font-size: 12.5px; }
+    .pomo-pill, .btn-report, .foot-reset, .report-box { display: none !important; }
+    .m-card, .sync-panel, .plan-box { box-shadow: none; break-inside: avoid; }
+  }
 
 </style>
 </head>
@@ -419,18 +486,62 @@
   <section class="fast-grid">
     <a class="fast-card fc-green" href="materials/puikiu-past-papers.html#pass65">
       <div>
-        <div class="fc-title">🛡️ 先开「保过 65 分极简模式」（核心 12 题 + 18 题一题多解！）</div>
-        <div class="fc-desc">时间紧千万别硬啃全 29 题！一键隐藏高耗难题，专注 4 节专项保底块 + 压轴 (a)(c) 白捡分，更附 12 处比官答更易懂的绿色「⭐ 推荐替代官答」！</div>
+        <div class="fc-title">🛡️ 保过 65 分极简模式（核心 12 题）</div>
+        <div class="fc-desc">一键隐藏高耗难题，支持「看懂 / 闭卷写对 / 错题」三态打卡，还能一键打印 A4 空白核心 12 题手写练习卷！</div>
       </div>
-      <span class="fc-cta">一键进入核心 12 题 →</span>
+      <span class="fc-cta">进入核心 12 题 →</span>
     </a>
     <a class="fast-card fc-amber" href="materials/calc-hacks.html">
       <div>
-        <div class="fc-title">🧮 思路会但老算错？看「4 大降维绕算 + 计算器 3 秒验算」</div>
-        <div class="fc-desc">手把手演示培僑真题：二项式「② ÷ ①」消灭 441 大数 · 不展开括号防漏乘 · 存 0.7 弧度 3 秒查 9 分化简 · 考场 4 盏红灯止损清单！</div>
+        <div class="fc-title">🧮 计算减负 + Casio 3 秒验算</div>
+        <div class="fc-desc">二项式「② ÷ ①」消灭大数 · fx-50FH II 按键与 Prog 6 实操 · 4 盏红灯止损 + 30 秒防算错快测！</div>
       </div>
       <span class="fc-cta">打开防算错绝招 →</span>
     </a>
+    <a class="fast-card fc-blue" href="materials/cheatsheet.html">
+      <div>
+        <div class="fc-title">📄 考前 1 页纸速记卡 + 2.5h 时间表</div>
+        <div class="fc-desc">单页 A4 浓缩：必背 4 组公式 + 繁体得分关键词 + 2.5 小时考场节奏表 + 2 分钟跳题铁律，打印带进考场前扫一眼！</div>
+      </div>
+      <span class="fc-cta">打开 / 打印 A4 速记卡 →</span>
+    </a>
+  </section>
+
+  <!-- Live Cross-Page Progress & Teacher Report -->
+  <section class="sync-panel">
+    <div class="sync-head">
+      <h2>📊 实时学习仪表盘（自动同步你在各页面的刷题与自测记录）</h2>
+      <button type="button" class="btn-report" onclick="copyTeacherReport()">📋 复制我的进度与错题摘要（发给老师）</button>
+    </div>
+    <div class="sync-grid">
+      <a class="sync-kpi" href="materials/puikiu-past-papers.html#pass65">
+        <span class="sk-lbl">🛡️ 保过核心 12 题</span>
+        <span class="sk-val" id="skP65">0 / 12 写对</span>
+        <span class="sk-sub" id="skP65Sub">看懂待重写 0 · 错题 0</span>
+      </a>
+      <a class="sync-kpi" href="materials/puikiu-past-papers.html?mode=mistake">
+        <span class="sk-lbl">📚 全卷 29 题 &amp; 错题本</span>
+        <span class="sk-val" id="skAll29">0 / 29 写对</span>
+        <span class="sk-sub" id="skAll29Sub">点击直达错题复盘 →</span>
+      </a>
+      <a class="sync-kpi" href="materials/puikiu-predicted-100.html">
+        <span class="sk-lbl">🔥 100 分全真押题卷</span>
+        <span class="sk-val" id="skPred">未作答</span>
+        <span class="sk-sub" id="skPredSub">核心 12 题稳后再挑战</span>
+      </a>
+      <a class="sync-kpi" href="materials/calc-hacks.html#h5">
+        <span class="sk-lbl">🧮 防算错 30 秒快测</span>
+        <span class="sk-val" id="skCalc">0 / 4 题</span>
+        <span class="sk-sub" id="skCalcSub">检验 ②÷① 与验算习惯</span>
+      </a>
+    </div>
+    <div class="report-box" id="reportBox">
+      <div class="report-msg">
+        <span id="reportStatus">✅ 已复制到剪贴板！直接粘贴到微信 / WhatsApp 发给老师即可：</span>
+        <button type="button" class="report-close" onclick="document.getElementById('reportBox').classList.remove('show')">收起 ✕</button>
+      </div>
+      <textarea id="reportText" readonly></textarea>
+    </div>
   </section>
 
   <!-- Step 1: Pick Remaining Days -->
@@ -621,13 +732,17 @@
   <!-- Step 4: Optional Extra Vault (Collapsed by Default!) -->
   <details class="vault">
     <summary>
-      <span>📦 全部 7 份原文件直达库 &amp; 选做加餐卷（默认折叠不造成压力 · 仅在需要加练时展开）</span>
+      <span>📦 全部 8 份原文件直达库 &amp; 选做加餐卷（默认折叠不造成压力 · 仅在需要加练时展开）</span>
       <span style="font-size:12.5px;color:#1d4ed8;">点击展开 / 收起 ▾</span>
     </summary>
     <div class="vault-body">
+      <a class="v-item" href="materials/cheatsheet.html">
+        <strong>08 · 考前 1 页纸速记卡与考场时间表（打印必带）</strong>
+        <span>单页 A4 必背 4 组公式 + 繁体关键词 + 2.5h 考场节奏与 2 分钟跳题铁律</span>
+      </a>
       <a class="v-item" href="materials/calc-hacks.html">
         <strong>07 · 计算减负与计算器 3 秒验算绝招（强烈推荐）</strong>
-        <span>专治算错大数/漏乘括号，附培僑 24-25 &amp; 25-26 真题手把手演示</span>
+        <span>专治算错大数/漏乘括号，附 fx-50FH II 按键、Prog 6 与 30 秒快测</span>
       </a>
       <a class="v-item" href="materials/puikiu-past-papers.html">
         <strong>02 · 培僑两年真题深度拆解（核心必看）</strong>
@@ -705,12 +820,164 @@ function renderHub() {
     }
   });
 
-  const pct = Math.min(100, Math.round((scoreSum / 80) * 100));
+  const pct = Math.min(100, Math.round((scoreSum / 92) * 100));
   document.getElementById("confBar").style.width = pct + "%";
   document.getElementById("confScore").textContent = scoreSum >= 60
-    ? ("已攒 " + scoreSum + " 分 · 已过留科安全线！")
+    ? ("已攒 " + scoreSum + " / 92 分 · 已过 60 分留科安全线！")
     : ("已攒 " + scoreSum + " / 60 分安全线");
   document.getElementById("confSub").textContent = "已完成 " + doneCount + " / 7 个微任务（自动本地保存）";
+  renderCrossSync();
+}
+
+const CORE12_IDS = ["p25_q1","p25_q2","p25_q5","p24_q1","p25_q3","p25_q4","p25_q6","p24_q4","p25_q10","p25_q11","p25_q12","p25_q14"];
+const Q_LABELS = {
+  p25_q1:"25-26 Q1", p25_q2:"25-26 Q2", p25_q3:"25-26 Q3", p25_q4:"25-26 Q4", p25_q5:"25-26 Q5",
+  p25_q6:"25-26 Q6", p25_q7:"25-26 Q7", p25_q8:"25-26 Q8", p25_q9:"25-26 Q9", p25_q10:"25-26 Q10",
+  p25_q11:"25-26 Q11", p25_q12:"25-26 Q12", p25_q13:"25-26 Q13", p25_q14:"25-26 Q14",
+  p24_q1:"24-25 Q1", p24_q2:"24-25 Q2", p24_q3:"24-25 Q3", p24_q4:"24-25 Q4", p24_q5:"24-25 Q5",
+  p24_q6:"24-25 Q6", p24_q7:"24-25 Q7", p24_q8:"24-25 Q8", p24_q9:"24-25 Q9", p24_q10:"24-25 Q10",
+  p24_q11:"24-25 Q11", p24_q12:"24-25 Q12", p24_q13:"24-25 Q13", p24_q14:"24-25 Q14", p24_q15:"24-25 Q15"
+};
+const CALC_ANS = { cq1:"B", cq2:"C", cq3:"A", cq4:"D" };
+
+function readLS(key) {
+  try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { return {}; }
+}
+
+function getNormalized29() {
+  const raw = readLS("puikiu_m2_29qs_mastery_v1");
+  const out = {};
+  Object.keys(raw).forEach(k => {
+    if (raw[k] === true || raw[k] === "mastered") out[k] = "mastered";
+    else if (raw[k] === "understood" || raw[k] === "mistake") out[k] = raw[k];
+  });
+  return out;
+}
+
+function renderCrossSync() {
+  const m29 = getNormalized29();
+  let p65M = 0, p65U = 0, p65E = 0;
+  CORE12_IDS.forEach(id => {
+    if (m29[id] === "mastered") p65M++;
+    else if (m29[id] === "understood") p65U++;
+    else if (m29[id] === "mistake") p65E++;
+  });
+  let allM = 0, allU = 0, allE = 0;
+  Object.keys(Q_LABELS).forEach(id => {
+    if (m29[id] === "mastered") allM++;
+    else if (m29[id] === "understood") allU++;
+    else if (m29[id] === "mistake") allE++;
+  });
+
+  const pred = readLS("puikiu_m2_100_pred_scores_v1");
+  const predVals = Object.values(pred).filter(v => typeof v === "number" && !isNaN(v));
+  const predSum = predVals.reduce((a, b) => a + b, 0);
+
+  const cq = readLS("puikiu_m2_calc_quiz_v1");
+  let cqRight = 0, cqDone = 0;
+  Object.keys(CALC_ANS).forEach(k => {
+    if (cq[k]) { cqDone++; if (cq[k] === CALC_ANS[k]) cqRight++; }
+  });
+
+  const elP65 = document.getElementById("skP65");
+  if (elP65) elP65.textContent = p65M + " / 12 写对";
+  const elP65Sub = document.getElementById("skP65Sub");
+  if (elP65Sub) elP65Sub.textContent = "看懂待重写 " + p65U + " · 错题 " + p65E;
+
+  const el29 = document.getElementById("skAll29");
+  if (el29) el29.textContent = allM + " / 29 写对";
+  const el29Sub = document.getElementById("skAll29Sub");
+  if (el29Sub) el29Sub.textContent = allE > 0 ? ("当前有 " + allE + " 道错题待复盘 →") : ("看懂待重写 " + allU + " 题");
+
+  const elPred = document.getElementById("skPred");
+  const elPredSub = document.getElementById("skPredSub");
+  if (elPred && elPredSub) {
+    if (predVals.length > 0) {
+      elPred.textContent = (Number.isInteger(predSum) ? predSum : predSum.toFixed(1)) + " / 100 分";
+      elPredSub.textContent = "已批改 " + predVals.length + " / 14 题";
+    } else {
+      elPred.textContent = "未作答";
+      elPredSub.textContent = "核心 12 题稳后再挑战";
+    }
+  }
+
+  const elCalc = document.getElementById("skCalc");
+  const elCalcSub = document.getElementById("skCalcSub");
+  if (elCalc && elCalcSub) {
+    elCalc.textContent = cqRight + " / 4 题";
+    elCalcSub.textContent = cqDone === 0 ? "点击完成 30 秒防错快测" : (cqRight === 4 ? "🎉 防算错习惯已通关！" : ("已答 " + cqDone + " 题，继续刷满 4/4"));
+  }
+}
+
+function buildTeacherReport() {
+  const m29 = getNormalized29();
+  const notes = readLS("puikiu_m2_29qs_notes_v1");
+  const pred = readLS("puikiu_m2_100_pred_scores_v1");
+  const cq = readLS("puikiu_m2_calc_quiz_v1");
+
+  const now = new Date();
+  const ds = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+  const doneMissions = Object.values(state.done || {}).filter(Boolean).length;
+
+  const p65M = CORE12_IDS.filter(id => m29[id] === "mastered");
+  const p65U = CORE12_IDS.filter(id => m29[id] === "understood");
+  const p65E = CORE12_IDS.filter(id => m29[id] === "mistake");
+  const allM = Object.keys(Q_LABELS).filter(id => m29[id] === "mastered");
+  const allE = Object.keys(Q_LABELS).filter(id => m29[id] === "mistake");
+  const allU = Object.keys(Q_LABELS).filter(id => m29[id] === "understood");
+
+  let cqRight = 0;
+  Object.keys(CALC_ANS).forEach(k => { if (cq[k] === CALC_ANS[k]) cqRight++; });
+
+  const predEntries = Object.entries(pred).filter(([,v]) => typeof v === "number" && !isNaN(v));
+  const predSum = predEntries.reduce((s, [,v]) => s + v, 0);
+
+  const lines = [];
+  lines.push("【培僑 S4 M2 留科自测进度报告 · " + ds + "】");
+  lines.push("1. 总控台微任务：已完成 " + doneMissions + " / 7 关");
+  lines.push("2. 保过 65 分核心 12 题：✍️闭卷写对 " + p65M.length + "/12｜👀看懂待重写 " + p65U.length + "｜⚠️错题 " + p65E.length);
+  if (p65M.length) lines.push("   · 已写对：" + p65M.map(id => Q_LABELS[id]).join("、"));
+  if (p65U.length) lines.push("   · 看懂待重写：" + p65U.map(id => Q_LABELS[id]).join("、"));
+  lines.push("3. 两年真题全 29 题总进度：✍️写对 " + allM.length + "/29｜👀看懂 " + allU.length + "｜⚠️错题 " + allE.length);
+  if (allE.length > 0) {
+    lines.push("4. ⚠️ 错题与错因清单：");
+    allE.forEach(id => {
+      const n = notes[id] || {};
+      const detail = [n.tag, n.text].filter(Boolean).join(" - ") || "（未填具体错因）";
+      lines.push("   · " + Q_LABELS[id] + "：" + detail);
+    });
+  } else {
+    lines.push("4. ⚠️ 错题清单：暂无标记错题");
+  }
+  lines.push("5. 计算绝招 30 秒快测：" + cqRight + " / 4 题答对");
+  if (predEntries.length > 0) {
+    lines.push("6. 100 分全真押题卷：" + (Number.isInteger(predSum) ? predSum : predSum.toFixed(1)) + " / 100 分（已批改 " + predEntries.length + "/14 题）");
+  } else {
+    lines.push("6. 100 分全真押题卷：暂未作答");
+  }
+  return lines.join("\n");
+}
+
+function copyTeacherReport() {
+  const txt = buildTeacherReport();
+  const box = document.getElementById("reportBox");
+  const ta = document.getElementById("reportText");
+  const st = document.getElementById("reportStatus");
+  ta.value = txt;
+  box.classList.add("show");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => {
+      st.textContent = "✅ 已复制到剪贴板！直接粘贴到微信 / WhatsApp 发给老师即可：";
+    }).catch(() => {
+      ta.select();
+      try { document.execCommand("copy"); st.textContent = "✅ 已复制！直接粘贴发给老师即可："; }
+      catch (e) { st.textContent = "📋 请按 Ctrl+C 复制下方摘要发给老师："; }
+    });
+  } else {
+    ta.select();
+    try { document.execCommand("copy"); st.textContent = "✅ 已复制！直接粘贴发给老师即可："; }
+    catch (e) { st.textContent = "📋 请按 Ctrl+C 复制下方摘要发给老师："; }
+  }
 }
 
 function setPlan(p) {
@@ -767,6 +1034,8 @@ window.addEventListener("DOMContentLoaded", () => {
   renderHub();
   renderPomo();
 });
+window.addEventListener("focus", renderCrossSync);
+window.addEventListener("storage", renderCrossSync);
 </script>
 </body>
 </html>

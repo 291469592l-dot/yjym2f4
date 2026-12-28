@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>培僑 M2 考前 1 页纸速记卡 + 2.5 小时考场时间分配表</title>
+<style>
+  :root {
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --navy: #0f2544;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --emerald: #047857;
+    --emerald-soft: #ecfdf5;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --rose: #be123c;
+    --rose-soft: #fff1f2;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    line-height: 1.48;
+    font-size: 13.5px;
+    padding-top: 58px;
+  }
+
+  /* Sticky Topbar */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+    background: rgba(15, 37, 68, 0.96); color: #fff;
+    backdrop-filter: blur(8px); box-shadow: 0 2px 12px rgba(0,0,0,0.16);
+  }
+  .topbar-inner {
+    max-width: 1120px; margin: 0 auto; height: 52px; padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .hub-back-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #f59e0b; color: #111827 !important; text-decoration: none;
+    font-weight: 800; font-size: 12px; padding: 4px 9px; border-radius: 6px;
+  }
+  .hub-back-btn:hover { background: #fbbf24; }
+  .brand { font-weight: 800; font-size: 14px; }
+  .top-nav { display: flex; align-items: center; gap: 7px; }
+  .nav-lnk { color: #dbeafe; text-decoration: none; font-size: 12.2px; font-weight: 600; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+  .nav-lnk:hover { background: rgba(255,255,255,0.14); color: #fff; }
+  .btn-print {
+    border: none; background: #10b981; color: #fff; padding: 5px 12px;
+    border-radius: 6px; font-size: 12.2px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .btn-print:hover { background: #059669; }
+
+  /* A4 Sheet Canvas */
+  .sheet {
+    max-width: 1040px;
+    margin: 14px auto 48px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px 18px;
+    box-shadow: 0 8px 26px rgba(15, 37, 68, 0.08);
+  }
+  .sheet-head {
+    background: linear-gradient(135deg, #0f2544 0%, #1d4ed8 100%);
+    color: #fff;
+    border-radius: 9px;
+    padding: 11px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sheet-head h1 { margin: 0; font-size: 18px; line-height: 1.25; }
+  .sheet-sub { font-size: 12px; color: #dbeafe; margin-top: 2px; }
+  .sheet-pill {
+    background: #fbbf24; color: #111827; font-weight: 800; font-size: 11.5px;
+    padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  }
+
+  /* Grid Layout */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 11px;
+    margin-bottom: 11px;
+  }
+  .card {
+    border: 1.2px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 10px 12px;
+    background: #fff;
+  }
+  .card h2 {
+    margin: 0 0 6px;
+    font-size: 13.8px;
+    color: var(--navy);
+    padding-bottom: 4px;
+    border-bottom: 1.5px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .tag-mini {
+    font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+  }
+  .tm-red { background: var(--rose-soft); color: var(--rose); border: 1px solid #fecdd3; }
+  .tm-green { background: var(--emerald-soft); color: var(--emerald); border: 1px solid #a7f3d0; }
+  .tm-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid #bfdbfe; }
+  .tm-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+
+  .card ul { margin: 0; padding-left: 16px; }
+  .card li { margin: 3px 0; font-size: 12.6px; }
+  .card p { margin: 3px 0; font-size: 12.5px; }
+
+  .hi-red { color: var(--rose); font-weight: 800; }
+  .hi-green { color: var(--emerald); font-weight: 800; }
+  .hi-blue { color: var(--blue); font-weight: 800; }
+  .given-note {
+    background: var(--emerald-soft); border: 1px solid #a7f3d0; color: #065f46;
+    border-radius: 6px; padding: 4px 8px; font-size: 11.8px; margin-bottom: 6px;
+  }
+
+  /* Compact Tables */
+  table.ctbl {
+    width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 4px;
+  }
+  table.ctbl th, table.ctbl td {
+    border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; vertical-align: middle;
+  }
+  table.ctbl th { background: #f1f5f9; color: var(--navy); font-weight: 800; }
+  .key {
+    display: inline-block; background: #1e293b; color: #f8fafc;
+    font-family: Consolas, monospace; font-size: 11px; font-weight: 700;
+    padding: 0 5px; border-radius: 4px;
+  }
+
+  /* Pacing Banner */
+  .pacing-card {
+    border: 1.5px solid #1d4ed8;
+    border-radius: 9px;
+    padding: 10px 12px;
+    background: #fafcff;
+    margin-bottom: 11px;
+  }
+  .pacing-card h2 {
+    margin: 0 0 6px; font-size: 14px; color: var(--navy);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+  }
+  .stop-rule {
+    background: #fff1f2; border-left: 3.5px solid #e11d48; color: #9f1239;
+    padding: 5px 9px; border-radius: 0 6px 6px 0; font-size: 12.2px; margin-top: 6px; font-weight: 700;
+  }
+
+  /* HKDSE Traditional Terms Strip */
+  .hk-strip {
+    background: var(--purple-soft); border: 1px solid #ddd6fe; border-radius: 9px;
+    padding: 8px 12px; font-size: 12.2px; color: #3b0764;
+  }
+  .hk-strip strong.hk-ttl { color: #5b21b6; font-size: 13px; display: block; margin-bottom: 3px; }
+  .hk-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .hk-pill {
+    background: #fff; border: 1px solid #c4b5fd; border-radius: 6px;
+    padding: 2px 7px; font-size: 11.8px; color: #4c1d95;
+  }
+
+  /* Math Typography */
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 1px; line-height: 1.05; font-size: 0.9em; }
+  .frac .num { border-bottom: 1px solid currentColor; padding: 0 2px; }
+  .frac .den { padding: 0 2px; }
+  .rad { display: inline-flex; align-items: baseline; }
+  .rad-sym { font-family: "Cambria Math", "Times New Roman", serif; font-size: 1.05em; }
+  .rad-body { border-top: 1px solid currentColor; padding: 0 1px; line-height: 1.1; }
+  i { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-style: italic; }
+
+  @media (max-width: 820px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .topbar-inner { overflow-x: auto; }
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 7mm 8mm;
+  }
+  @media print {
+    body { background: #fff; padding-top: 0; font-size: 10.6px; line-height: 1.36; }
+    .topbar, .no-print { display: none !important; }
+    .sheet {
+      max-width: none; margin: 0; padding: 0; border: none; box-shadow: none;
+    }
+    .sheet-head {
+      padding: 7px 11px; margin-bottom: 7px;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .sheet-head h1 { font-size: 14px; }
+    .sheet-sub { font-size: 10px; }
+    .grid-2 { gap: 7px; margin-bottom: 7px; }
+    .card, .pacing-card, .hk-strip { padding: 6px 8px; break-inside: avoid; }
+    .card h2, .pacing-card h2 { font-size: 11.5px; margin-bottom: 4px; padding-bottom: 2px; }
+    .card li, .card p, .given-note, .stop-rule, .hk-strip { font-size: 10.2px; margin: 2px 0; }
+    table.ctbl { font-size: 9.8px; }
+    table.ctbl th, table.ctbl td { padding: 2.5px 4px; }
+    .hk-pill { font-size: 9.8px; padding: 1px 5px; }
+    .key { font-size: 9.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <div class="brand-wrap">
+      <a href="../index.html" class="hub-back-btn">🏠 总控台</a>
+      <span class="brand">📄 考前 1 页纸速记卡 &amp; 2.5 小时考场时间表</span>
+    </div>
+    <nav class="top-nav">
+      <a class="nav-lnk" href="puikiu-past-papers.html#pass65">🛡️ 核心12题</a>
+      <a class="nav-lnk" href="calc-hacks.html">🧮 计算绝招</a>
+      <a class="nav-lnk" href="puikiu-predicted-100.html">🔥 100分押题</a>
+      <button type="button" class="btn-print" onclick="window.print()">🖨️ 一键打印 1 页 A4 速记卡</button>
+    </nav>
+  </div>
+</header>
+
+<main class="sheet">
+  <div class="sheet-head">
+    <div>
+      <h1>🛡️ 培僑中學 S4 M2 考前 5 分钟 1 页纸速记卡 + 2.5 小时时间表</h1>
+      <div class="sheet-sub">不考 3A 扇形 · 卷头白送 10 条公式（复角3 + 积化和差3 + 和差化积4）· 稳拿前两梯队 + 压轴 (a)(c) 稳过 65+！</div>
+    </div>
+    <span class="sheet-pill">进考场前最后扫一眼</span>
+  </div>
+
+  <!-- Row 1: Must-Memorize 4 Formula Groups + Calculation & Calculator Hacks -->
+  <div class="grid-2">
+    <section class="card">
+      <h2>📌 考场不给、必须死背的 4 组公式 <span class="tag-mini tm-red">卷头不印</span></h2>
+      <div class="given-note">✅ <strong>卷头已白送（别硬背）：</strong>sin(A±B)、cos(A±B)、tan(A±B) + 积化和差 3 条 + 和差化积 4 条！</div>
+      <ul>
+        <li><strong>① 同角三剑客：</strong>sin<sup>2</sup><i>θ</i> + cos<sup>2</sup><i>θ</i> = 1；<strong>1 + tan<sup>2</sup><i>θ</i> = sec<sup>2</sup><i>θ</i></strong>；<strong>1 + cot<sup>2</sup><i>θ</i> = cosec<sup>2</sup><i>θ</i></strong>。</li>
+        <li><strong>② 二倍角 &amp; <span class="hi-red">压轴降幂神器</span>：</strong>sin 2<i>θ</i> = 2 sin <i>θ</i> cos <i>θ</i>；cos 2<i>θ</i> = 2 cos<sup>2</sup><i>θ</i> − 1 = 1 − 2 sin<sup>2</sup><i>θ</i>；<br>
+          <span class="hi-red">sin<sup>2</sup><i>α</i> = <span class="frac"><span class="num">1 − cos 2<i>α</i></span><span class="den">2</span></span></span> &nbsp;；&nbsp; <span class="hi-red">cos<sup>2</sup><i>α</i> = <span class="frac"><span class="num">1 + cos 2<i>α</i></span><span class="den">2</span></span></span> （遇 ∑sin<sup>2</sup> 立刻换！）</li>
+        <li><strong>③ 诱导公式口诀（把 <i>x</i> 当 10° 看原函数象限，奇变名偶不变）：</strong><br>
+          sin(π−<i>x</i>)=+sin<i>x</i>；tan(π+<i>x</i>)=+tan<i>x</i>；cos(π+<i>x</i>)=−cos<i>x</i>；cot(2π−<i>x</i>)=−cot<i>x</i>；sin(π/2−<i>x</i>)=+cos<i>x</i>；tan(π/2+<i>x</i>)=−cot<i>x</i>；sin(3π/2+<i>x</i>)=−cos<i>x</i>。</li>
+        <li><strong>④ 二项式通项 &amp; <span class="hi-green">② ÷ ① 秒杀法</span>：</strong>(<i>a</i>+<i>b</i>)<sup><i>n</i></sup> 通项 <i>T</i><sub><i>r</i>+1</sub> = <i>C</i><sup><i>n</i></sup><sub><i>r</i></sub> <i>a</i><sup><i>n</i>−<i>r</i></sup> <i>b</i><sup><i>r</i></sup>。<br>
+          联立 <i>na</i> = <i>P</i> 与 <i>n</i>(<i>n</i>−1)<i>a</i><sup>2</sup>/2 = <i>Q</i> → <strong>直接 ② ÷ ①</strong> 约掉 <i>na</i>，得 (<i>n</i>−1)<i>a</i>/2 = <i>Q</i>/<i>P</i>，展开 <i>na</i> − <i>a</i> 塞回 ①，全程不碰 441 大数！</li>
+        <li><strong>⑤ 压轴三倍角提醒：</strong>HKDSE <strong>不可直接背</strong> sin 3<i>θ</i>/cos 3<i>θ</i>，现场写 cos(2<i>θ</i>+<i>θ</i>) 展开即可（2 行满分）！</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🧮 3 条动笔铁律 + 4 盏红灯 + Casio 按键 <span class="tag-mini tm-amber">防粗心</span></h2>
+      <ul>
+        <li><strong>书写 3 铁律：</strong>① <strong>留括号</strong>别手痒展开 <i>n</i>(<i>n</i>−1) 或 (<i>k</i>+1)；② 必须展开时铅笔<strong>画两条弯箭头</strong>防把 <i>n</i>(<i>n</i>−1) 写成 <i>n</i><sup>2</sup>−1；③ <strong>每行只干一件事</strong>，方程左标 ①② 竖排对齐。</li>
+        <li><strong>🔴 4 盏红灯（撞见立刻停笔回查上 2 行）：</strong><br>
+          <strong>灯1</strong> 二项式出怪根（如 <i>a</i><sup>2</sup>=63）或小数 <i>n</i> → 查 <i>n</i>(<i>n</i>−1) 漏乘 / (2<i>kx</i>)<sup>2</sup> 漏平方；<br>
+          <strong>灯2</strong> 分式 MI 分子约不掉 (2<i>k</i>+1)/(4<i>k</i>+1) → 偷看右方反推因式分解；<br>
+          <strong>灯3</strong> 特殊角方程出怪小数 → 查移项变号 / cos 2<i>x</i> 版本；<br>
+          <strong>灯4</strong> 压轴证方程差负号/差一倍 → 查 (1−sin<sup>2</sup>)<sup>2</sup> 前负号分配。</li>
+        <li><strong>📟 Casio fx-50FH II / 3650P II 考场 3 秒验算：</strong><br>
+          • 进场先切 <strong>RAD</strong>：<span class="key">MODE</span> <span class="key">MODE</span> <span class="key">2</span>（屏幕顶出现 <strong>R</strong>）；<br>
+          • 存 0.7 验 9 分化简：<span class="key">0.7</span> <span class="key">SHIFT</span> <span class="key">RCL(STO)</span> <span class="key">X</span>，输平方必打 <span class="key">(cos X)²</span>；<br>
+          • 解方程代回原式见 <span class="hi-red">Math ERROR</span> → 立刻写<strong>「（捨去）」</strong>抓增根！<br>
+          • 二项式 <code>Prog 6</code>：输 <code>A EXE B EXE C EXE (r) EXE</code> 2 秒核对系数（用完按 <span class="key">AC</span>）。</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- Row 2: Finale Sign Table + 2.5h Exam Pacing Table -->
+  <div class="grid-2">
+    <section class="card">
+      <h2>⚖️ 压轴特殊角 3 秒定「+ / −」号速查 <span class="tag-mini tm-blue">必考套路</span></h2>
+      <p>考场操作：先用计算器 3 秒核对小数锁定正负号，卷面补写下面对应区间理由拿满分！</p>
+      <table class="ctbl">
+        <thead><tr><th>目标精确值</th><th>卷面必写区间理由</th><th>锁定答案（勿忘写捨去）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>cos(π/5)</strong> ≈ 0.8090</td><td>0 &lt; π/5 &lt; π/2 ⇒ cos(π/5) &gt; 0</td><td><strong>(1 + √5) / 4</strong>（捨去负根）</td></tr>
+          <tr><td><strong>cos(6π/5)</strong> ≈ −0.8090</td><td>π &lt; 6π/5 &lt; 3π/2 ⇒ cos(6π/5) &lt; 0</td><td><strong>−(1 + √5) / 4</strong>（捨去 1 与正根）</td></tr>
+          <tr><td><strong>sin(π/8)</strong> ≈ 0.3827</td><td>0 &lt; π/8 &lt; π/4 ⇒ 0 &lt; sin &lt; √2/2</td><td><strong>√(2 − √2) / 2</strong>（捨去取加号根）</td></tr>
+          <tr><td><strong>tan(π/10)</strong> ≈ 0.3249</td><td>0 &lt; π/10 &lt; π/4 ⇒ 0 &lt; tan &lt; 1</td><td><strong>√(1 − 2√5/5)</strong>（捨去 &gt; 1 之根）</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:5px;"><strong>⚠️ 闭区间防漏根：</strong>见 0 ≤ <i>θ</i> ≤ π/2 或 0 ≤ <i>x</i> ≤ 2π，务必单独代端点 <strong>0</strong>（24-25 Q7(b) 官答都漏了 <i>θ</i>=0！）。</p>
+    </section>
+
+    <section class="pacing-card" style="margin-bottom:0;">
+      <h2>⏱️ 2.5 小时（150 分钟）/ 100 分 考场节奏锚点 <span class="tag-mini tm-green">保底 65+ 冲 80</span></h2>
+      <table class="ctbl">
+        <thead><tr><th style="width:22%;">考试时间</th><th style="width:24%;">主攻区间</th><th>目标得分与实操动作</th></tr></thead>
+        <tbody>
+          <tr><td><strong>0:00 – 0:03</strong><br>(3 分钟)</td><td>起手定心</td><td>调 <strong>RAD (R)</strong>；扫一眼第 2 页白送 10 条公式；圈出 Q1–Q6 保底题。</td></tr>
+          <tr><td><strong>0:03 – 0:55</strong><br>(52 分钟)</td><td><strong>第一梯队</strong><br>Q1–Q6 (≈40分)</td><td>二项式 + 分式 MI + 象限/9 分化简。<strong class="hi-green">目标拿 34–38 分</strong>（约每分 1.2 分钟）。</td></tr>
+          <tr><td><strong>0:55 – 1:35</strong><br>(40 分钟)</td><td><strong>第二梯队</strong><br>Q7–Q10 (≈25分)</td><td>和差化积保根 + 复角联动。<strong>严禁约掉三角函数</strong>、必检增根。<strong class="hi-blue">目标拿 18–22 分</strong>。</td></tr>
+          <tr><td><strong>1:35 – 2:15</strong><br>(40 分钟)</td><td><strong>第三梯队</strong><br>Q11–Q14 (≈35分)</td><td><strong class="hi-red">先横扫全部压轴的 (a) 部与 (c) 定号步</strong>（白捡 12–16 分！），有余力再攻 (b) 部。</td></tr>
+          <tr><td><strong>2:15 – 2:30</strong><br>(15 分钟)</td><td><strong>黄金验算期</strong></td><td>按顺序验：① 二项式 <code>nCr</code> 回代；② <code>0.7</code> 弧度验 9 分化简；③ 增根与端点 0；④ MI 结语。</td></tr>
+        </tbody>
+      </table>
+      <div class="stop-rule">🚨 2 分钟跳题铁律：任何一题撞红灯回查 2 分钟仍卡死 → 立刻题号旁画大 ★ 跳过！绝不在一道 5 分题上耗 15 分钟！</div>
+    </section>
+  </div>
+
+  <!-- Row 3: HKDSE Traditional Chinese Scoring Keywords -->
+  <section class="hk-strip">
+    <strong class="hk-ttl">🇭🇰 培僑全中文卷 · HKDSE 繁体满分得分关键词速查（避免步骤句式漏写/写错字）</strong>
+    <div><strong>数学归纳法 4 步满分骨架：</strong>① 設命題為 <i>P</i>(<i>n</i>)。當 <i>n</i> = 1 時，左方 = …，右方 = …，故 <i>P</i>(1) 成立；② <strong>假設對某正整數 <i>k</i></strong>，<i>P</i>(<i>k</i>) 成立（<strong>勿寫「所有 <i>k</i>」</strong>！）；③ 當 <i>n</i> = <i>k</i> + 1 時，左方 = … = 右方，故 <i>P</i>(<i>k</i> + 1) 成立；④ <strong>根據數學歸納法原理</strong>，對所有正整數 <i>n</i>，<i>P</i>(<i>n</i>) 均成立。</div>
+    <div class="hk-pills">
+      <span class="hk-pill"><strong>捨去</strong>（rejected · 增根/伪根必写）</span>
+      <span class="hk-pill"><strong>由此</strong>（Hence · 必须用上一步结论）</span>
+      <span class="hk-pill"><strong>恆等式</strong>（identity · 证左方=右方）</span>
+      <span class="hk-pill"><strong>係數</strong>（coefficient）</span>
+      <span class="hk-pill"><strong>升冪序 / 降冪序</strong>（先看清顺序再展！）</span>
+      <span class="hk-pill"><strong>兩邊同乘 / 移項因式分解</strong></span>
+      <span class="hk-pill"><strong>解方程勿約去 sin/cos</strong>（防漏根）</span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

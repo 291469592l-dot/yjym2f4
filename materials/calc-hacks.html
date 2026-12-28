@@ -183,6 +183,61 @@
   }
   .rule-item strong { display: block; color: var(--purple); margin-bottom: 4px; font-size: 14px; }
 
+  /* Casio Key Guide & Prog Box */
+  .calc-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;
+  }
+  .calc-tip {
+    background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px;
+    padding: 10px 13px; font-size: 13.2px; color: #14532d;
+  }
+  .calc-tip strong { display: block; color: #065f46; margin-bottom: 3px; font-size: 13.8px; }
+  .prog-box {
+    background: #f8fafc; border: 1.5px dashed #0284c7; border-radius: 10px;
+    padding: 13px 16px; margin-top: 12px; font-size: 13.6px; color: #0f172a;
+  }
+  .prog-code {
+    display: block; background: #0f172a; color: #e2e8f0;
+    font-family: Consolas, "Courier New", monospace; font-size: 12.6px;
+    padding: 8px 12px; border-radius: 7px; margin: 7px 0; overflow-x: auto;
+  }
+
+  /* Interactive 30s Drill */
+  .quiz-head-row {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+  }
+  .quiz-score-pill {
+    background: var(--blue-soft); color: var(--blue); border: 1px solid #bfdbfe;
+    font-size: 12.8px; font-weight: 800; padding: 4px 11px; border-radius: 999px;
+  }
+  .q-item {
+    border: 1px solid #dbe3ee; border-radius: 10px; padding: 13px 16px;
+    margin-bottom: 12px; background: #fafcff;
+  }
+  .q-item-ttl { font-weight: 800; color: var(--navy); margin-bottom: 8px; font-size: 14.3px; }
+  .q-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .q-opt {
+    text-align: left; border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    border-radius: 8px; padding: 8px 11px; font-size: 13.5px; font-family: inherit;
+    cursor: pointer; transition: all .15s;
+  }
+  .q-opt:hover { border-color: var(--blue); background: var(--blue-soft); }
+  .q-opt.is-right { border-color: #059669; background: #ecfdf5; color: #065f46; font-weight: 700; }
+  .q-opt.is-wrong { border-color: #e11d48; background: #fff1f2; color: #9f1239; }
+  .q-fb {
+    display: none; margin-top: 8px; font-size: 13px; padding: 8px 11px;
+    border-radius: 7px; line-height: 1.6;
+  }
+  .q-fb.show { display: block; }
+  .q-fb.ok { background: #ecfdf5; border-left: 3px solid #059669; color: #065f46; }
+  .q-fb.err { background: #fff1f2; border-left: 3px solid #e11d48; color: #9f1239; }
+  .btn-qreset {
+    border: 1px solid #cbd5e1; background: #fff; color: var(--muted);
+    padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .btn-qreset:hover { border-color: var(--rose); color: var(--rose); }
+
   /* Math Typography */
   .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; line-height: 1.12; font-size: 0.92em; }
   .frac .num { border-bottom: 1.15px solid currentColor; padding: 0 3px 1px; }
@@ -193,7 +248,7 @@
   i { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-style: italic; }
 
   @media (max-width: 820px) {
-    .cmp-grid, .rl-grid, .rule-strip { grid-template-columns: 1fr; }
+    .cmp-grid, .rl-grid, .rule-strip, .calc-strip, .q-opts { grid-template-columns: 1fr; }
     .topbar-inner { overflow-x: auto; }
   }
   @media print {
@@ -216,6 +271,8 @@
       <a class="nav-lnk" href="#h2">绝招2·不展括号</a>
       <a class="nav-lnk" href="#h3">绝招3·计算器验算</a>
       <a class="nav-lnk" href="#h4">绝招4·红灯止损</a>
+      <a class="nav-lnk" href="#h5">30秒快测</a>
+      <a class="nav-lnk" href="cheatsheet.html">📄 1页速记卡</a>
       <button type="button" class="btn-print" onclick="window.print()">🖨️ 打印</button>
     </nav>
   </div>
@@ -356,6 +413,21 @@
       <strong>💡 考前必做动作：</strong>一进考场先把计算器调到 <strong>RAD 弧度模式</strong>（屏幕最上方出现小字母 <strong>R</strong>）！M2 几乎全卷用弧度，调对模式后，下面 4 种题做完花 3 秒按一下就知道对不对！
     </div>
 
+    <div class="calc-strip">
+      <div class="calc-tip">
+        <strong>① 切 RAD 弧度模式</strong>
+        Casio <strong>fx-50FH II / fx-3650P II</strong>：连按 <span class="key">MODE</span> <span class="key">MODE</span> <span class="key">2</span>（看到屏幕顶出现 <strong>R</strong> 才算数！）。
+      </div>
+      <div class="calc-tip">
+        <strong>② 把 0.7 存进变量 X</strong>
+        在 fx-50FH II / 3650P II 上，<span class="key">STO</span> 是第二功能键！必须按：<span class="key">0.7</span> <span class="key">SHIFT</span> <span class="key">RCL(STO)</span> <span class="key">X</span>（屏幕显示 <span class="scr">0.7→X</span>）。
+      </div>
+      <div class="calc-tip">
+        <strong>③ 输 cos²X 一定要加括号！</strong>
+        请按 <span class="key">(</span> <span class="key">cos</span> <span class="key">X</span> <span class="key">)</span> <span class="key">x²</span>！<strong>绝不能</strong>直接按 <span class="key">cos</span> <span class="key">X</span> <span class="key">x²</span>（那算的是 cos(X²)！）。
+      </div>
+    </div>
+
     <div class="demo-card">
       <div class="demo-top">
         <span class="demo-badge">验算场景 1 · 二项式系数求完立刻回代（培僑 2024–25 Q1 & 2025–26 Q1）</span>
@@ -372,10 +444,10 @@
         <span class="demo-badge">验算场景 2 · 9 分三角化简「代 0.7 弧度大法」（培僑 2025–26 Q6）</span>
         <a class="demo-lnk" href="puikiu-past-papers.html#p25_q6">看 25–26 Q6 原题 →</a>
       </div>
-      <div class="demo-q">做完 9 分化简题心里没底，怕正负号翻错？随便代入 <strong><i>x</i> = 0.7 弧度</strong>（先按 <span class="key">0.7</span> <span class="key">STO</span> <span class="key">X</span> 存进内存 <i>X</i>，不用重复输！）：</div>
+      <div class="demo-q">做完 9 分化简题心里没底，怕正负号翻错？随便代入 <strong><i>x</i> = 0.7 弧度</strong>（先按 <span class="key">0.7</span> <span class="key">SHIFT</span> <span class="key">RCL(STO)</span> <span class="key">X</span> 存进内存 <i>X</i>，不用重复输！）：</div>
       <div class="demo-steps">
-        <p><strong>① 验 Q6(a)：</strong>原式 <span class="frac"><span class="num">sin<sup>2</sup><i>X</i></span><span class="den">1+1/cos<i>X</i></span></span> + <span class="frac"><span class="num">sin<sup>2</sup><i>X</i></span><span class="den">1−1/cos<i>X</i></span></span> 按出来 = <span class="scr">−1.1700</span>；你化简的结果 <span class="key">−2 cos(X)^2</span> = <span class="scr">−1.1700</span> → <strong>完全一致，3 分稳拿！</strong>（若你漏了负号写成 +2 cos<sup>2</sup><i>x</i>，会算出 +1.1700，3 秒捉出符号错！）</p>
-        <p><strong>② 验 Q6(c) 诱导公式：</strong>原式 <span class="key">tan(π+X)−sin(π/2−X)÷sin(2π−X)</span> = <span class="scr">2.0295</span>；化简结果 <span class="key">1÷(cos(X)sin(X))</span> = <span class="scr">2.0295</span> → <strong>3 个诱导角全部翻对！</strong></p>
+        <p><strong>① 验 Q6(a)：</strong>原式 <span class="frac"><span class="num">(sin <i>X</i>)<sup>2</sup></span><span class="den">1+1÷cos <i>X</i></span></span> + <span class="frac"><span class="num">(sin <i>X</i>)<sup>2</sup></span><span class="den">1−1÷cos <i>X</i></span></span> 按出来 = <span class="scr">−1.1700</span>；你化简的结果 <span class="key">−2×(cos X)²</span> = <span class="scr">−1.1700</span> → <strong>完全一致，3 分稳拿！</strong>（若你漏了负号写成 +2 cos<sup>2</sup><i>x</i>，会算出 +1.1700，3 秒捉出符号错！）</p>
+        <p><strong>② 验 Q6(c) 诱导公式：</strong>原式 <span class="key">tan(π+X)−sin(π÷2−X)÷sin(2π−X)</span> = <span class="scr">2.0295</span>；化简结果 <span class="key">1÷(cos X×sin X)</span> = <span class="scr">2.0295</span> → <strong>3 个诱导角全部翻对！</strong></p>
       </div>
     </div>
 
@@ -401,6 +473,14 @@
         <p><strong>① 25–26 Q12(c) 求 sin(<span class="frac"><span class="num">π</span><span class="den">8</span></span>)：</strong>按 <span class="key">sin(π÷8)</span> = <span class="scr">0.3827</span>；对比 <span class="frac"><span class="num"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">2−<span class="rad"><span class="rad-sym">√</span><span class="rad-body">2</span></span></span></span></span><span class="den">2</span></span> = <span class="scr">0.3827</span> vs <span class="frac"><span class="num"><span class="rad"><span class="rad-sym">√</span><span class="rad-body">2+<span class="rad"><span class="rad-sym">√</span><span class="rad-body">2</span></span></span></span></span><span class="den">2</span></span> = <span class="scr-err">0.9239</span> → 100% 确定取<strong>减号</strong>！</p>
         <p><strong>② 25–26 Q14(c) 求 tan(<span class="frac"><span class="num">π</span><span class="den">10</span></span>)：</strong>按 <span class="key">tan(π÷10)</span> = <span class="scr">0.3249</span>；对比 <span class="rad"><span class="rad-sym">√</span><span class="rad-body">1−<span class="frac"><span class="num">2<span class="rad"><span class="rad-sym">√</span><span class="rad-body">5</span></span></span><span class="den">5</span></span></span></span> = <span class="scr">0.3249</span> vs 取加号 <span class="scr-err">1.3764</span> → 100% 确定取<strong>减号</strong>！（接着顺手补写「因 0 &lt; tan(π/10) &lt; 1」拿满分！）</p>
       </div>
+    </div>
+
+    <div class="prog-box">
+      <strong>⚡ 进阶加分项 · 如果你计算器已入「二项式 Prog（fx-50FH II / 3650P II）」：</strong>
+      <p style="margin:5px 0 4px;">针对 (<i>A</i><i>x</i> + <i>B</i><i>y</i>)<sup><i>C</i></sup>，只需 39 bytes 的标准二项式程序即可 2 秒吐出所有展开系数或任意单项系数（对应资料库里的 <em>二项式定理 program4 / M2 Prog 6</em>）：</p>
+      <code class="prog-code">ClrMemory: ?→A:?→B:?→C:?→M: While 1: C nCr M × B^(M)A^(C−M)◢ 1M+: WhileEnd</code>
+      <p style="margin:4px 0;"><strong>① 逐项全展开：</strong>例如验 (2 − <i>x</i>)<sup>7</sup>（培僑 25–26 Q1(b)），选好 Prog 后按 <span class="key">2</span> <span class="key">EXE</span> <span class="key">−1</span> <span class="key">EXE</span> <span class="key">7</span> <span class="key">EXE</span> <span class="key">EXE</span>（第 4 项留空直接按 EXE）→ 逐次按 EXE 依次弹出 <span class="scr">128</span>、<span class="scr">−448</span>、<span class="scr">672</span>、<span class="scr">−560</span>…，零手算核对每一项！</p>
+      <p style="margin:4px 0;"><strong>② 查单个系数：</strong>例如验 24–25 Q1 (1 − 3<i>x</i><sup>3</sup>)<sup>7</sup> 的 <i>x</i><sup>6</sup> 项（第 2+1 项），按 <span class="key">1</span> <span class="key">EXE</span> <span class="key">−3</span> <span class="key">EXE</span> <span class="key">7</span> <span class="key">EXE</span> <span class="key">2</span> <span class="key">EXE</span> → 直接显示 <span class="scr">189</span>！（算完按 <span class="key">AC</span> 退出；若想保留已存的 <i>X</i>=0.7，把开头 <code>ClrMemory</code> 改成 <code>MM−</code> 即可。）</p>
     </div>
   </section>
 
@@ -432,6 +512,116 @@
     </div>
   </section>
 
+  <!-- ==================== 30 秒防算错快测 ==================== -->
+  <section class="hack-sec no-print" id="h5">
+    <div class="hack-head">
+      <span class="hack-num" style="background:#0f766e;">实战验收</span>
+      <h2>⚡ 30 秒「防算错肌肉记忆」即时快测（4 题全对才算真正掌握！）</h2>
+    </div>
+    <div class="quiz-head-row">
+      <span style="font-size:13.5px;color:#475569;">点选答案立刻判断对错，成绩会自动同步回「总控台」！</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="quiz-score-pill" id="calcQuizPill">当前掌握：0 / 4</span>
+        <button type="button" class="btn-qreset" onclick="resetCalcQuiz()">重测</button>
+      </div>
+    </div>
+
+    <div class="q-item" data-qid="cq1" data-ans="B">
+      <div class="q-item-ttl">1. 联立方程 ① <i>na</i> = 21；② <span class="frac"><span class="num"><i>n</i>(<i>n</i> − 1)</span><span class="den">2</span></span><i>a</i><sup>2</sup> = 189。用「② ÷ ①」一步约分后得到什么？</div>
+      <div class="q-opts">
+        <button type="button" class="q-opt" data-opt="A" onclick="answerCQ('cq1','A')">A. (<i>n</i><sup>2</sup> − 1)<i>a</i> / 2 = 9</button>
+        <button type="button" class="q-opt" data-opt="B" onclick="answerCQ('cq1','B')">B. (<i>n</i> − 1)<i>a</i> / 2 = 9，展开即 <i>na</i> − <i>a</i> = 18</button>
+        <button type="button" class="q-opt" data-opt="C" onclick="answerCQ('cq1','C')">C. <i>n</i>(<i>n</i> − 1)<i>a</i> = 189 ÷ 21</button>
+        <button type="button" class="q-opt" data-opt="D" onclick="answerCQ('cq1','D')">D. 必须先算 21<sup>2</sup> = 441 代入</button>
+      </div>
+      <div class="q-fb" id="fb-cq1" data-ok="✅ 漂亮！约掉整块 na 后只剩 (n−1)a/2 = 9 ⇒ na−a = 18，塞回 na=21 立刻出 a=3、n=7，全程不碰 441！" data-err="❌ 别掉坑！②÷① 约掉的是「一个 n 和一个 a」，所以左边只剩 (n−1)a/2，右边 189÷21=9，立刻得 na−a=18 ⇒ a=3！"></div>
+    </div>
+
+    <div class="q-item" data-qid="cq2" data-ans="C">
+      <div class="q-item-ttl">2. 写草稿时算出 <i>a</i><sup>2</sup> = 63（开不尽），且题干里是 (1 − <i>ax</i><sup>3</sup>)<sup><i>n</i></sup>，你最该立刻回头查哪一步？</div>
+      <div class="q-opts">
+        <button type="button" class="q-opt" data-opt="A" onclick="answerCQ('cq2','A')">A. 继续化简成 <i>a</i> = ±3√7 往下硬算</button>
+        <button type="button" class="q-opt" data-opt="B" onclick="answerCQ('cq2','B')">B. 一定是试卷印错了</button>
+        <button type="button" class="q-opt" data-opt="C" onclick="answerCQ('cq2','C')">C. 立刻亮红灯停笔！回查上面 2 行有没有把 <i>n</i>(<i>n</i>−1) 漏乘写成 <i>n</i><sup>2</sup>−1</button>
+        <button type="button" class="q-opt" data-opt="D" onclick="answerCQ('cq2','D')">D. 用计算器取三位有效数字 7.94</button>
+      </div>
+      <div class="q-fb" id="fb-cq2" data-ok="✅ 止损意识满分！二项式联立若飙出怪根，99% 是展开漏乘或漏平方，回查 10 秒就能救回整道 6 分题！" data-err="❌ 触发红灯 1！培僑二项式参数几乎都是整洁整数/分数，算出 a²=63 千万别硬算，立刻回查 n(n−1) 是否误展成 n²−1！"></div>
+    </div>
+
+    <div class="q-item" data-qid="cq3" data-ans="A">
+      <div class="q-item-ttl">3. 9 分三角化简验算：把 0.7 存入 <i>X</i>（RAD 模式），原式算出 −1.1700，你化简的答案算出 +1.1700，说明什么？</div>
+      <div class="q-opts">
+        <button type="button" class="q-opt" data-opt="A" onclick="answerCQ('cq3','A')">A. 数值一样但差一个负号！立刻回头抓哪一步通分/诱导公式漏了负号</button>
+        <button type="button" class="q-opt" data-opt="B" onclick="answerCQ('cq3','B')">B. 差不多就行，三角函数有时差负号</button>
+        <button type="button" class="q-opt" data-opt="C" onclick="answerCQ('cq3','C')">C. 0.7 代得不好，换个数字再试</button>
+        <button type="button" class="q-opt" data-opt="D" onclick="answerCQ('cq3','D')">D. 忘记切回 DEG 角度模式了</button>
+      </div>
+      <div class="q-fb" id="fb-cq3" data-ok="✅ 3 秒抓虫成功！互为相反数就是最典型的「漏负号」信号，立刻翻查 (1−1/cos x) 或 sin(2π−x) 就能救回满分！" data-err="❌ 绝对不能放过！恒等式代入同一 RAD 数值必须「连正负号都一模一样」，差一个负号就一定某步变号错了！"></div>
+    </div>
+
+    <div class="q-item" data-qid="cq4" data-ans="D">
+      <div class="q-item-ttl">4. 压轴求 sin(π/8) 算出两正根：√(2−√2)/2 ≈ 0.3827 与 √(2+√2)/2 ≈ 0.9239。考场上拿满分的正确操作是？</div>
+      <div class="q-opts">
+        <button type="button" class="q-opt" data-opt="A" onclick="answerCQ('cq4','A')">A. 两个都保留，老师会自己挑</button>
+        <button type="button" class="q-opt" data-opt="B" onclick="answerCQ('cq4','B')">B. 只要在卷面写「用计算器得 sin(π/8)≈0.3827，故取减号」</button>
+        <button type="button" class="q-opt" data-opt="C" onclick="answerCQ('cq4','C')">C. 凭感觉选加号</button>
+        <button type="button" class="q-opt" data-opt="D" onclick="answerCQ('cq4','D')">D. 用计算器 3 秒锁定取减号，卷面补写数学理由「因 0 &lt; π/8 &lt; π/4，故 0 &lt; sin(π/8) &lt; √2/2」</button>
+      </div>
+      <div class="q-fb" id="fb-cq4" data-ok="✅ 完全拿捏！计算器帮我们 100% 锁定正负号，卷面补一行单调性不等式，步骤分和答案分一分不丢！" data-err="❌ 考场不能只写「用计算器按出」作为证明理由！正确做法：计算器私下锁定减号 + 卷面补写「因 0 < π/8 < π/4 ⇒ 0 < sin(π/8) < √2/2」。"></div>
+    </div>
+  </section>
+
 </main>
+
+<script>
+const CALC_QUIZ_KEY = "puikiu_m2_calc_quiz_v1";
+function loadCQ() {
+  try { return JSON.parse(localStorage.getItem(CALC_QUIZ_KEY) || "{}"); } catch (e) { return {}; }
+}
+function saveCQ(st) {
+  try { localStorage.setItem(CALC_QUIZ_KEY, JSON.stringify(st)); } catch (e) {}
+}
+function renderCQ() {
+  const st = loadCQ();
+  let right = 0;
+  document.querySelectorAll(".q-item").forEach(item => {
+    const qid = item.dataset.qid;
+    const ans = item.dataset.ans;
+    const chosen = st[qid];
+    const fb = document.getElementById("fb-" + qid);
+    item.querySelectorAll(".q-opt").forEach(btn => {
+      btn.classList.remove("is-right", "is-wrong");
+      if (chosen) {
+        if (btn.dataset.opt === ans) btn.classList.add("is-right");
+        else if (btn.dataset.opt === chosen && chosen !== ans) btn.classList.add("is-wrong");
+      }
+    });
+    if (chosen && fb) {
+      const ok = (chosen === ans);
+      if (ok) right += 1;
+      fb.textContent = ok ? fb.dataset.ok : fb.dataset.err;
+      fb.className = "q-fb show " + (ok ? "ok" : "err");
+    } else if (fb) {
+      fb.className = "q-fb";
+      fb.textContent = "";
+    }
+  });
+  const pill = document.getElementById("calcQuizPill");
+  if (pill) {
+    pill.textContent = right === 4 ? "🎉 4 / 4 全部通关！" : ("当前掌握：" + right + " / 4");
+  }
+}
+function answerCQ(qid, opt) {
+  const st = loadCQ();
+  st[qid] = opt;
+  saveCQ(st);
+  renderCQ();
+}
+function resetCalcQuiz() {
+  localStorage.removeItem(CALC_QUIZ_KEY);
+  renderCQ();
+}
+window.addEventListener("DOMContentLoaded", renderCQ);
+</script>
 </body>
 </html>
